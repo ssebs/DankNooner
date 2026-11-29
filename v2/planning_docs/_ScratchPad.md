@@ -31,6 +31,7 @@ Make a hoodie
   - [x] Maybe during stunt race you have to land a specific tricks off a ramp for 4x points like CS2 bonus weapon in death match?
   - [x] can't do a wheelie while going fast on the mini bike
   - [ ] see ____TRICK_INCENTIVES_WIP.md
+  - [ ] clutch up msg should not pop up during free roam...
 
 - [ ] pinned trick should be more obvious (glow when doing wrong trick in tutorial)
 - [ ] tutorial "now land it" pink text not obvious enough

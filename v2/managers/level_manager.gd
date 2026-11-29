@@ -13,6 +13,7 @@ enum LevelName {
 	GARAGE_LEVEL,
 	TRICK_DEMO_LEVEL,
 	TUTORIAL_LEVEL,
+	STUNT_CITY_V2,  # becomes STUNTTRACK_01's scene at the swap (MAP_REWORK Phase 4)
 }
 
 @export var spawn_node: Node3D
@@ -41,6 +42,7 @@ var possible_levels: Dictionary[LevelName, PackedScene] = {
 	LevelName.GARAGE_LEVEL: load("res://levels/menu_levels/garage/garage_level.tscn"),
 	LevelName.TRICK_DEMO_LEVEL: load("res://levels/menu_levels/trick_demo/trick_demo_level.tscn"),
 	LevelName.TUTORIAL_LEVEL: load("res://levels/tutorial/tutorial_level.tscn"),
+	LevelName.STUNT_CITY_V2: load("res://levels/racetracks/stunt_city_2/stunt_city_2.tscn"),
 }
 ## LevelName enum => localization.csv's key name
 var level_name_map: Dictionary[LevelName, String] = {
@@ -55,6 +57,7 @@ var level_name_map: Dictionary[LevelName, String] = {
 	LevelName.GARAGE_LEVEL: "GarageLevel",
 	LevelName.TRICK_DEMO_LEVEL: "TrickDemoLevel",
 	LevelName.TUTORIAL_LEVEL: "LEVEL_TUTORIAL",
+	LevelName.STUNT_CITY_V2: "LEVEL_STUNT_CITY_V2",
 }
 
 # ___ UI ORDER ___ #
@@ -62,6 +65,7 @@ var level_name_map: Dictionary[LevelName, String] = {
 var levels_names_in_level_select: Array[String] = [
 	"LEVEL_SELECT_LABEL", # leave as first option
 	"LEVEL_STUNTTRACK_01",
+	"LEVEL_STUNT_CITY_V2",
 	"LEVEL_STUNTTRACK_02",
 	"LEVEL_RACETRACK_01",
 	"LEVEL_TEST_CITY_01",

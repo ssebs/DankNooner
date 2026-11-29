@@ -3,8 +3,10 @@
     blender -b --factory-startup --python blender_build.py
 
 Objects use Godot's import suffixes: `-col` gets a trimesh StaticBody. Terrain carries the driving
-collision (flattened under roads); road ribbons are visual and sit just above it, except elevated
-spans (bridges, flyover), which go in `bridge-col`. Water has no collision yet (MAP_REWORK Phase 1).
+collision (flattened under roads); the terrain under roads is its own `roadbed-col` so the level can
+keep grass/sand on the unstable layer and roads stable. Road ribbons are visual and drape just above
+it, except elevated spans (bridges, flyover), which go in `bridge-col`. Water has no collision, so deep
+water sinks you to the killbox (shallow-water lowsides: MAP_REWORK Phase 1).
 """
 import math
 import os
@@ -90,9 +92,10 @@ def build_terrain():
             ids = tuple(buf.vert((ii, jj), to_blender(ii * STEP, jj * STEP, heights[jj][ii]))
                         for ii, jj in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)))
             buf.faces.append(face_up(ids, buf.verts))
-    names = {"grass": "terrain-col", "sand": "sand-col", "concrete": "concrete-col", "seabed": "seabed"}
+    names = {"grass": "terrain-col", "sand": "sand-col", "concrete": "concrete-col", "seabed": "seabed",
+             "roadbed": "roadbed-col"}
     for cls, buf in buffers.items():
-        add_mesh(names[cls], buf.verts, buf.faces, cls)
+        add_mesh(names[cls], buf.verts, buf.faces, "grass" if cls == "roadbed" else cls)  # hidden under the ribbons
 
 
 def build_roads():
@@ -102,7 +105,7 @@ def build_roads():
             continue
         prof = L.PROFILES[rd["name"]]
         hw = L.HALF_WIDTH[rd["kind"]]
-        xy = [(x, y) for x, y, _h, _e in prof]
+        xy = [(x, y) for x, y, *_rest in prof]
         left, right = offset(xy, hw), offset(xy, -hw)
         # On the ground the ribbon drapes over the terrain (which already carries the road surface,
         # including where it bends to meet another road), split every ~4 m across so it can follow.
@@ -115,6 +118,8 @@ def build_roads():
                     quad = (strips[c][k], strips[c + 1][k], strips[c + 1][k + 1], strips[c][k + 1])
                     ribbons.quad([to_blender(*p, L.ground_height(p) + ROAD_LIFT) for p in quad])
                 continue
+            if rd["layer"] and L.FLYOVER_GAP[0] < (prof[k][0] + prof[k + 1][0]) / 2 < L.FLYOVER_GAP[1]:
+                continue  # the unfinished section
             top = [to_blender(*left[k], h0), to_blender(*right[k], h0),
                    to_blender(*right[k + 1], h1), to_blender(*left[k + 1], h1)]
             decks.quad(top)

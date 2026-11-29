@@ -104,7 +104,7 @@ BRIDGES += [b for b in crossings([rd["pts"] for rd in ROADS if rd["kind"] in ("h
 
 
 
-ICON = {"kicker": ("▲", "#ffffff"), "drop": ("▼", "#ffffff"), "gap": ("✕", "#ff7a1a"), "boost": ("⚡", "#ffd23f"), "rail": ("═", "#ff9f1a")}
+ICON = {"kicker": ("▲", "#ffffff"), "drop": ("▼", "#ffffff"), "gap": ("✕", "#ff7a1a"), "boost": ("⚡", "#ffd23f"), "rail": ("═", "#ff9f1a"), "ramp": ("▲", "#ffffff")}
 BR_COL = {"shortcut": "#2ee6ff", "boost": "#ffd23f"}
 
 
@@ -153,6 +153,8 @@ def race_card(rc):
         if kind == "rail":
             s += f'<path d="{poly_d(where)}" fill="none" stroke="#ff9f1a" stroke-width="6"/>'
             where = where[len(where) // 2]
+        elif kind == "ramp":
+            where = where[0]
         else:
             s += (f'<circle cx="{where[0]:.0f}" cy="{where[1]:.0f}" r="15" fill="#222" stroke="{col}" stroke-width="3"/>'
                   f'<text x="{where[0]:.0f}" y="{where[1]+7:.0f}" font-size="19" font-weight="900" fill="{col}" text-anchor="middle">{sym}</text>')

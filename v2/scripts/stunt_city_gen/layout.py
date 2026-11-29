@@ -65,6 +65,7 @@ BOWL_R = 60
 CANAL = catmull([(1274, 1140), (1220, 1170), (1150, 1190), (1040, 1150), (940, 1170), (820, 1120), (720, 1104), (0, 1104)])
 CANAL_HW = 22
 BROKEN = ((888, 368), (936, 368))  # broken-bridge stub ends over the channel
+FLYOVER_GAP = (985, 1015)          # x range of the unfinished flyover section (Spillway race jump)
 
 
 def hill(p):
@@ -264,115 +265,6 @@ def validate():
 PROBS, GRADES = validate()
 
 
-# ---------------- lots: existing prop footprints on the tile grid ----------------
-PROPS = {  # scene name: ((w, h) tiles, preview colour); width runs along the prop's local X
-    "skyscraper_01": ((2, 2), "#5d6f88"), "business_2": ((2, 1), "#8a6d9e"), "business_1": ((1, 1), "#b07d4f"),
-    "house_1": ((1, 1), "#e6c79c"), "park": ((2, 2), "#3f9a44"), "school": ((3, 2), "#c0504d"),
-    "gas_station": ((1, 1), "#f2c94c"), "garage": ((1, 1), "#4fb3c9"),
-}
-
-
-def district(p):
-    x, y = p
-    if pip(p, ISLAND):
-        return "island"
-    if 960 <= x < 1184 and y < 880 and x + y < 1680:
-        return "docks"
-    if x < 736 and y > 896:
-        return "downtown"
-    if x < 1216 and y > 560:
-        return "canals"
-    return "heights"
-
-
-def tile_map():
-    road_t = set()
-    for rd in ROADS:
-        if rd["kind"] == "gap":
-            continue
-        for p in densify(rd["pts"], 4):
-            road_t.add((int(p[0] // T), int(p[1] // T)))
-    free = {}
-    for c in range(W // T):
-        for r in range(H // T):
-            p = (tc(c), tc(r))
-            if (c, r) in road_t or not on_land(p, 28):
-                continue
-            if (dist_line(p, CANAL) < 34 or dist_line(p, SPILL) < 30 or math.dist(p, BOWL) < BOWL_R + 20
-                    or math.dist(p, BASIN[:2]) < BASIN[2] + 24):
-                continue
-            free[(c, r)] = district(p)
-    return road_t, free
-
-
-def lot_facing(c, r, w, h, nat_w, road_t):
-    """Yaw (deg) turning the prop's front (+Z) toward the side of its footprint with the most road.
-    A prop placed rotated (w != natural width) can only face east/west, otherwise north/south."""
-    sides = {0: [(c + i, r + h) for i in range(w)], 180: [(c + i, r - 1) for i in range(w)],
-             90: [(c + w, r + j) for j in range(h)], -90: [(c - 1, r + j) for j in range(h)]}
-    if w != h:
-        allowed = (0, 180) if w == nat_w else (90, -90)
-        sides = {k: v for k, v in sides.items() if k in allowed}
-    return max(sides, key=lambda k: sum(t in road_t for t in sides[k]))
-
-
-def place_lots():
-    road_t, free = tile_map()
-    rng = random.Random(8)
-    prefs = {"downtown": [("skyscraper_01", .3), ("business_2", .45), ("business_1", 1)],
-             "canals": [("school", .02), ("park", .07), ("house_1", 1)],
-             "docks": [("gas_station", .05), ("business_2", .8), ("garage", .3), ("business_1", 1)]}
-    used, lots, once = set(), [], set()
-    near_road = lambda c, r: any((c + dc, r + dr) in road_t for dc, dr in ((1, 0), (-1, 0), (0, 1), (0, -1)))
-    for (c, r), d in sorted(free.items(), key=lambda kv: (kv[0][1], kv[0][0])):
-        if d not in prefs or (c, r) in used:
-            continue
-        for name, pr in prefs[d]:
-            if name in ("school", "gas_station") and name in once:
-                continue
-            if rng.random() > pr:
-                continue
-            (w, h), _ = PROPS[name]
-            for ww, hh in ((w, h), (h, w)):
-                fp = [(c + i, r + j) for i in range(ww) for j in range(hh)]
-                if all(free.get(t) == d and t not in used for t in fp) and any(near_road(*t) for t in fp):
-                    used.update(fp)
-                    lots.append((name, c, r, ww, hh, lot_facing(c, r, ww, hh, w, road_t)))
-                    once.add(name)
-                    break
-            else:
-                continue
-            break
-    yards = [(c, r) for (c, r), d in free.items() if d in prefs and (c, r) not in used]
-    return lots, yards
-
-
-def hill_houses():
-    """Houses along hill roads, 30 m off the centreline; returns (position, unit vector toward the road)."""
-    out = []
-    for rd in ROADS:
-        if rd["kind"] != "hill":
-            continue
-        pts = resample(densify(rd["pts"], 4), 40)
-        for a, b in zip(pts, pts[1:]):
-            tx, ty = b[0] - a[0], b[1] - a[1]
-            L = math.hypot(tx, ty) or 1
-            for sgn in (1, -1):
-                nx, ny = -ty / L * sgn, tx / L * sgn
-                p = (a[0] + nx * 30, a[1] + ny * 30)
-                if (district(p) != "heights" or not on_land(p, 30) or dist_line(p, SPILL) < 34
-                        or ((p[0] - POND[0]) / (POND[2] + 22)) ** 2 + ((p[1] - POND[1]) / (POND[3] + 22)) ** 2 < 1
-                        or any(dist_line(p, o["pts"]) < 22 for o in ROADS if o["kind"] != "gap")
-                        or any(math.dist(p, q) < 30 for q, _ in out)):
-                    continue
-                out.append((p, (-nx, -ny)))
-    return out
-
-
-LOTS, YARDS = place_lots()
-HOUSES = hill_houses()
-
-
 # ---------------- terrain shaping ----------------
 SPILL_DENSE = densify(SPILL, 4)
 SPILL_LEN = plen(SPILL_DENSE)
@@ -432,14 +324,15 @@ def is_water(p):
 
 
 def road_profile(rd):
-    """Centreline samples every 4 m: (x, y, height, elevated). Ground roads follow smoothed terrain and
-    hump over water (2.5 m over the canal, 5 m over the sea); the flyover deck sits 9 m up."""
+    """Centreline samples every 4 m: (x, y, height, elevated, ground). Ground roads follow smoothed terrain
+    and hump over water (2.5 m over the canal, 5 m over the sea); the flyover deck sits 9 m up. `ground` is
+    the unraised height, which the terrain is flattened to under elevated spans."""
     pts = densify(rd["pts"], 4)
     raw = [shaped(p) for p in pts]
     base = [sum(raw[max(0, i - 3):i + 4]) / len(raw[max(0, i - 3):i + 4]) for i in range(len(raw))]
     if rd["layer"]:
         L = len(pts) - 1
-        return [(p[0], p[1], base[i] + 9 * smoothstep(min(i, L - i) * 4 / 90), True) for i, p in enumerate(pts)]
+        return [(p[0], p[1], base[i] + 9 * smoothstep(min(i, L - i) * 4 / 90), True, base[i]) for i, p in enumerate(pts)]
     water = [is_water(p) for p in pts]
     h = list(base)
     i = 0
@@ -458,7 +351,7 @@ def road_profile(rd):
             t = 1.0 if i <= k <= j else 1 - (i - k if k < i else k - j) / ramp
             h[k] = max(h[k], base[k] + (deck - base[k]) * smoothstep(t))
         i = j + 1
-    return [(p[0], p[1], h[k], water[k] or h[k] > base[k] + 0.3) for k, p in enumerate(pts)]
+    return [(p[0], p[1], h[k], water[k] or h[k] > base[k] + 0.3, base[k]) for k, p in enumerate(pts)]
 
 
 ROAD_BLEND = 12      # terrain blends back to natural over this many metres past the road edge
@@ -467,7 +360,8 @@ PRIORITY = {"ring": 0, "street": 1, "hill": 1, "track": 2, "alley": 2}
 
 
 def _hash_add(table, prof, hw, order):
-    for (x0, y0, h0, _e0), (x1, y1, h1, _e1) in zip(prof, prof[1:]):
+    for (x0, y0, r0, e0, g0_), (x1, y1, r1, e1, g1_) in zip(prof, prof[1:]):
+        h0, h1 = (g0_ if e0 else r0), (g1_ if e1 else r1)
         for c in {(int(x // _CELL), int(y // _CELL)) for x, y in ((x0, y0), (x1, y1))}:
             table.setdefault(c, []).append((x0, y0, h0, x1, y1, h1, hw, order))
 
@@ -545,7 +439,11 @@ def ground_height(p):
 
 
 def surface_class(p):
-    """Which mesh a terrain face belongs to: concrete (spillway, bowl), sand (beach), seabed, grass."""
+    """Which mesh a terrain face belongs to: concrete (spillway, bowl), sand (beach), seabed, roadbed (the
+    terrain under a road: stable collision, since grass/sand sit on the unstable layer), grass."""
+    near = _hash_query(_road_hash, p)
+    if near and min(d for d, _h in near.values()) < 1 and not is_water(p):
+        return "roadbed"
     d = coast_dist(p)
     if d < 0:
         return "seabed"
@@ -626,6 +524,7 @@ RACES = [
                 ("rail", offset(resample(densify(SPILL, 4), 8)[30:62], 12), "Centre divider rail down the middle section"),
                 ("gap", (BASIN[0], BASIN[1]), "Waterfall gap"),
                 ("gap", (1000, tc(40) - 12), "Unfinished flyover section"),
+                ("ramp", ((1044, tc(40)), (1000, tc(40)), 1), "Deck kicker before the unfinished section"),
                 ("boost", (1000, tc(40) - 46), "Boost pickup at the deck-gap apex")]),
     dict(n=3, name="Bay Bridge", typ="Stunt race",
          desc="Island to Downtown over the bay bridge; the bridge deck lines up with the rooftops.",
@@ -641,7 +540,8 @@ RACES = [
          feats=[("rail", rail_along("bay-bridge", (190, 690), (205, 850), 12), "Bridge railing: long grind across the bay"),
                 ("kicker", (196, 768), "Bridge crown: air off the mid-span hump"),
                 ("boost", (tc(8) + 16, tc(30) - 20), "Boost over the alley gap"),
-                ("kicker", (tc(14), 1104), "Canal hump bridge")]),
+                ("kicker", (tc(14), 1104), "Canal hump bridge"),
+                ("ramp", ((tc(15), tc(38) + 16), (tc(17), tc(38) + 16), 0), "Dumpster kicker in the back alley")]),
     dict(n=4, name="Cliff Road", typ="Stunt race",
          desc="Along the cliff above the sea, down the coast road, back across the dam and down into Canals.",
          wps=[g0(tc(36), tc(8)), g0(tc(42), tc(6)), g0(tc(47), tc(14)), g0(tc(47), 740), g0(1455, 655), g0(*HEAD), g0(tc(37), tc(28)),
@@ -654,7 +554,8 @@ RACES = [
          feats=[("rail", rail_along("ring-east", (1200, 208), (1480, 208), 14), "Cliff guardrail: ~280 m grind above the sea"),
                 ("kicker", (1440, tc(6)), "Ridge Road junction crest"),
                 ("kicker", (tc(47), 330), "Coast-road rollers on the descent"),
-                ("kicker", (1240, 750), "Crescent crest above Canals")]),
+                ("kicker", (1240, 750), "Crescent crest above Canals"),
+                ("ramp", ((tc(47) - 6, 556), (1494, 610), 0), "Cliff jump takeoff")]),
     dict(n=5, name="Canal Loop", typ="Time attack",
          desc="Zig-zag lap of Canals: six humped bridges, canal-bank rails between them.",
          wps=[g0(tc(22), tc(32)), g0(tc(27), tc(32)), g0(tc(27), tc(40)), g0(tc(32), tc(40)), g0(tc(32), tc(32)),
@@ -667,6 +568,312 @@ RACES = [
 EXTRA = [(6, "Island Track", "Race / time attack", "Your original road-generator track, unchanged."),
          (7, "Spillway Bowl", "Trick battle", "Dry concrete bowl beside the waterfall pool (could be your stunt_battle_arena, 6x4 tiles)."),
          (8, "Summit Launch", "Crash launch", "Full send off the cliff road toward the sea.")]
+
+
+# ---------------- race layout (Godot side: StuntCityLayout builds an EventStartCircle per race) ----------------
+GATE_WIDTH = 36            # wider than any road, so branches rejoining at an angle still cross it
+AUTO_GATE_EVERY = 250      # m between checkpoints on long legs (RaceTask's wrong-way check needs them)
+PICKUP_EVERY = 500         # m between pickup rows on the main line
+NO_RAMP = ("Humped bridge", "Canal hump", "Spillway walls")  # kickers the geometry already provides
+RACE_IDS = {1: "HEIGHTS_DESCENT", 2: "SPILLWAY", 3: "BAY_BRIDGE", 4: "CLIFF_ROAD", 5: "CANAL_LOOP"}
+_ELEVATED = [(x, y, h) for rd in ROADS if rd["kind"] in HALF_WIDTH and not rd["layer"]
+             for x, y, h, e, _g in PROFILES[rd["name"]] if e]
+
+
+def near_i(line, p):
+    return min(range(len(line)), key=lambda k: math.dist(line[k], p))
+
+
+def surface_h(p, layer=0):
+    """Height a rider is at: the flyover deck on layer 1, a bridge deck where one is, else the terrain."""
+    if layer:
+        return min(PROFILES["ring-flyover"], key=lambda s: math.dist(s[:2], p))[2]
+    deck = min(_ELEVATED, key=lambda s: math.dist(s[:2], p))
+    return deck[2] if math.dist(deck[:2], p) < 9 else ground_height(p)
+
+
+def unit(dx, dy):
+    L = math.hypot(dx, dy) or 1.0
+    return dx / L, dy / L
+
+
+def dir_at(line, k):
+    a, b = line[max(0, k - 2)], line[min(len(line) - 1, k + 2)]
+    return unit(b[0] - a[0], b[1] - a[1])
+
+
+def yaw_z(d):
+    """Godot yaw (deg) turning local +Z along map direction d."""
+    return round(math.degrees(math.atan2(d[0], d[1])), 1)
+
+
+def yaw_x(d):
+    """Godot yaw (deg) turning local +X along map direction d."""
+    return round(math.degrees(math.atan2(-d[1], d[0])), 1)
+
+
+def xform(p, h, yaw):
+    x, y, z = to_godot(p[0], p[1], h)
+    return dict(x=x, y=y, z=z, rot=yaw)
+
+
+def race_line(rc):
+    seq = route(rc["wps"])
+    return [G.pts[n] for n in seq], [G.layer[n] for n in seq]
+
+
+def gas_station_spot(line):
+    """A free spot 28 m off the road at (or just behind / ahead of) the start, right side first:
+    (gas station centre, circle position, side)."""
+    for back in (0, -32, 32, -64, 64):
+        k = max(0, min(len(line) - 1, int(back / 8)))  # main-line nodes are ~8 m apart
+        s, (dx, dy) = (line[0][0] + dir_at(line, 0)[0] * back, line[0][1] + dir_at(line, 0)[1] * back), dir_at(line, k)
+        for side in ((-dy, dx), (dy, -dx)):
+            gas = (s[0] + side[0] * 28, s[1] + side[1] * 28)
+            clear = all(dist_line(gas, o["pts"]) > 22 for o in ROADS if o["kind"] != "gap")
+            if clear and on_land(gas, 20) and not is_water(gas) and dist_line(gas, SPILL) > 34:
+                return gas, (s[0] + side[0] * 13, s[1] + side[1] * 13), side
+    raise ValueError(f"no gas station spot next to {line[0]}")  # move the race start
+
+
+RACE_LINES = {rc["n"]: race_line(rc) for rc in RACES}
+GAS_STATIONS = {n: gas_station_spot(line) for n, (line, _l) in RACE_LINES.items()}
+
+
+def race_gates(rc, line):
+    """Indices on the main line: start gate, authored gates, auto gates outside branch spans, finish."""
+    circuit = math.dist(line[0], line[-1]) < 20
+    spans = [sorted((near_i(line, pts[0]), near_i(line, pts[-1]))) for _k, _l, pts in rc["branches"]]
+    start = 3
+    gates = sorted({near_i(line, g) for g in rc["gates"]})
+    picked, acc = [start] + gates, 0.0
+    for k in range(start + 1, len(line)):
+        acc += math.dist(line[k - 1], line[k])
+        if (acc >= AUTO_GATE_EVERY and not any(a <= k <= b for a, b in spans)
+                and all(plen(line[min(k, g):max(k, g) + 1]) > 80 for g in picked)):
+            picked.append(k)
+            acc = 0.0
+        elif k in gates:
+            acc = 0.0
+    end = len(line) - 1
+    picked = sorted(k for k in set(picked) if plen(line[k:]) > 60 or k == start)
+    return picked if circuit else picked + [end], circuit
+
+
+def export_race(rc):
+    line, layers = RACE_LINES[rc["n"]]
+    gates, circuit = race_gates(rc, line)
+    gas, circle, _side = GAS_STATIONS[rc["n"]]
+    at = lambda k: (line[k], surface_h(line[k], layers[k]))
+    d0 = dir_at(line, 0)
+    out = dict(id=RACE_IDS[rc["n"]], circuit=circuit, stunt=rc["typ"] == "Stunt race",
+               circle=to_godot(circle[0], circle[1], ground_height(circle)),
+               gas=xform(gas, ground_height(gas), yaw_z(unit(line[0][0] - gas[0], line[0][1] - gas[1]))),
+               grid=xform(line[0], at(0)[1], yaw_z((-d0[0], -d0[1]))),
+               start_zone=xform(line[2], at(2)[1], 0),
+               checkpoints=[], ramps=[], rails=[], pickups=[])
+    for k in gates:
+        d = dir_at(line, k)
+        out["checkpoints"].append(dict(xform(line[k], at(k)[1], yaw_z((-d[0], -d[1]))), width=GATE_WIDTH))
+    for kind, where, label in rc["feats"]:
+        if kind == "kicker" and not label.startswith(NO_RAMP):
+            k = near_i(line, where)
+            d = dir_at(line, k)
+            p = (line[k][0] - d[0] * 4, line[k][1] - d[1] * 4)  # ramp origin is its foot; lip ~7 m on
+            out["ramps"].append(xform(p, surface_h(p, layers[k]), yaw_z(d)))
+        elif kind == "ramp":
+            p, toward, layer = where
+            out["ramps"].append(xform(p, surface_h(p, layer), yaw_z(unit(toward[0] - p[0], toward[1] - p[1]))))
+        elif kind == "boost":
+            k = near_i(line, where)
+            out["pickups"].append(xform(where, surface_h(where, layers[k]), yaw_x(dir_at(line, k))))
+    rails = [where for kind, where, _l in rc["feats"] if kind == "rail"]
+    rails += [pts for _k, label, pts in rc["branches"] if "rail" in label.lower()]
+    for pts in rails:
+        seg = resample(densify(pts, 2), 20)
+        for a, b in zip(seg, seg[1:]):
+            out["rails"].append(dict(a=to_godot(a[0], a[1], ground_height(a)), b=to_godot(b[0], b[1], ground_height(b))))
+    acc = 0.0
+    for k in range(1, len(line)):
+        acc += math.dist(line[k - 1], line[k])
+        if acc >= PICKUP_EVERY and plen(line[k:]) > 150:
+            out["pickups"].append(xform(line[k], at(k)[1], yaw_x(dir_at(line, k))))
+            acc = 0.0
+    return out
+
+
+# ---------------- lots: existing prop footprints on the tile grid ----------------
+PROPS = {  # scene name: ((w, h) tiles, preview colour); width runs along the prop's local X
+    "skyscraper_01": ((2, 2), "#5d6f88"), "business_2": ((2, 1), "#8a6d9e"), "business_1": ((1, 1), "#b07d4f"),
+    "house_1": ((1, 1), "#e6c79c"), "park": ((2, 2), "#3f9a44"), "school": ((3, 2), "#c0504d"),
+    "gas_station": ((1, 1), "#f2c94c"), "garage": ((1, 1), "#4fb3c9"),
+}
+
+
+def district(p):
+    x, y = p
+    if pip(p, ISLAND):
+        return "island"
+    if 960 <= x < 1184 and y < 880 and x + y < 1680:
+        return "docks"
+    if x < 736 and y > 896:
+        return "downtown"
+    if x < 1216 and y > 560:
+        return "canals"
+    return "heights"
+
+
+def tile_map():
+    road_t = set()
+    for rd in ROADS:
+        if rd["kind"] == "gap":
+            continue
+        for p in densify(rd["pts"], 4):
+            road_t.add((int(p[0] // T), int(p[1] // T)))
+    free = {}
+    for c in range(W // T):
+        for r in range(H // T):
+            p = (tc(c), tc(r))
+            if (c, r) in road_t or not on_land(p, 28):
+                continue
+            if (dist_line(p, CANAL) < 34 or dist_line(p, SPILL) < 30 or math.dist(p, BOWL) < BOWL_R + 20
+                    or math.dist(p, BASIN[:2]) < BASIN[2] + 24
+                    or any(math.dist(p, gas) < 34 for gas, _c, _s in GAS_STATIONS.values())):
+                continue
+            free[(c, r)] = district(p)
+    return road_t, free
+
+
+def lot_facing(c, r, w, h, nat_w, road_t):
+    """Yaw (deg) turning the prop's front (+Z) toward the side of its footprint with the most road.
+    A prop placed rotated (w != natural width) can only face east/west, otherwise north/south."""
+    sides = {0: [(c + i, r + h) for i in range(w)], 180: [(c + i, r - 1) for i in range(w)],
+             90: [(c + w, r + j) for j in range(h)], -90: [(c - 1, r + j) for j in range(h)]}
+    if w != h:
+        allowed = (0, 180) if w == nat_w else (90, -90)
+        sides = {k: v for k, v in sides.items() if k in allowed}
+    return max(sides, key=lambda k: sum(t in road_t for t in sides[k]))
+
+
+def place_lots():
+    road_t, free = tile_map()
+    rng = random.Random(8)
+    prefs = {"downtown": [("skyscraper_01", .3), ("business_2", .45), ("business_1", 1)],
+             "canals": [("school", .02), ("park", .07), ("house_1", 1)],
+             "docks": [("gas_station", .05), ("business_2", .8), ("garage", .3), ("business_1", 1)]}
+    used, lots, once = set(), [], set()
+    near_road = lambda c, r: any((c + dc, r + dr) in road_t for dc, dr in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+    for (c, r), d in sorted(free.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+        if d not in prefs or (c, r) in used:
+            continue
+        for name, pr in prefs[d]:
+            if name in ("school", "gas_station") and name in once:
+                continue
+            if rng.random() > pr:
+                continue
+            (w, h), _ = PROPS[name]
+            for ww, hh in ((w, h), (h, w)):
+                fp = [(c + i, r + j) for i in range(ww) for j in range(hh)]
+                if all(free.get(t) == d and t not in used for t in fp) and any(near_road(*t) for t in fp):
+                    used.update(fp)
+                    lots.append((name, c, r, ww, hh, lot_facing(c, r, ww, hh, w, road_t)))
+                    once.add(name)
+                    break
+            else:
+                continue
+            break
+    yards = [(c, r) for (c, r), d in free.items() if d in prefs and (c, r) not in used]
+    return lots, yards
+
+
+def hill_houses():
+    """Houses along hill roads, 30 m off the centreline; returns (position, unit vector toward the road)."""
+    out = []
+    for rd in ROADS:
+        if rd["kind"] != "hill":
+            continue
+        pts = resample(densify(rd["pts"], 4), 40)
+        for a, b in zip(pts, pts[1:]):
+            tx, ty = b[0] - a[0], b[1] - a[1]
+            L = math.hypot(tx, ty) or 1
+            for sgn in (1, -1):
+                nx, ny = -ty / L * sgn, tx / L * sgn
+                p = (a[0] + nx * 30, a[1] + ny * 30)
+                if (district(p) != "heights" or not on_land(p, 30) or dist_line(p, SPILL) < 34
+                        or ((p[0] - POND[0]) / (POND[2] + 22)) ** 2 + ((p[1] - POND[1]) / (POND[3] + 22)) ** 2 < 1
+                        or any(dist_line(p, o["pts"]) < 22 for o in ROADS if o["kind"] != "gap")
+                        or any(math.dist(p, gas) < 34 for gas, _c, _s in GAS_STATIONS.values())
+                        or any(math.dist(p, q) < 30 for q, _ in out)):
+                    continue
+                out.append((p, (-nx, -ny)))
+    return out
+
+
+
+
+LOTS, YARDS = place_lots()
+HOUSES = hill_houses()
+
+
+# ---------------- street dressing ----------------
+LIGHT_EVERY = 96   # m between lightposts along a road, alternating sides
+TREE_GRID = 64     # m; tree bundles on open hill / island ground
+
+
+def junctions():
+    out = []
+    for n, nb in G.adj.items():
+        if len(nb) >= 3 and G.layer[n] == 0 and all(math.dist(G.pts[n], q) > 20 for q in out):
+            out.append(G.pts[n])
+    return out
+
+
+def export_dressing():
+    joins = junctions()
+    lights, signs, trees = [], [], []
+    for rd in ROADS:
+        if rd["kind"] not in ("ring", "street", "hill") or rd["layer"]:
+            continue
+        prof, hw = PROFILES[rd["name"]], HALF_WIDTH[rd["kind"]]
+        xy = [(x, y) for x, y, *_rest in prof]
+        acc, side = LIGHT_EVERY / 2, 1
+        for k in range(1, len(prof)):
+            acc += math.dist(xy[k - 1], xy[k])
+            if acc < LIGHT_EVERY or prof[k][3] or any(math.dist(xy[k], j) < 18 for j in joins):
+                continue
+            d = dir_at(xy, k)
+            n = (-d[1] * side, d[0] * side)
+            p = (xy[k][0] + n[0] * (hw + 2.5), xy[k][1] + n[1] * (hw + 2.5))
+            if is_water(p) or not on_land(p, 2):
+                continue
+            lights.append(xform(p, ground_height(p), yaw_z((-n[0], -n[1]))))  # +Z faces the road
+            acc, side = 0.0, -side
+    for rd in ROADS:  # stop signs where a street ends on another road (T-junctions)
+        if rd["kind"] not in ("street", "hill"):
+            continue
+        pts = densify(rd["pts"], 4)
+        for idx, end in ((0, rd["ends"][0]), (-1, rd["ends"][1])):
+            if end != "j" or len(pts) < 5 or len(G.adj[G.nearest(pts[idx])]) != 3:
+                continue
+            inner = pts[3] if idx == 0 else pts[-4]
+            d_in = unit(inner[0] - pts[idx][0], inner[1] - pts[idx][1])  # from the junction into this road
+            right = (d_in[1], -d_in[0])  # right-hand side for traffic heading into the junction
+            hw = HALF_WIDTH[rd["kind"]]
+            p = (pts[idx][0] + d_in[0] * 14 + right[0] * (hw + 1.5), pts[idx][1] + d_in[1] * 14 + right[1] * (hw + 1.5))
+            signs.append(xform(p, ground_height(p), yaw_z(d_in)))  # faces drivers approaching the junction
+    for c, r in YARDS:
+        trees.append(dict(xform((tc(c), tc(r)), 80, 0), size=32))
+    for x in range(TREE_GRID // 2, W, TREE_GRID):
+        for y in range(TREE_GRID // 2, H, TREE_GRID):
+            p = (x, y)
+            if (district(p) in ("heights", "island") and on_land(p, 40) and not is_water(p)
+                    and surface_class(p) == "grass"
+                    and all(dist_line(p, o["pts"]) > 34 for o in ROADS if o["kind"] != "gap")
+                    and all(math.dist(p, q) > 30 for q, _f in HOUSES)
+                    and all(math.dist(p, gas) > 40 for gas, _c, _s in GAS_STATIONS.values())
+                    and ((p[0] - POND[0]) / (POND[2] + 30)) ** 2 + ((p[1] - POND[1]) / (POND[3] + 30)) ** 2 > 1):
+                trees.append(dict(xform(p, 80, 0), size=TREE_GRID))
+    return dict(lightposts=lights, stop_signs=signs, trees=trees)
 
 
 # ---------------- export ----------------
@@ -696,7 +903,8 @@ def main():
         return
     os.makedirs(os.path.dirname(LAYOUT_JSON), exist_ok=True)
     with open(LAYOUT_JSON, "w") as f:
-        json.dump(dict(tile=T, size=[W, H], godot_offset=GODOT_OFFSET, props=export_props()), f, indent=1)
+        json.dump(dict(tile=T, size=[W, H], godot_offset=GODOT_OFFSET, props=export_props(),
+                       races=[export_race(rc) for rc in RACES], dressing=export_dressing()), f, indent=1)
     print("wrote", os.path.relpath(LAYOUT_JSON, REPO), "-", len(PROBS), "validator problems")
 
 
