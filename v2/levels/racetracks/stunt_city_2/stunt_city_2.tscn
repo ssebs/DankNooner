@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/level_definition.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://levels/assets/map_terrain_mine/StuntCity2.glb" id="2_terrain"]
+[ext_resource type="Script" path="res://levels/racetracks/stunt_city_2/stunt_city_layout.gd" id="3_layout"]
+
+[node name="StuntCity2" type="Node3D"]
+script = ExtResource("1_level")
+
+[node name="StuntCity2Terrain" parent="." instance=ExtResource("2_terrain")]
+
+[node name="Layout" type="Node3D" parent="."]
+script = ExtResource("3_layout")

@@ -41,18 +41,19 @@ hand-tweak; hand edits in Godot that the next regeneration wipes.
 
 ```
 scripts/stunt_city_gen/
-  layout.py        roads, terrain, water, lots, races  ->  layout.json  (+ validator)
-  preview.py       layout.json -> map SVG / HTML mockup
-  blender_build.py layout.json -> StuntCity2.blend -> StuntCity2.glb   (blender -b --python)
-Godot
-  StuntCityLayout (@tool node in the level scene): layout.json -> props, TrafficNetwork,
-  checkpoints, race props. Owns only its generated child groups; hand-placed nodes live elsewhere.
+  layout.py        roads, terrain shaping, water, lots, races; `python3 layout.py` -> layout.json
+  preview.py       imports layout -> map SVG / HTML mockup
+  blender_build.py imports layout -> StuntCity2.blend + .glb   (blender -b --factory-startup --python)
+Godot (levels/racetracks/stunt_city_2/)
+  StuntCityLayout (@tool node, Rebuild button): layout.json -> props (later: TrafficNetwork,
+  checkpoints, race props). Owns all its children; hand-placed nodes live elsewhere.
 ```
 
 - **Coordinates:** 1 unit = 1 m. Map x/y → Godot `x = px - 1088`, `z = py - 256` (same offset as
   the old map), height → `y`.
-- **Mesh objects** keep the Godot `-col` convention: `terrain-col`, `road-col`, `concrete-col`
-  (spillway, dam, bowl, bridges, flyover), `water-shallow-col`, `water-deep` (no collision).
+- **Mesh objects** keep the Godot `-col` convention: `terrain-col`, `sand-col`, `concrete-col`
+  (spillway, bowl), `bridge-col` (decks over water, flyover); `road` ribbons are visual, sitting 8 cm
+  over the flattened terrain that carries collision; `seabed`, `water-deep`, `water-shallow` have none.
 - **Roads:** 32 m corridor per tile, 16 m asphalt (4 lanes × 4 m, matches `TrafficRoad.lane_width`).
   Terrain is flattened across the road and blended into the slope.
 - **Regeneration:** generator → Blender → reimport GLB → press "Rebuild" on `StuntCityLayout`.
@@ -60,7 +61,7 @@ Godot
 
 ## Layout (v8.1)
 
-Current mockup generator: [gen_v8.py](./gen_v8.py) (becomes `layout.py`). Map 1600 × 1376 m.
+Generator: `scripts/stunt_city_gen/layout.py`. Map 1600 × 1376 m.
 
 - **Downtown:** 4-tile pitch, 3×3 lots, straight canal on row 34 with a bridge at every street,
   alleys on tile edges. Ring road around it, inset 64 m from the shore.
@@ -105,10 +106,13 @@ Plus: Island Track (race/TA), Spillway Bowl (trick battle), Summit Launch (crash
 ## Todo
 
 ### Phase 0: pipeline
-- [ ] Move `gen_v8.py` + `geo.py` to `scripts/stunt_city_gen/`, split into `layout.py` (writes `layout.json`) and `preview.py`; mockup output unchanged
-- [ ] `blender_build.py`: terrain heightfield + road ribbons → `.blend` + `.glb`; render a top-down check image
-- [ ] New level scene with the GLB (working name until the swap); add to `LevelManager` (enum + both dicts)
-- [ ] `StuntCityLayout` @tool node: Rebuild button, instances props from `layout.json`
+- [x] Move the generator to `scripts/stunt_city_gen/`, split into `layout.py` (writes `layout.json`) and `preview.py`; mockup output unchanged
+- [x] `blender_build.py`: terrain heightfield + road ribbons → `.blend` + `.glb`
+- [x] New level scene `stunt_city_2.tscn` with the GLB (working name until the swap)
+- [ ] Add it to `LevelManager` (enum + both dicts) so it's playable
+- [x] `StuntCityLayout` @tool node: Rebuild button, instances props from `layout.json`
+- [ ] Side-road corners on steep hill roads overlap the main road by up to ~1 m (needs junction patches)
+- [ ] Flyover ramp ends overlap the frontage street below them
 
 ### Phase 1: slice (Heights + Spillway race)
 - [ ] Hill terrain, hill roads, pond + dam, spillway channel, waterfall pool, bowl, flyover deck + ground street
