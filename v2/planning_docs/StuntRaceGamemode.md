@@ -173,25 +173,27 @@ partial fill.
 - Ramps & trick-friendly design
 - Curvy roads
 - Long straightaway
-- No shortcuts
+- Risky shortcuts and boost lines (SSX Tricky style), see [MAP_REWORK](./stunt_city_planning/MAP_REWORK.md#races)
 
 ### Ramps & routing (brainstormed)
 
-> Core rule: no shortcuts, so a ramp is never a time skip — it's a **style/boost line that
-> costs risk**. Same distance as the ground route, more reward, more danger. (MVP ramps are
-> plain blockout kickers; the *environmental* framing below is the post-MVP version.)
+> Core rule: every ramp line **costs risk**. Two kinds of branch: a **shortcut** is shorter
+> but gated by a gap or drop (miss = crash or water); a **boost line** is the same distance as
+> the ground route but trick terrain, so it's faster through boost, not distance. Branches rejoin
+> before the next checkpoint. (MVP ramps are plain blockout kickers; the *environmental* framing
+> below is the post-MVP version.)
 
 - **Ramps are environmental, not skate-park kickers.** In a city that's broken overpasses,
   collapsed bridge gaps, construction ramps, parking-garage spirals, highway on/off-ramps, hill
   crests. They read as the world, not placed toys — and the terrain+road system gives crest-launches
   for free (long straightaway → crest at the end = natural big air).
-- **The air line vs. ground line fork — the fun.** At a corner or gap, two routes of *equal
-  distance*: ground line is safe and low-scoring; the ramp line launches you over/across for trick
-  time, but risks a crash (voids combo) and an awkward landing. Risk traded for style, not distance.
+- **The air line vs. ground line fork — the fun.** At a corner or gap, two routes: ground
+  line is safe and low-scoring; the ramp line launches you over/across for trick time (or cuts the
+  corner), but risks a crash (voids combo) and an awkward landing. Risk traded for style or time.
   This fork is where the risk/reward loop lives in physical space. **Nail this single junction
   first** — if choosing it is fun, ramps are earning their place.
 - **Boost pickups at the apex of the arc.** Since boost *is* fuel, the air line is the
-  boosted line — even a non-trickster wants it, without it being a shortcut. Stylish line =
+  boosted line — even a non-trickster wants it, even where it's no shorter. Stylish line =
   boosted line.
 - **Chain ramps into combo runs.** Sequence ramp → smooth trickable road → rail → rooftop → next
   ramp so a skilled player keeps the combo alive across gaps (what `COMBO_GRACE_SECS` is for). Road

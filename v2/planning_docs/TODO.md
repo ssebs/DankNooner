@@ -26,6 +26,7 @@
 > Don't forget, have fun :D
 
 - [ ] [WIP MISC](_ScratchPad.md)
+- [ ] [StuntCity map rework](./stunt_city_planning/MAP_REWORK.md)
 
 
 - [ ] [Progression/Challenges](./Progression.md)

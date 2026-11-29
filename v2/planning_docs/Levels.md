@@ -17,7 +17,7 @@ re-entry of free roam to take effect. Two caveats:
 
 - Rider count is capped by the level's distinct AI lanes — traffic spawns one rider
   per lane to spread them out, so a small road network silently ignores the excess.
-- Maps with no `RoadManager` get no traffic at all, whatever the settings say.
+- Maps with no baked `TrafficNetwork` get no traffic at all, whatever the settings say.
 
 Per-map vehicle *rosters* live on the same resource: `bike_roster` / `car_roster`
 limit which skins that map rolls (city spawns cars, racetrack spawns bikes). Leave a
