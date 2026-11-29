@@ -194,6 +194,7 @@
   - [ ] Wheelie + RIGHT animation (hand grab) — IK hand twd ground
   - [ ] more wheelie tricks
 - [ ] trick animation to move up then play the mixamo anims
+- [ ] improve trick animation / fluidity
 
 ### Cutscenes
 - [ ] dynamic, use animation player to define

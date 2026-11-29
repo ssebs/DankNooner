@@ -38,9 +38,11 @@ Make a hoodie
 
 
 - [ ] Slow down racers, but make it feel fast. 
+  - [ ] sense of speed vs actual speed, GTA VI is a good reference
 - [ ] Racers too fast if you crash you don't see anyone. Come catch up needed, more incentive to do tricks needed too. Dynamic speed?
 
 - [ ] Stunt Race => SSX Tricky but for Motorcycles
+  - [ ] aka 1 SSX run should be a stunt race
 
 ---
 
@@ -68,6 +70,8 @@ Make a hoodie
 
 - [ ] tweaks
   - [ ] time attack race 1 shouldnt make you drive there first
+  - [ ] bunny hop on ramp should give more height
+  - [ ] GTA VI style wheelie wobble when turning
   - [ ] add sounds when body hits the ground
   - [ ] preview audio values in settings, but only save on save.
   - [ ] Hdr / sdr testing with multiple monitors 
