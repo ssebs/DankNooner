@@ -28,7 +28,7 @@ SEA = -1.0                   # water surface (sea, canal, waterfall pool)
 SEABED = -2.5                # height at the shoreline
 BEACH = 24                   # beach width (m)
 
-ISLAND = [(32, 128), (864, 128), (864, 672), (32, 672)]
+ISLAND = [(32, 128), (864, 128), (864, 608), (32, 608)]  # south shore puts the cable bridge's straight over water
 MAIN = [(960, 128), (1600, 128), (1600, 1376), (0, 1376), (0, 864), (704, 864), (960, 608)]
 
 
@@ -77,6 +77,19 @@ def hill(p):
          + g(1260, 680, 70, 90, 16))
     h -= 10 * math.exp(-(dist_line(p, SPILL) / 38) ** 2) * min(1, h / 20)  # valley the spillway sits in
     return max(0.0, h)
+
+
+def natural(p):
+    """Land height before coast, roads and water: Downtown on a plateau above Canals, gentle rolls
+    everywhere (crests on the long straights), plus the hill."""
+    x, y = p
+    if pip(p, ISLAND):
+        base = 5.0
+    else:
+        base = 3 + 5 * smoothstep((784 - x) / 96)
+    h = hill(p)
+    rolls = 2.5 * math.sin(x / 64) * math.sin(y / 80) * (1 - smoothstep(h / 16))  # the hill has its own
+    return base + rolls + h
 
 
 # ---------------- roads ----------------
@@ -153,13 +166,28 @@ road("bowl-s", "street", [(BOWL[0], BOWL[1] + BOWL_R), (BOWL[0], tc(40))], ends=
 
 # Island: original road-generator track + bay bridge (lands on downtown col 6) + broken-bridge stub.
 _ch = json.load(open(os.path.join(HERE, "island_chains.json")))
-_mv = lambda pts: [(x + 40, y + 60) for x, y in pts]
+ISLAND_SHIFT = (40, 60)  # old map -> this map, for everything kept from the old island side
+_mv = lambda pts: [(x + ISLAND_SHIFT[0], y + ISLAND_SHIFT[1]) for x, y in pts]
 _trk = _mv(_ch["IslandTrack"])
 road("island-track", "track", catmull(_trk + _trk[:1], 12), ends=("open", "open"))
-road("bay-bridge", "street", catmull(_mv(_ch["Bridgeroad2"]), 12) + [(tc(6), 800), (tc(6), tc(28))], ends=("open", "j"))
+# The cable bridge: track -> curve -> straight across the bay. Its straight continues north as a runway,
+# so the curve leaves it at BRIDGE_FORK, clear of the deck ramp.
+_br = _mv(_ch["Bridgeroad2"])
+BRIDGE_FORK = (_br[3][0], _br[3][1] - 50)
+road("bay-bridge", "street", fillet([BRIDGE_FORK, (_br[4][0], 780), (tc(6), 820), (tc(6), tc(28))], 24))
+road("bay-link", "street", catmull([_br[0], (_br[1][0], _br[1][1] - 20), (_br[2][0], _br[2][1] - 30), BRIDGE_FORK], 12),
+     ends=("open", "j"))
 _near = min(road_named("island-track")["pts"], key=lambda p: math.dist(p, BROKEN[0]))
 road("gap", "gap", [BROKEN[1], BROKEN[0]], ends=("open", "open"))
 road("broken-e", "street", catmull([_near, (780, 362), BROKEN[0]]), ends=("open", "open"))
+
+# Corkscrew runways (from the old map): a long straight runs on past a junction into a dead end, where a
+# corkscrew sits. (name, junction end, dead end)
+RUNWAYS = [("runway-island", BRIDGE_FORK, (183, 420)),      # straight on off the cable bridge
+           ("runway-quay", (tc(31), tc(7)), (tc(31), 176)),   # quay straight past docks-n
+           ("runway-canal", (tc(22), tc(36)), (856, tc(36)))]  # downtown row 36 on past col 22
+for _name, _a, _b in RUNWAYS:
+    road(_name, "street", [_a, _b], ends=("j", "cul"))
 
 
 def snap_ends():
@@ -252,10 +280,10 @@ def validate():
     for rd in ROADS:
         if rd["kind"] in ("hill", "ring", "street"):
             pts = resample(densify(rd["pts"], 4), 32)
-            gs = [(abs(hill(b) - hill(a)) / max(1, math.dist(a, b)), a) for a, b in zip(pts, pts[1:])
+            gs = [(abs(natural(b) - natural(a)) / max(1, math.dist(a, b)), a) for a, b in zip(pts, pts[1:])
                   if on_land(a, 0) and on_land(b, 0)]
             if gs:
-                grades[rd["name"]] = (max(gs), hill(pts[0]), hill(pts[-1]), plen(pts))
+                grades[rd["name"]] = (max(gs), natural(pts[0]), natural(pts[-1]), plen(pts))
     for k, ((g, at), *_r) in grades.items():
         if g > MAX_GRADE:
             probs.append((f"grade {g:.0%}", k, at))
@@ -277,35 +305,51 @@ def spill_bed(s):
     """Bed height s metres down the spillway: 3 m under the valley floor, never below 0.5, rising to the lip."""
     p = SPILL_DENSE[min(len(SPILL_DENSE) - 1, int(s / SPILL_LEN * (len(SPILL_DENSE) - 1)))]
     lip = FALLS_LIP * smoothstep((s - (SPILL_LEN - 220)) / 220)
-    return max(hill(p) - 3, 0.5, lip)
+    return max(natural(p) - 3, 0.5, lip)
+
+
+SPILL_RIM = 18      # m off the centreline: 10 m flat bed, then an 8 m quarter-pipe wall 4 m high
+SPILL_LIP = 20      # the concrete runs flat past the rim to here
+
+
+def spill_cross(d, bed):
+    """Spillway surface height d metres off the centreline."""
+    return bed + 4 * (max(0.0, min(d, SPILL_RIM) - 10) / 8) ** 2
+
+
+def spill_at(p):
+    """(distance off the centreline, arc length) where p is beside the concrete channel, else None."""
+    if not (_spill_bbox[0] < p[0] < _spill_bbox[2] and _spill_bbox[1] < p[1] < _spill_bbox[3]):
+        return None
+    d, s = nearest_on_line(p, SPILL_DENSE)
+    return (d, s) if s >= SPILL_START else None
 
 
 def shape_spill(p, h):
-    """Concrete U-channel: flat bed, 4 m quarter-pipe walls; cut into the hill or raised on a levee."""
-    if not (_spill_bbox[0] < p[0] < _spill_bbox[2] and _spill_bbox[1] < p[1] < _spill_bbox[3]):
+    """Ground around the channel: cut into the hill or raised on a levee up to the rim."""
+    at = spill_at(p)
+    if at is None or at[0] > 70:
         return h
-    d, s = nearest_on_line(p, SPILL_DENSE)
-    if s < SPILL_START or d > 70:
-        return h
-    b = spill_bed(s)
-    if d < 10:
-        return b
-    if d < 18:
-        return b + 4 * ((d - 10) / 8) ** 2
-    rim = b + 4
-    return min(h, rim + (d - 18)) if h >= rim else max(h, rim - (d - 18) / 3)
+    d, s = at
+    rim = spill_cross(SPILL_RIM, spill_bed(s))
+    if d < SPILL_RIM:
+        return spill_cross(d, spill_bed(s))
+    return min(h, rim + (d - SPILL_RIM)) if h >= rim else max(h, rim - (d - SPILL_RIM) / 3)
+
+
+def bowl_cross(d):
+    """Bowl surface height d metres from its centre: flat floor, 5 m quarter-pipe, flat lip to the rim."""
+    if d < BOWL_R - 26:
+        return 0.5
+    return 0.5 + 5 * (min(d - (BOWL_R - 26), 22) / 22) ** 2
 
 
 def shape_bowl(p, h):
-    """Dry bowl raised on a mound so the floor stays above the sea plane."""
+    """Mound the bowl sits on, so its floor stays above the sea plane."""
     d = math.dist(p, BOWL)
     if d > BOWL_R + 20:
         return h
-    if d < BOWL_R - 26:
-        return 0.5
-    if d < BOWL_R - 4:
-        return 0.5 + 5 * ((d - (BOWL_R - 26)) / 22) ** 2
-    return max(h, 5.5 - max(0, d - BOWL_R) / 3)
+    return bowl_cross(d) if d < BOWL_R else max(h, bowl_cross(BOWL_R) - (d - BOWL_R) / 3)
 
 
 def shaped(p):
@@ -313,7 +357,7 @@ def shaped(p):
     d = coast_dist(p)
     if d < 0:
         return max(-8.0, SEABED + d * 0.25)
-    h = hill(p)
+    h = natural(p)
     if d < BEACH:
         h = SEABED + (h - SEABED) * smoothstep(d / BEACH)
     return shape_bowl(p, shape_spill(p, h))
@@ -343,10 +387,11 @@ def road_profile(rd):
         j = i
         while j + 1 < len(pts) and water[j + 1]:
             j += 1
-        ends = [base[k] for k in (i - 1, j + 1) if 0 <= k < len(pts)]
-        sea = any(coast_dist(pts[k]) < 0 for k in range(i, j + 1))
-        deck = max(max(ends) if ends else 0.0, 0.0) + (5.0 if sea else 2.5)
         ramp = 10  # samples (40 m)
+        sea = any(coast_dist(pts[k]) < 0 for k in range(i, j + 1))
+        reach = ramp if sea else 1  # a sea bridge clears the land where its ramps start, not the beach
+        ends = [base[k] for k in (i - reach, j + reach) if 0 <= k < len(pts)]
+        deck = max(max(ends) if ends else 0.0, 0.0) + (5.0 if sea else 2.5)
         for k in range(max(0, i - ramp), min(len(pts), j + ramp + 1)):
             t = 1.0 if i <= k <= j else 1 - (i - k if k < i else k - j) / ramp
             h[k] = max(h[k], base[k] + (deck - base[k]) * smoothstep(t))
@@ -354,7 +399,7 @@ def road_profile(rd):
     return [(p[0], p[1], h[k], water[k] or h[k] > base[k] + 0.3, base[k]) for k, p in enumerate(pts)]
 
 
-ROAD_BLEND = 12      # terrain blends back to natural over this many metres past the road edge
+ROAD_BLEND = 24      # terrain blends back to natural over this many metres past the road edge
 _CELL = 24
 PRIORITY = {"ring": 0, "street": 1, "hill": 1, "track": 2, "alley": 2}
 
@@ -425,37 +470,101 @@ POND_SURF = min(shaped((POND[0] + POND[2] * math.cos(a / 16 * math.tau), POND[1]
                 for a in range(16)) - 0.6
 
 
-def ground_height(p):
-    """Final terrain height: shaped terrain, flattened under roads, then canal / pool / pond carved."""
-    h = apply_roads(p, shaped(p))
-    # Each water body is a bowl whose bank keeps rising outward (1:2), so min() never leaves a step.
+def carve_water(p, h):
+    """Canal, pool and pond. Each is a bowl whose bank keeps rising outward (1:2), so min() never leaves a step."""
     dc = dist_line(p, CANAL) if abs(p[1] - 1140) < 160 else 1e9
     h = min(h, -3.0 + max(0.0, dc - 14) * 0.5)
     db = math.dist(p, BASIN[:2])
     h = min(h, -4.0 + max(0.0, db - (BASIN[2] - 8)) * 0.5)
     r = math.sqrt(((p[0] - POND[0]) / POND[2]) ** 2 + ((p[1] - POND[1]) / POND[3]) ** 2)  # 1 = rim
-    h = min(h, POND_SURF - 3.0 + max(0.0, r - 0.8) * POND[3] * 0.42)  # waterline at the rim
+    return min(h, POND_SURF - 3.0 + max(0.0, r - 0.8) * POND[3] * 0.42)  # waterline at the rim
+
+
+# Roads, the spillway and the bowl are their own meshes at exact heights (blender_build.py). The terrain
+# is a coarse grid snapped to TERRAIN_STEP and held BUILT_GAP under them, so it never pokes through.
+TERRAIN_STEP = 1.0
+BUILT_GAP = 0.3
+BUILT_MARGIN = 12    # m past a built surface's edge; an 8 m grid triangle spans 11.3 m
+
+
+def built_surface(p):
+    """Height of the road, spillway or bowl surface at p, or None off them. Ground roads share one
+    height function, so overlapping road meshes at a junction agree."""
+    near = _hash_query(_road_hash, p)
+    if near and min(d for d, _h in near.values()) <= 0:
+        return apply_roads(p, shaped(p))
+    at = spill_at(p)
+    if at and at[0] <= SPILL_LIP:
+        return spill_cross(at[0], spill_bed(at[1]))
+    if math.dist(p, BOWL) <= BOWL_R:
+        return bowl_cross(math.dist(p, BOWL))
+    return None
+
+
+def built_cap(p, margin=BUILT_MARGIN):
+    """Highest the terrain may be at p without poking through a built surface within `margin` of it.
+    A straight triangle edge under a quarter-pipe bulges above its curve, so the ground under the
+    spillway and the bowl sits at their floor; around them it sits at their rim."""
+    cap = math.inf
+    for d, road_h in _hash_query(_road_hash, p).values():
+        if d < margin:
+            cap = min(cap, road_h - BUILT_GAP)
+    at = spill_at(p)
+    if at and at[0] < SPILL_LIP + margin:
+        bed = spill_bed(at[1])
+        cap = min(cap, (bed if at[0] <= SPILL_LIP else spill_cross(SPILL_RIM, bed)) - BUILT_GAP)
+    d = math.dist(p, BOWL)
+    if d < BOWL_R + margin:
+        cap = min(cap, bowl_cross(0 if d <= BOWL_R else BOWL_R) - BUILT_GAP)
+    return cap
+
+
+# Levelled ground under buildings: (x0, y0, x1, y1, height), filled in once lots are placed. Inside a pad
+# the ground is exactly flat; it blends back out over PAD_BLEND.
+PADS = []
+PAD_BLEND = 8
+_PAD_CELL = 64
+_pad_hash = {}
+
+
+def add_pad(x0, y0, x1, y1):
+    """Level the ground under a footprint, at its snapped height but never above a nearby road."""
+    c = ((x0 + x1) / 2, (y0 + y1) / 2)
+    h = min(round(carve_water(c, apply_roads(c, shaped(c))) / TERRAIN_STEP) * TERRAIN_STEP, built_cap(c, 24))
+    pad = (x0, y0, x1, y1, h)
+    PADS.append(pad)
+    for gx in range(int((x0 - PAD_BLEND) // _PAD_CELL), int((x1 + PAD_BLEND) // _PAD_CELL) + 1):
+        for gy in range(int((y0 - PAD_BLEND) // _PAD_CELL), int((y1 + PAD_BLEND) // _PAD_CELL) + 1):
+            _pad_hash.setdefault((gx, gy), []).append(pad)
     return h
 
 
+def apply_pads(p, h):
+    near = []
+    for x0, y0, x1, y1, ph in _pad_hash.get((int(p[0] // _PAD_CELL), int(p[1] // _PAD_CELL)), ()):
+        d = max(x0 - p[0], p[0] - x1, y0 - p[1], p[1] - y1)  # <= 0 inside the footprint
+        if d <= 0:
+            return ph
+        near.append((d, ph))
+    if not near:
+        return h
+    d, ph = min(near)
+    return h + (ph - h) * (1 - smoothstep(d / PAD_BLEND)) if d < PAD_BLEND else h
+
+
+def ground_height(p):
+    """Final terrain height: shaped terrain blended onto roads, water carved, snapped to TERRAIN_STEP,
+    building pads levelled, then held under the built surfaces."""
+    h = round(carve_water(p, apply_roads(p, shaped(p))) / TERRAIN_STEP) * TERRAIN_STEP
+    return min(apply_pads(p, h), built_cap(p))
+
+
 def surface_class(p):
-    """Which mesh a terrain face belongs to: concrete (spillway, bowl), sand (beach), seabed, roadbed (the
-    terrain under a road: stable collision, since grass/sand sit on the unstable layer), grass."""
-    near = _hash_query(_road_hash, p)
-    if near and min(d for d, _h in near.values()) < 1 and not is_water(p):
-        return "roadbed"
+    """Which terrain mesh a face belongs to: seabed, sand (beach) or grass."""
     d = coast_dist(p)
     if d < 0:
         return "seabed"
-    if d < BEACH:
-        return "sand"
-    if math.dist(p, BOWL) < BOWL_R:
-        return "concrete"
-    if _spill_bbox[0] < p[0] < _spill_bbox[2] and _spill_bbox[1] < p[1] < _spill_bbox[3]:
-        dd, s = nearest_on_line(p, SPILL_DENSE)
-        if dd < 18 and s >= SPILL_START:
-            return "concrete"
-    return "grass"
+    return "sand" if d < BEACH else "grass"
 
 
 # ---------------- races: SSX-style courses ----------------
@@ -493,7 +602,7 @@ def along_track(m, sgn):
     return _tk[i]
 
 
-BRIDGE_START = road_named("bay-bridge")["pts"][0]
+BRIDGE_START = road_named("bay-link")["pts"][0]  # on the track
 FALLS_TOP = SPILL[-1]
 RACES = [
     dict(n=1, name="Heights Descent", typ="Stunt race",
@@ -537,7 +646,7 @@ RACES = [
                     [(tc(10), tc(32)), (tc(10), 1076), (tc(14) - 12, 1076), (tc(14), 1092)]),
                    ("boost", "Back alley: dumpster kickers, no traffic, out under the flyover",
                     [(tc(14), tc(36)), (tc(14), tc(38) + 16), (tc(18), tc(38) + 16), (tc(18), tc(40)), (tc(22), tc(40))])],
-         feats=[("rail", rail_along("bay-bridge", (190, 690), (205, 850), 12), "Bridge railing: long grind across the bay"),
+         feats=[("rail", rail_along("bay-bridge", (183, 640), (195, 840), 7), "Bridge railing: long grind across the bay"),
                 ("kicker", (196, 768), "Bridge crown: air off the mid-span hump"),
                 ("boost", (tc(8) + 16, tc(30) - 20), "Boost over the alley gap"),
                 ("kicker", (tc(14), 1104), "Canal hump bridge"),
@@ -585,11 +694,15 @@ def near_i(line, p):
 
 
 def surface_h(p, layer=0):
-    """Height a rider is at: the flyover deck on layer 1, a bridge deck where one is, else the terrain."""
+    """Height a rider is at: the flyover deck on layer 1, a bridge deck where one is, a road / spillway /
+    bowl surface, else the terrain."""
     if layer:
         return min(PROFILES["ring-flyover"], key=lambda s: math.dist(s[:2], p))[2]
     deck = min(_ELEVATED, key=lambda s: math.dist(s[:2], p))
-    return deck[2] if math.dist(deck[:2], p) < 9 else ground_height(p)
+    if math.dist(deck[:2], p) < 9:
+        return deck[2]
+    built = built_surface(p)
+    return ground_height(p) if built is None else built
 
 
 def unit(dx, dy):
@@ -692,7 +805,7 @@ def export_race(rc):
     for pts in rails:
         seg = resample(densify(pts, 2), 20)
         for a, b in zip(seg, seg[1:]):
-            out["rails"].append(dict(a=to_godot(a[0], a[1], ground_height(a)), b=to_godot(b[0], b[1], ground_height(b))))
+            out["rails"].append(dict(a=to_godot(a[0], a[1], surface_h(a)), b=to_godot(b[0], b[1], surface_h(b))))
     acc = 0.0
     for k in range(1, len(line)):
         acc += math.dist(line[k - 1], line[k])
@@ -813,6 +926,12 @@ def hill_houses():
 
 LOTS, YARDS = place_lots()
 HOUSES = hill_houses()
+for _name, _c, _r, _w, _h, _rot in LOTS:
+    add_pad(_c * T, _r * T, (_c + _w) * T, (_r + _h) * T)
+for (_x, _y), _f in HOUSES:
+    add_pad(_x - 12, _y - 12, _x + 12, _y + 12)
+for (_x, _y), _c, _s in GAS_STATIONS.values():
+    add_pad(_x - 16, _y - 16, _x + 16, _y + 16)
 
 
 # ---------------- street dressing ----------------
@@ -893,6 +1012,26 @@ def export_props():
     return out
 
 
+def export_structures():
+    """Kept from the old map: the cable bridge's towers and pillars (graybox parts, moved with the bridge
+    onto its new deck) and a corkscrew at the end of each runway."""
+    out = []
+    parts = json.load(open(os.path.join(HERE, "bridge_supports.json")))["parts"]
+    mid_x = sum(pt["origin"][0] for pt in parts) / len(parts)
+    mid_z = sum(pt["origin"][2] for pt in parts) / len(parts)
+    mid = (mid_x - GODOT_OFFSET[0] + ISLAND_SHIFT[0], mid_z - GODOT_OFFSET[1] + ISLAND_SHIFT[1])
+    dy = surface_h(mid) - 0.2  # the old deck sat at y 0.2
+    for pt in parts:
+        r = pt["basis_rows"]
+        x, y, z = pt["origin"]
+        out.append(dict(scene="graybox", x=round(x + ISLAND_SHIFT[0], 2), y=round(y + dy, 2), z=round(z + ISLAND_SHIFT[1], 2),
+                        basis=[r[0], r[3], r[6], r[1], r[4], r[7], r[2], r[5], r[8]], set=pt["set"]))
+    for _name, a, b in RUNWAYS:
+        d = unit(b[0] - a[0], b[1] - a[1])
+        out.append(dict(xform(b, surface_h(b), yaw_z((-d[0], -d[1]))), scene="corkscrew"))  # rides in along local -Z
+    return out
+
+
 def main():
     if "--check" in sys.argv:
         for k, ((g, at), h0, h1, L) in GRADES.items():
@@ -903,7 +1042,7 @@ def main():
         return
     os.makedirs(os.path.dirname(LAYOUT_JSON), exist_ok=True)
     with open(LAYOUT_JSON, "w") as f:
-        json.dump(dict(tile=T, size=[W, H], godot_offset=GODOT_OFFSET, props=export_props(),
+        json.dump(dict(tile=T, size=[W, H], godot_offset=GODOT_OFFSET, props=export_props(), structures=export_structures(),
                        races=[export_race(rc) for rc in RACES], dressing=export_dressing()), f, indent=1)
     print("wrote", os.path.relpath(LAYOUT_JSON, REPO), "-", len(PROBS), "validator problems")
 

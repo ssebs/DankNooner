@@ -36,6 +36,10 @@ hand-tweak; hand edits in Godot that the next regeneration wipes.
 | Downtown is a straight grid (was "warped grid"): props need 90° | Claude, unchallenged |
 | One waterway (second canal dropped); hill 48 m; max road grade 18% | Claude, unchallenged |
 | Old map becomes WheelieTown, new map takes the StuntCity name | user |
+| Keep from the old map: cable bridge, bridge over road, island track, long runways into the corkscrews; rebuilt by the generator, not copied as road-generator nodes | user |
+| Terrain on a grid like the old map (vertices only move up/down, heights snapped), finer than 32 m; curved roads higher res | user |
+| Roads, decks, spillway, bowl are separate meshes at exact heights; terrain held just under them | Claude, from "go for it" |
+| Corkscrew runways moved onto the new race lines (same feature: long straight into a dead-end corkscrew) | Claude, from "go for it" |
 
 ## Pipeline
 
@@ -56,6 +60,12 @@ Godot (levels/racetracks/stunt_city_2/)
   over the flattened terrain that carries collision; `seabed`, `water-deep`, `water-shallow` have none.
 - **Roads:** 32 m corridor per tile, 16 m asphalt (4 lanes × 4 m, matches `TrafficRoad.lane_width`).
   Terrain is flattened across the road and blended into the slope.
+- **Terrain:** a grid of triangles (split along the anti-diagonal so 45° shores stay clean), heights
+  snapped, flat pads under buildings. Built surfaces (roads, decks, spillway, bowl, track barriers)
+  are their own meshes with skirts; the terrain is held a little under them so it never pokes through.
+- **Kept pieces:** the island track and cable bridge come from `island_chains.json`; the bridge's
+  towers/cables from `bridge_supports.json` (both extracted from the old `stunt_city.tscn`), moved
+  together, towers placed by `StuntCityLayout` as graybox props.
 - **Regeneration:** generator → Blender → reimport GLB → press "Rebuild" on `StuntCityLayout`.
   Layout tweaks happen in `layout.py`, never in the generated outputs.
 
@@ -102,6 +112,9 @@ Plus: Island Track (race/TA), Spillway Bowl (trick battle), Summit Launch (crash
   on the main line; branch-taking bots are later.
 - Rooftop lines need same-height roofs; `business_1/2` roof heights unchecked.
 - Crash hookup for water: find the existing lowside/crash entry point before adding anything.
+- Bridge over road: the flyover got the old overpass's walls + pillars, but runs straight above the
+  frontage street. The old one was an S-curve crossing a road at an angle; not reproduced yet.
+- Crescent grade near cul-1 is over the limit from the hill alone (validator's 1 problem).
 
 ## Todo
 

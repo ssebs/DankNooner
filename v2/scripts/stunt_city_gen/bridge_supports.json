@@ -1,0 +1,289 @@
+{
+ "source": "stunt_city.tscn props/BridgeSupports2 (Godot coords, Transform3D text order = basis rows; deck at y 0.2)",
+ "parts": [
+  {
+   "name": "GrayBox_StaticBody19",
+   "basis_rows": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    -936.5,
+    -5.2,
+    420.5
+   ],
+   "set": {
+    "width": 8.0,
+    "height": 10.0,
+    "depth": 8.0,
+    "color_preset": 1
+   }
+  },
+  {
+   "name": "GrayBox_StaticBody20",
+   "basis_rows": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    -952.0,
+    -5.2,
+    420.5
+   ],
+   "set": {
+    "width": 8.0,
+    "height": 10.0,
+    "depth": 8.0,
+    "color_preset": 1
+   }
+  },
+  {
+   "name": "GrayBox_StaticBody21",
+   "basis_rows": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    -936.5,
+    -5.2,
+    314.99
+   ],
+   "set": {
+    "width": 8.0,
+    "height": 10.0,
+    "depth": 8.0,
+    "color_preset": 1
+   }
+  },
+  {
+   "name": "GrayBox_StaticBody22",
+   "basis_rows": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    -952.0,
+    -5.2,
+    314.99
+   ],
+   "set": {
+    "width": 8.0,
+    "height": 10.0,
+    "depth": 8.0,
+    "color_preset": 1
+   }
+  },
+  {
+   "name": "pillars",
+   "basis_rows": [
+    0.965926,
+    -0.258819,
+    0.0,
+    0.258819,
+    0.965926,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    -936.75,
+    17.0,
+    368.0
+   ],
+   "set": {
+    "width": 0.5,
+    "height": 32.0,
+    "depth": 2.0,
+    "color_preset": 1,
+    "neon_edges": true
+   }
+  },
+  {
+   "name": "pillars2",
+   "basis_rows": [
+    0.965926,
+    0.258819,
+    0.0,
+    -0.258819,
+    0.965926,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    -952.75,
+    17.0,
+    368.0
+   ],
+   "set": {
+    "width": 0.5,
+    "height": 32.0,
+    "depth": 2.0,
+    "color_preset": 1,
+    "neon_edges": true
+   }
+  },
+  {
+   "name": "pillars3",
+   "basis_rows": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "origin": [
+    -944.75,
+    31.5,
+    368.0
+   ],
+   "set": {
+    "collision_layer": 0,
+    "collision_mask": 0,
+    "width": 8.0,
+    "height": 2.0,
+    "depth": 2.0,
+    "color_preset": 1,
+    "neon_edges": true
+   }
+  },
+  {
+   "name": "pillars4",
+   "basis_rows": [
+    0.991445,
+    -0.113039,
+    0.065263,
+    0.0,
+    0.5,
+    0.866025,
+    -0.130526,
+    -0.858616,
+    0.495722
+   ],
+   "origin": [
+    -937.028,
+    15.5,
+    395.5
+   ],
+   "set": {
+    "width": 0.5,
+    "height": 64.0,
+    "depth": 2.0,
+    "color_preset": 1,
+    "neon_edges": true
+   }
+  },
+  {
+   "name": "pillars5",
+   "basis_rows": [
+    0.991445,
+    0.113039,
+    -0.065263,
+    0.0,
+    0.5,
+    0.866025,
+    0.130526,
+    -0.858616,
+    0.495722
+   ],
+   "origin": [
+    -952.528,
+    15.5,
+    395.5
+   ],
+   "set": {
+    "width": 0.5,
+    "height": 64.0,
+    "depth": 2.0,
+    "color_preset": 1,
+    "neon_edges": true
+   }
+  },
+  {
+   "name": "pillars6",
+   "basis_rows": [
+    0.991445,
+    -0.113039,
+    -0.065263,
+    0.0,
+    0.5,
+    -0.866025,
+    0.130526,
+    0.858616,
+    0.495722
+   ],
+   "origin": [
+    -937.028,
+    15.5,
+    340.5
+   ],
+   "set": {
+    "width": 0.5,
+    "height": 64.0,
+    "depth": 2.0,
+    "color_preset": 1,
+    "neon_edges": true
+   }
+  },
+  {
+   "name": "pillars7",
+   "basis_rows": [
+    0.991445,
+    0.113039,
+    0.065263,
+    0.0,
+    0.5,
+    -0.866025,
+    -0.130526,
+    0.858616,
+    0.495722
+   ],
+   "origin": [
+    -952.528,
+    15.5,
+    340.5
+   ],
+   "set": {
+    "width": 0.5,
+    "height": 64.0,
+    "depth": 2.0,
+    "color_preset": 1,
+    "neon_edges": true
+   }
+  }
+ ]
+}

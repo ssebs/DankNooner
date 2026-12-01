@@ -1,7 +1,8 @@
 @tool
 ## Builds the generated part of the map from layout.json (written by scripts/stunt_city_gen/layout.py):
-## buildings, street dressing, and one EventStartCircle per race (gas station, grid, checkpoints, ramps,
-## rails, pickups, a Stunt Race + Time Attack event).
+## buildings, structures kept from the old map (cable bridge towers, corkscrews), street dressing, and one
+## EventStartCircle per race (gas station, grid, checkpoints, ramps, rails, pickups, a Stunt Race + Time
+## Attack event).
 ## Press Rebuild after regenerating, then save the scene. Rebuild frees and re-creates every child of
 ## this node, so hand-placed nodes belong elsewhere in the level. Trees snap to the terrain's unstable
 ## collision layer, so the terrain's collision layers must be set before rebuilding.
@@ -13,8 +14,10 @@ class_name StuntCityLayout extends Node3D
 const PROP_SCENES: Dictionary[String, PackedScene] = {
 	"business_1": preload("res://levels/components/props/business_1.tscn"),
 	"business_2": preload("res://levels/components/props/business_2.tscn"),
+	"corkscrew": preload("res://levels/components/props/corkscrew.tscn"),
 	"garage": preload("res://levels/components/garage/garage.tscn"),
 	"gas_station": preload("res://levels/components/props/gas_station.tscn"),
+	"graybox": preload("res://levels/assets/graybox/graybox_staticbody.tscn"),
 	"house_1": preload("res://levels/components/props/house_1.tscn"),
 	"park": preload("res://levels/components/props/park.tscn"),
 	"school": preload("res://levels/components/props/school.tscn"),
@@ -42,6 +45,13 @@ func rebuild():
 	var buildings := _group(self, "Buildings")
 	for entry: Dictionary in data["props"]:
 		_place(buildings, PROP_SCENES[entry["scene"]].instantiate(), entry)
+
+	var structures := _group(self, "Structures")
+	for entry: Dictionary in data["structures"]:
+		var structure: Node3D = PROP_SCENES[entry["scene"]].instantiate()
+		for property: String in entry.get("set", {}):
+			structure.set(property, entry["set"][property])
+		_place(structures, structure, entry)
 
 	var dressing := _group(self, "Dressing")
 	var lightposts := _group(dressing, "Lightposts")
@@ -192,7 +202,11 @@ func _place(parent: Node, node: Node3D, entry: Dictionary, origin := Vector3.ZER
 	parent.add_child(node, true)
 	node.owner = owner
 	node.position = Vector3(entry["x"], entry["y"], entry["z"]) - origin
-	node.rotation.y = deg_to_rad(entry["rot"])
+	if entry.has("basis"):  # tilted parts (bridge cables); "basis" is the three axis columns
+		var b: Array = entry["basis"]
+		node.basis = Basis(Vector3(b[0], b[1], b[2]), Vector3(b[3], b[4], b[5]), Vector3(b[6], b[7], b[8]))
+	else:
+		node.rotation.y = deg_to_rad(entry["rot"])
 
 
 func _group(parent: Node, group_name: String) -> Node3D:

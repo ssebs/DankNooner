@@ -145,22 +145,22 @@ environment = SubResource("Environment_city")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -64, 0)
 
 [node name="InitialSpawn" parent="." unique_id=984152870 instance=ExtResource("6_spawn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -208, 0, 720)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -208, 2.5, 720)
 side = 0
 width = 8.0
 
 [node name="StuntCity2Terrain" parent="." unique_id=949869011 instance=ExtResource("2_terrain")]
 
-[node name="bridge" parent="StuntCity2Terrain" index="0" unique_id=1362888143]
+[node name="barrier" parent="StuntCity2Terrain" index="0" unique_id=1603728465]
 layers = 3
 
-[node name="concrete" parent="StuntCity2Terrain" index="1" unique_id=716820027]
+[node name="bridge" parent="StuntCity2Terrain" index="1" unique_id=1362888143]
 layers = 3
 
-[node name="road" parent="StuntCity2Terrain" index="2" unique_id=22196185]
+[node name="concrete" parent="StuntCity2Terrain" index="2" unique_id=716820027]
 layers = 3
 
-[node name="roadbed" parent="StuntCity2Terrain" index="3" unique_id=185667994]
+[node name="road" parent="StuntCity2Terrain" index="3" unique_id=22196185]
 layers = 3
 
 [node name="sand" parent="StuntCity2Terrain" index="4" unique_id=956050729]
