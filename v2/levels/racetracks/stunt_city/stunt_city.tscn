@@ -886,6 +886,7 @@ metadata/_custom_type_script = "uid://dv0brm8irhlth"
 
 [node name="TrafficNetwork" type="Node3D" parent="." unique_id=1789773144]
 script = ExtResource("3_4h6qj")
+show_in_editor = false
 baked = ExtResource("4_emu8c")
 metadata/_custom_type_script = "uid://dunhh6klysrxg"
 
