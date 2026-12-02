@@ -49,8 +49,8 @@ def base_svg(faded=False, show_lots=True):
             g += f'<rect x="{c*T+3}" y="{r*T+3}" width="{T-6}" height="{T-6}" fill="#3c7a30"/>'
         for name, c, r, w, h, _rot in LOTS:
             g += f'<rect x="{c*T+2}" y="{r*T+2}" width="{w*T-4}" height="{h*T-4}" fill="{PROPS[name][1]}" stroke="#222" stroke-width="1.5"/>'
-        for (x, y), (fx, fy) in HOUSES:
-            g += f'<rect x="-11" y="-11" width="22" height="22" fill="{PROPS["house_1"][1]}" stroke="#222" stroke-width="1.5" transform="translate({x:.0f},{y:.0f}) rotate({math.degrees(math.atan2(fy, fx)):.0f})"/>'
+        for (x, y), (fx, fy), _h in HOUSES:
+            g += f'<rect x="-15" y="-15" width="30" height="30" fill="{PROPS["house_1"][1]}" stroke="#222" stroke-width="1.5" transform="translate({x:.0f},{y:.0f}) rotate({math.degrees(math.atan2(fy, fx)):.0f})"/>'
         s.append(g + "</g>")
     s.append(f'<path d="{poly_d(CANAL)}" fill="none" stroke="#2f5f8f" stroke-width="44"/>')
     s.append(f'<path d="{poly_d(SPILL)}" fill="none" stroke="#d4b07a" stroke-width="40"/>')

@@ -181,6 +181,11 @@ BRIDGE_FORK = (_br[3][0], _br[3][1] - 50)
 road("bay-bridge", "street", fillet([BRIDGE_FORK, (_br[4][0], 780), (tc(6), 820), (tc(6), tc(28))], 24))
 road("bay-link", "street", catmull([_br[0], (_br[1][0], _br[1][1] - 20), (_br[2][0], _br[2][1] - 30), BRIDGE_FORK], 12),
      ends=("open", "j"))
+# Island streets on the tile grid, so the island's houses front a street: north row, a west street
+# bending onto the runway, an east street over broken-e turning west to a cul-de-sac.
+hrow(6, 3, 24, name="isl-n")
+road("isl-w", "street", fillet([(tc(3), tc(6)), (tc(3), tc(16)), (BRIDGE_FORK[0], tc(16))], 16))
+road("isl-e", "street", fillet([(tc(24), tc(6)), (tc(24), tc(17)), (tc(15), tc(17))], 16), ends=("j", "cul"))
 _near = min(road_named("island-track")["pts"], key=lambda p: math.dist(p, BROKEN[0]))
 road("gap", "gap", [BROKEN[1], BROKEN[0]], ends=("open", "open"))
 road("broken-e", "street", catmull([_near, (780, 362), BROKEN[0]]), ends=("open", "open"))
@@ -506,6 +511,11 @@ def road_sample(p):
     return d, _lay(near, shaped(p)), elev
 
 
+def roads_within(p, reach):
+    """How many ground roads come within `reach` of p, measured past their asphalt edge."""
+    return sum(d < reach for d, _h, _e in _hash_query(_deck_hash, p).values())
+
+
 POND_SURF = min(shaped((POND[0] + POND[2] * math.cos(a / 16 * math.tau), POND[1] + POND[3] * math.sin(a / 16 * math.tau)))
                 for a in range(16)) - 0.6
 
@@ -559,30 +569,35 @@ def built_cap(p, margin=BUILT_MARGIN, roads=True):
     return cap
 
 
-# Levelled ground under buildings: (x0, y0, x1, y1, height), filled in once lots are placed. Inside a pad
-# the ground is exactly flat; it blends back out over PAD_BLEND.
-PADS = []
+# Levelled ground under buildings: (centre, depth axis u, half width, half depth, height), filled in once
+# lots are placed. Inside a pad the ground is exactly flat; it blends back out over PAD_BLEND.
 PAD_BLEND = 8
 _PAD_CELL = 64
 _pad_hash = {}
 
 
 def add_pad(x0, y0, x1, y1):
-    """Level the ground under a footprint, at its snapped height but never above a nearby road."""
+    """Level the ground under an axis-aligned footprint, at its snapped height but never above a nearby road."""
     c = ((x0 + x1) / 2, (y0 + y1) / 2)
     h = min(round(carve_water(c, apply_roads(c, shaped(c))) / TERRAIN_STEP) * TERRAIN_STEP, built_cap(c, 24))
-    pad = (x0, y0, x1, y1, h)
-    PADS.append(pad)
-    for gx in range(int((x0 - PAD_BLEND) // _PAD_CELL), int((x1 + PAD_BLEND) // _PAD_CELL) + 1):
-        for gy in range(int((y0 - PAD_BLEND) // _PAD_CELL), int((y1 + PAD_BLEND) // _PAD_CELL) + 1):
-            _pad_hash.setdefault((gx, gy), []).append(pad)
+    add_turned_pad(c, (0.0, 1.0), (x1 - x0) / 2, (y1 - y0) / 2, h)
     return h
+
+
+def add_turned_pad(c, u, half_w, half_d, h):
+    """Level a footprint turned so its depth runs along unit vector u."""
+    pad = (c[0], c[1], u[0], u[1], half_w, half_d, h)
+    r = math.hypot(half_w, half_d) + PAD_BLEND
+    for gx in range(int((c[0] - r) // _PAD_CELL), int((c[0] + r) // _PAD_CELL) + 1):
+        for gy in range(int((c[1] - r) // _PAD_CELL), int((c[1] + r) // _PAD_CELL) + 1):
+            _pad_hash.setdefault((gx, gy), []).append(pad)
 
 
 def apply_pads(p, h):
     near = []
-    for x0, y0, x1, y1, ph in _pad_hash.get((int(p[0] // _PAD_CELL), int(p[1] // _PAD_CELL)), ()):
-        d = max(x0 - p[0], p[0] - x1, y0 - p[1], p[1] - y1)  # <= 0 inside the footprint
+    for cx, cy, ux, uy, half_w, half_d, ph in _pad_hash.get((int(p[0] // _PAD_CELL), int(p[1] // _PAD_CELL)), ()):
+        dx, dy = p[0] - cx, p[1] - cy
+        d = max(abs(dx * uy - dy * ux) - half_w, abs(dx * ux + dy * uy) - half_d)  # <= 0 inside the footprint
         if d <= 0:
             return ph
         near.append((d, ph))
@@ -994,25 +1009,29 @@ def tile_map():
                     or any(math.dist(p, gas) < 34 for gas, _c, _s in GAS_STATIONS.values())):
                 continue
             free[(c, r)] = district(p)
-    return road_t, free
+    return free
 
 
-def lot_facing(c, r, w, h, nat_w, road_t):
-    """Yaw (deg) turning the prop's front (+Z) toward the side of its footprint with the most road, or for
-    an interior lot the side nearest a road. A prop placed rotated (w != natural width) can only face east/west, otherwise north/south."""
-    sides = {0: [(c + i, r + h) for i in range(w)], 180: [(c + i, r - 1) for i in range(w)],
-             90: [(c + w, r + j) for j in range(h)], -90: [(c - 1, r + j) for j in range(h)]}
+FRONT_REACH = SIDEWALK + BANK + 6  # m from a lot's side to the asphalt for the lot to front that road
+
+
+def lot_facing(c, r, w, h, nat_w):
+    """(yaw, gap): the yaw (deg) turning the prop's front (+Z) toward the side of its footprint nearest a
+    road, and that side's distance to the asphalt. A prop placed rotated (w != natural width) can only
+    face east/west, otherwise north/south."""
+    x0, y0, x1, y1 = c * T, r * T, (c + w) * T, (r + h) * T
+    mids = {0: ((x0 + x1) / 2, y1 + 2), 180: ((x0 + x1) / 2, y0 - 2), 90: (x1 + 2, (y0 + y1) / 2), -90: (x0 - 2, (y0 + y1) / 2)}
     if w != h:
         allowed = (0, 180) if w == nat_w else (90, -90)
-        sides = {k: v for k, v in sides.items() if k in allowed}
-    if any(t in road_t for v in sides.values() for t in v):
-        return max(sides, key=lambda k: sum(t in road_t for t in sides[k]))
-    mid = lambda k: (T * (sum(t[0] for t in sides[k]) / len(sides[k]) + .5), T * (sum(t[1] for t in sides[k]) / len(sides[k]) + .5))
-    return min(sides, key=lambda k: min(math.dist(mid(k), G.pts[n]) for n in range(len(G.pts)) if G.layer[n] == 0))  # interior lot
+        mids = {k: v for k, v in mids.items() if k in allowed}
+    gaps = {k: (road_sample(m) or (math.inf,))[0] for k, m in mids.items()}
+    yaw = min(gaps, key=gaps.get)
+    return yaw, gaps[yaw]
 
 
 def place_lots():
-    road_t, free = tile_map()
+    """Props on free tiles that front a road, facing it; the tiles left over (block interiors) are yards."""
+    free = tile_map()
     rng = random.Random(8)
     prefs = {"downtown": [("skyscraper_01", .85), ("business_2", .7), ("business_1", 1)],
              "canals": [("school", .02), ("park", .07), ("house_1", 1)],
@@ -1030,9 +1049,12 @@ def place_lots():
             (w, h), _ = PROPS[name]
             for ww, hh in ((w, h), (h, w)):
                 fp = [(c + i, r + j) for i in range(ww) for j in range(hh)]
-                if all(free.get(t) == d and t not in used for t in fp):
+                if not all(free.get(t) == d and t not in used for t in fp):
+                    continue
+                yaw, gap = lot_facing(c, r, ww, hh, w)
+                if gap <= FRONT_REACH:
                     used.update(fp)
-                    lots.append((name, c, r, ww, hh, lot_facing(c, r, ww, hh, w, road_t)))
+                    lots.append((name, c, r, ww, hh, yaw))
                     once.add(name)
                     break
             else:
@@ -1042,37 +1064,49 @@ def place_lots():
     return lots, yards
 
 
+HOUSE_LOT = 32       # house_1 is a whole tile: yard, fences and its own front sidewalk
+HOUSE_EVERY = 36     # m between hill houses along a road
+HOUSE_MAX_CUT = 5    # m a hill lot may sit above / below the ground at its corners
+
+
 def hill_houses():
-    """Houses along hill roads, 30 m off the centreline; returns (position, unit vector toward the road)."""
+    """House lots along hill roads, squared to the road with their front on the sidewalk's outer edge and
+    levelled at sidewalk height; skipped where they'd hit another road or the water, or need more than
+    HOUSE_MAX_CUT of cut / fill. Returns (centre, unit vector toward the road, height)."""
     out = []
+    back = HALF_WIDTH["hill"] + SIDEWALK + HOUSE_LOT / 2
     for rd in ROADS:
         if rd["kind"] != "hill":
             continue
-        pts = resample(densify(rd["pts"], 4), 40)
+        pts = resample(densify(rd["pts"], 2), HOUSE_EVERY)
         for a, b in zip(pts, pts[1:]):
-            tx, ty = b[0] - a[0], b[1] - a[1]
-            L = math.hypot(tx, ty) or 1
+            mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+            t = unit(b[0] - a[0], b[1] - a[1])
             for sgn in (1, -1):
-                nx, ny = -ty / L * sgn, tx / L * sgn
-                p = (a[0] + nx * 30, a[1] + ny * 30)
-                if (district(p) != "heights" or not on_land(p, 30) or dist_line(p, SPILL) < 34
-                        or ((p[0] - POND[0]) / (POND[2] + 22)) ** 2 + ((p[1] - POND[1]) / (POND[3] + 22)) ** 2 < 1
-                        or any(dist_line(p, o["pts"]) < 22 for o in ROADS if o["kind"] != "gap")
-                        or any(math.dist(p, gas) < 34 for gas, _c, _s in GAS_STATIONS.values())
-                        or any(math.dist(p, q) < 30 for q, _ in out)):
+                n = (-t[1] * sgn, t[0] * sgn)
+                p = (mid[0] + n[0] * back, mid[1] + n[1] * back)
+                lot = [(p[0] + n[0] * i + t[0] * j, p[1] + n[1] * i + t[1] * j)  # front edge held 1 m back
+                       for i in range(-15, 17, 4) for j in range(-16, 17, 4) if abs(i) >= 15 or abs(j) == 16]
+                h = road_sample(mid)[1] + CURB_H
+                ground = [carve_water(q, apply_roads(q, shaped(q))) for q in lot]
+                if (district(p) != "heights" or not all(on_land(q, 4) and not is_water(q) for q in lot)
+                        or dist_line(p, SPILL) < 40
+                        or ((p[0] - POND[0]) / (POND[2] + 30)) ** 2 + ((p[1] - POND[1]) / (POND[3] + 30)) ** 2 < 1
+                        or any((road_sample(q) or (math.inf,))[0] < SIDEWALK for q in lot)
+                        or max(abs(g - h) for g in ground) > HOUSE_MAX_CUT
+                        or any(math.dist(p, gas) < 40 for gas, _c, _s in GAS_STATIONS.values())
+                        or any(math.dist(p, q) < HOUSE_LOT + 2 for q, _f, _h in out)):
                     continue
-                out.append((p, (-nx, -ny)))
+                out.append((p, (-n[0], -n[1]), h))
     return out
-
-
 
 
 LOTS, YARDS = place_lots()
 HOUSES = hill_houses()
 for _name, _c, _r, _w, _h, _rot in LOTS:
     add_pad(_c * T, _r * T, (_c + _w) * T, (_r + _h) * T)
-for (_x, _y), _f in HOUSES:
-    add_pad(_x - 12, _y - 12, _x + 12, _y + 12)
+for _p, _f, _h in HOUSES:
+    add_turned_pad(_p, _f, HOUSE_LOT / 2, HOUSE_LOT / 2, _h)
 for (_x, _y), _c, _s in GAS_STATIONS.values():
     add_pad(_x - 16, _y - 16, _x + 16, _y + 16)
 
@@ -1131,7 +1165,7 @@ def export_dressing():
             if (district(p) in ("heights", "island") and on_land(p, 40) and not is_water(p)
                     and surface_class(p) == "grass"
                     and all(dist_line(p, o["pts"]) > 34 for o in ROADS if o["kind"] != "gap")
-                    and all(math.dist(p, q) > 30 for q, _f in HOUSES)
+                    and all(math.dist(p, q) > 30 for q, _f, _h in HOUSES)
                     and all(math.dist(p, gas) > 40 for gas, _c, _s in GAS_STATIONS.values())
                     and ((p[0] - POND[0]) / (POND[2] + 30)) ** 2 + ((p[1] - POND[1]) / (POND[3] + 30)) ** 2 > 1):
                 trees.append(dict(xform(p, 80, 0), size=TREE_GRID))
@@ -1149,8 +1183,8 @@ def export_props():
         px, py = (c + w / 2) * T, (r + h / 2) * T
         x, y, z = to_godot(px, py, ground_height((px, py)))
         out.append(dict(scene=name, x=x, y=y, z=z, rot=rot))
-    for (px, py), (fx, fy) in HOUSES:
-        x, y, z = to_godot(px, py, ground_height((px, py)))
+    for (px, py), (fx, fy), h in HOUSES:
+        x, y, z = to_godot(px, py, h)
         out.append(dict(scene="house_1", x=x, y=y, z=z, rot=round(math.degrees(math.atan2(fx, fy)), 1)))
     return out
 

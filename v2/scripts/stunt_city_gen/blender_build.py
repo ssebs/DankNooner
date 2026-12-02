@@ -34,12 +34,18 @@ WALL_MIN_SPAN = 60                 # m; shorter decks (canal humps) stay open fo
 PILLAR_EVERY, PILLAR_W = 32, 1.2   # flyover pillars, either side of the street under it
 BARRIER_OFF, BARRIER_H, BARRIER_T = 6, 1.2, 0.4  # island track barriers: metres past the track edge
 BARRIER_STRIPE = 4
+LINE_W = 0.2         # m; glowing road lines: curb edges, centre dividers, lane dashes
+LINE_LIFT = 0.03     # m above the surface they mark
+LANE_DASH = (3, 6)   # m on, m off
+LINE_GLOW = 0.8      # emission strength: a light glow under the level's bloom, not a light source
 
 COLORS = {
     "grass": (0.29, 0.54, 0.23), "sand": (0.79, 0.64, 0.42), "concrete": (0.62, 0.62, 0.60),
     "seabed": (0.16, 0.29, 0.42), "road": (0.17, 0.17, 0.17), "bridge": (0.36, 0.36, 0.37),
     "water": (0.18, 0.37, 0.56), "barrier_red": (0.75, 0.12, 0.12), "barrier_white": (0.9, 0.9, 0.9),
+    "road_line": (0.85, 0.85, 0.85),
 }
+EMISSION = {"road_line": LINE_GLOW}
 
 
 def to_blender(px, py, h):
@@ -52,7 +58,11 @@ def material(name):
     mat = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     mat.diffuse_color = (*COLORS[name], 1.0)
     mat.use_nodes = True
-    mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (*COLORS[name], 1.0)
+    bsdf = mat.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = (*COLORS[name], 1.0)
+    if name in EMISSION:  # exported as glTF emissive + strength, which Godot imports as emission energy
+        bsdf.inputs["Emission Color"].default_value = (1.0, 1.0, 1.0, 1.0)
+        bsdf.inputs["Emission Strength"].default_value = EMISSION[name]
     return mat
 
 
@@ -207,8 +217,9 @@ def level_segment(tri, level):
     return pts if len(pts) == 2 else None
 
 
-def build_ground(sidewalks):
-    """Terrain meshes by surface class, ground roads (road-col) and their sidewalks + curbs (into `sidewalks`)."""
+def build_ground(sidewalks, lines):
+    """Terrain meshes by surface class, ground roads (road-col), their sidewalks + curbs (into `sidewalks`)
+    and a glow line along each curb's top edge (into `lines`)."""
     nx, ny = L.W // STEP, L.H // STEP
     nfx, nfy = L.W // FINE, L.H // FINE
     heights = np.array([[L.ground_height((i * STEP, j * STEP)) for i in range(nx + 1)] for j in range(ny + 1)])
@@ -252,6 +263,13 @@ def build_ground(sidewalks):
                 curb.reverse()
             sidewalks.quad([to_blender(*curb[0].xy, curb[0].s), to_blender(*curb[1].xy, curb[1].s),
                             to_blender(*curb[1].xy, curb[1].s + L.CURB_H), to_blender(*curb[0].xy, curb[0].s + L.CURB_H)], up=False)
+            # The asphalt is left of curb[0] -> curb[1] now, so the glow line steps right, onto the sidewalk
+            (x0, y0), (x1, y1) = curb[0].xy, curb[1].xy
+            ln = math.dist(curb[0].xy, curb[1].xy) or 1.0
+            inward = ((y1 - y0) / ln * LINE_W, -(x1 - x0) / ln * LINE_W)
+            top = [(p.xy, p.s + L.CURB_H + LINE_LIFT) for p in curb]
+            lines.quad([to_blender(*xy, h) for xy, h in top] +
+                       [to_blender(xy[0] + inward[0], xy[1] + inward[1], h) for xy, h in reversed(top)])
         edge = level_segment(tri, L.SIDEWALK) if over_water else None
         if edge:
             top = [to_blender(*p.xy, p.s + L.CURB_H) for p in edge]
@@ -290,6 +308,29 @@ def _fine_tris(u, v, k, upper):
     if (u + v <= k - 2) == upper:
         out.append(((1, 0), (1, 1), (0, 1)))
     return out
+
+
+def build_lines(lines):
+    """Glow lines on two-way roads: a solid centre divider and dashed lane lines halfway to each curb,
+    broken wherever another road comes within its curb (junctions)."""
+    for rd in L.ROADS:
+        if rd["kind"] not in ("ring", "street", "hill") or rd["layer"]:
+            continue
+        hw = L.HALF_WIDTH[rd["kind"]]
+        centre = densify(rd["pts"], 2)
+        for off, dashed in ((0.0, False), (hw / 2, True), (-hw / 2, True)):
+            line = offset(centre, off) if off else centre
+            left, right = offset(line, LINE_W / 2), offset(line, -LINE_W / 2)
+            acc = 0.0
+            for k in range(len(line) - 1):
+                step = math.dist(line[k], line[k + 1])
+                on = not dashed or acc % sum(LANE_DASH) < LANE_DASH[0]
+                acc += step
+                if not on or any(L.roads_within(p, 1.0) > 1 for p in (line[k], line[k + 1])):
+                    continue
+                h0, h1 = (L.road_sample(p)[1] + LINE_LIFT for p in (line[k], line[k + 1]))
+                lines.quad([to_blender(*left[k], h0), to_blender(*right[k], h0), to_blender(*right[k + 1], h1), to_blender(*left[k + 1], h1)])
+    add_mesh("road-lines", lines, ["road_line"])
 
 
 # ---------------- elevated roads ----------------
@@ -485,8 +526,9 @@ def build_water():
 
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    sidewalks = MeshBuffer()
-    build_roads(build_ground(sidewalks))
+    sidewalks, lines = MeshBuffer(), MeshBuffer()
+    build_roads(build_ground(sidewalks, lines))
+    build_lines(lines)
     build_concrete(sidewalks)
     build_barriers()
     build_water()

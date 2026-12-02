@@ -43,6 +43,8 @@ hand-tweak; hand edits in Godot that the next regeneration wipes.
 | Every road gets a curb + sidewalk, then a grass bank down/up to the terrain (no vertical lip) | user |
 | More buildings: fill the island, taller Downtown, fill the Canals gaps | user |
 | Events: Island Track / Bowl / Summit Launch, more set pieces on the race lines, free-roam stunt spots | user |
+| Light white glow lines (like the bikes' neon edges, not too bright): curb top edges, solid centre divider, dashed lane lines | user |
+| Every lot fronts a road and faces it; block interiors are backyards. The island gets its own streets so its houses front one | user |
 | Arrow walls left out of the set pieces: their arrows are world-triplanar, direction unverified without Godot | Claude |
 | Corkscrew runways moved onto the new race lines (same feature: long straight into a dead-end corkscrew) | Claude, from "go for it" |
 
@@ -64,7 +66,8 @@ Godot (levels/racetracks/stunt_city_2/)
 - **Mesh objects** keep the Godot `-col` convention: `terrain-col` (grass, incl. road banks),
   `sand-col`, `road-col` (asphalt, incl. bridge decks on ground roads), `concrete-col` (sidewalks,
   curbs, spillway, bowl), `bridge-col` (flyover, deck sides over water, long-bridge walls),
-  `barrier-col`; `seabed`, `water-deep`, `water-shallow` have no collision.
+  `barrier-col`; `road-lines` (emissive `LINE_GLOW`, under the level's bloom), `seabed`, `water-deep`,
+  `water-shallow` have no collision.
 - **Roads:** 32 m corridor per tile, 16 m asphalt (4 lanes × 4 m, matches `TrafficRoad.lane_width`).
   Ground roads are not strips: `layout.road_sample` gives a distance past the nearest asphalt edge
   (open ends cut square, cul-de-sacs as turning circles), and `blender_build` closes it by
@@ -151,7 +154,9 @@ Plus: Island Track (race/TA, 2 laps), Spillway Bowl (trick battle, grid on the f
 
 ### Phase 2: rest of the map
 - [ ] Downtown, Canals, Docks grids + lots, canal + bridges, island track + bay bridge, broken bridge
-- [x] Buildings: island filled (houses, parks, business_2), taller Downtown, interior lots in Canals/Docks/Downtown facing the nearest road; lots clear of roads + sidewalks (built 2026-12-01, untested)
+- [x] Buildings: island streets (`isl-n`, `isl-w` onto the runway, `isl-e` over broken-e to a cul-de-sac) lined with houses, taller Downtown; a lot is built only where one side is within `FRONT_REACH` of a road, facing it; lots clear of roads + sidewalks (built 2026-12-01, untested)
+- [x] Hill houses: whole-tile lots squared to the road, front on the sidewalk, levelled on a turned pad at sidewalk height, every `HOUSE_EVERY`, skipped past `HOUSE_MAX_CUT` (built 2026-12-01, untested)
+- [x] Glow lines (`road-lines`): curb top edges, centre divider, dashed lane lines, broken at junctions (built 2026-12-01, untested)
 - [ ] `TrafficNetwork` generated from the road graph; bake
 - [x] Gas stations at race starts (fuel-up)
 - [x] Street dressing: lightposts, stop signs at T-junctions, tree bundles
