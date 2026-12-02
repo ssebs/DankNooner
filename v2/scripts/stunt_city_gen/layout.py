@@ -97,6 +97,10 @@ def natural(p):
 # ends: "j" must meet a road, "cul" cul-de-sac, "open" intentionally loose (gap edge, bowl rim)
 ROADS = []
 HALF_WIDTH = {"ring": 9, "street": 8, "hill": 7, "track": 7, "alley": 4}
+SIDEWALK = 3.0       # m of sidewalk past the asphalt edge, CURB_H above it
+CURB_H = 0.15
+BANK = 4.0           # m of grass slope from the sidewalk's outer edge to the terrain
+CUL_EXTRA = 4        # cul-de-sac turning circle radius past the road's half width
 
 
 def road(name, kind, pts, ends=("j", "j"), layer=0):
@@ -404,20 +408,39 @@ _CELL = 24
 PRIORITY = {"ring": 0, "street": 1, "hill": 1, "track": 2, "alley": 2}
 
 
-def _hash_add(table, prof, hw, order):
-    for (x0, y0, r0, e0, g0_), (x1, y1, r1, e1, g1_) in zip(prof, prof[1:]):
-        h0, h1 = (g0_ if e0 else r0), (g1_ if e1 else r1)
-        for c in {(int(x // _CELL), int(y // _CELL)) for x, y in ((x0, y0), (x1, y1))}:
-            table.setdefault(c, []).append((x0, y0, h0, x1, y1, h1, hw, order))
+def _hash_add(table, prof, hw, order, ends, deck):
+    """File a road's segments by cell. The ground table holds elevated spans at the ground under them, the
+    deck table at deck height. Open ends are cut square by a plane across the end, which every segment
+    near it takes so the next segment's round end can't poke past; cul-de-sacs get a turning circle (a
+    zero-length segment)."""
+    xy = [(x, y) for x, y, *_rest in prof]
+    planes = []  # (end point, outward unit vector, indices of the segments it cuts)
+    if math.dist(xy[0], xy[-1]) > 1:  # a loop's ends meet
+        for idx, inner, end in ((0, 1, ends[0]), (-1, -2, ends[1])):
+            if end == "open":
+                d = math.dist(xy[idx], xy[inner])
+                near = range(0, 4) if idx == 0 else range(len(prof) - 5, len(prof) - 1)
+                planes.append((xy[idx], ((xy[idx][0] - xy[inner][0]) / d, (xy[idx][1] - xy[inner][1]) / d), near))
+    segs = []
+    for k, ((x0, y0, r0, e0, g0_), (x1, y1, r1, e1, g1_)) in enumerate(zip(prof, prof[1:])):
+        h0, h1 = (r0, r1) if deck else ((g0_ if e0 else r0), (g1_ if e1 else r1))
+        cuts = tuple((p[0], p[1], o[0], o[1]) for p, o, near in planes if k in near)
+        segs.append((x0, y0, h0, x1, y1, h1, hw, order, e0 or e1, cuts))
+    for (x, y, r, _e, _g), end in ((prof[0], ends[0]), (prof[-1], ends[1])):
+        if end == "cul":
+            segs.append((x, y, r, x, y, r, hw + CUL_EXTRA, order, False, ()))
+    for seg in segs:
+        for c in {(int(x // _CELL), int(y // _CELL)) for x, y in ((seg[0], seg[1]), (seg[3], seg[4]))}:
+            table.setdefault(c, []).append(seg)
 
 
 SEGMENT_BLEND = 2.0  # m; segments nearly as close as the nearest one share in the height (no jumps in bends)
 
 
 def _hash_query(table, p):
-    """Per road near p: {order: (distance past the road edge, road height there)}. The height is a weighted
-    mean over that road's segments, weight 1 for the nearest falling to 0 at SEGMENT_BLEND further, so it
-    varies continuously even where the nearest segment switches inside a bend."""
+    """Per road near p: {order: (distance past the road edge, road height there, nearest segment elevated)}.
+    The height is a weighted mean over that road's segments, weight 1 for the nearest falling to 0 at
+    SEGMENT_BLEND further, so it varies continuously even where the nearest segment switches inside a bend."""
     gx, gy = int(p[0] // _CELL), int(p[1] // _CELL)
     cands, seen = {}, set()
     for i in (-1, 0, 1):
@@ -426,44 +449,61 @@ def _hash_query(table, p):
                 if seg in seen:  # a segment is filed in every cell it touches
                     continue
                 seen.add(seg)
-                x0, y0, h0, x1, y1, h1, hw, order = seg
+                x0, y0, h0, x1, y1, h1, hw, order, elev, cuts = seg
                 dx, dy = x1 - x0, y1 - y0
                 t = max(0.0, min(1.0, ((p[0] - x0) * dx + (p[1] - y0) * dy) / (dx * dx + dy * dy + 1e-9)))
                 d = math.hypot(p[0] - x0 - t * dx, p[1] - y0 - t * dy) - hw
-                cands.setdefault(order, []).append((d, h0 + (h1 - h0) * t))
+                for ex, ey, ox, oy in cuts:
+                    d = max(d, (p[0] - ex) * ox + (p[1] - ey) * oy)
+                cands.setdefault(order, []).append((d, h0 + (h1 - h0) * t, elev))
     best = {}
     for order, segs in cands.items():
-        d1 = min(d for d, _h in segs)
-        ws = [(max(0.0, 1 - (d - d1) / SEGMENT_BLEND), h) for d, h in segs]
-        best[order] = (d1, sum(w * h for w, h in ws) / sum(w for w, _h in ws))
+        d1, _h, elev = min(segs)
+        ws = [(max(0.0, 1 - (d - d1) / SEGMENT_BLEND), h) for d, h, _e in segs]
+        best[order] = (d1, sum(w * h for w, h in ws) / sum(w for w, _h in ws), elev)
     return best
 
 
 def build_profiles():
-    """Profiles by road name + a segment hash of ground roads, ordered by PRIORITY (ring first)."""
-    table, profiles = {}, {}
+    """Profiles by road name + ground and deck segment hashes of ground roads, ordered by PRIORITY (ring first)."""
+    table, decks, profiles = {}, {}, {}
     ground = [rd for rd in ROADS if rd["kind"] in HALF_WIDTH]
     for order, rd in enumerate(sorted(ground, key=lambda r: PRIORITY[r["kind"]])):
         profiles[rd["name"]] = road_profile(rd)
         if not rd["layer"]:
-            _hash_add(table, profiles[rd["name"]], HALF_WIDTH[rd["kind"]], order)
-    return profiles, table
+            for tbl, deck in ((table, False), (decks, True)):
+                _hash_add(tbl, profiles[rd["name"]], HALF_WIDTH[rd["kind"]], order, rd["ends"], deck)
+    return profiles, table, decks
 
 
-PROFILES, _road_hash = build_profiles()
+PROFILES, _road_hash, _deck_hash = build_profiles()
 
 
-def apply_roads(p, h):
-    """Lay each nearby road's surface over height h, lowest priority first. Each road is flat across its
-    width and blends back out over ROAD_BLEND past its edge, so a joining road bends onto the sloped
-    edge of the road it meets, and the result has no steps anywhere."""
-    near = _hash_query(_road_hash, p)
+def _lay(near, h):
     for order in sorted(near, reverse=True):
-        d, road_h = near[order]
+        d, road_h, _e = near[order]
+        d -= SIDEWALK
         if d < ROAD_BLEND:
             w = 1.0 if d <= 0 else 1 - smoothstep(d / ROAD_BLEND)
             h += (road_h - 0.02 - h) * w
     return h
+
+
+def apply_roads(p, h):
+    """Lay each nearby road's surface over height h, lowest priority first. Each road is flat across its
+    width and sidewalks and blends back out over ROAD_BLEND past them, so a joining road bends onto the
+    sloped edge of the road it meets, and the result has no steps anywhere."""
+    return _lay(_hash_query(_road_hash, p), h)
+
+
+def road_sample(p):
+    """For the road surface mesh: (distance past the nearest asphalt edge, surface height with decks at
+    deck height, nearest road elevated there), or None away from roads."""
+    near = _hash_query(_deck_hash, p)
+    if not near:
+        return None
+    d, _h, elev = min(near.values())
+    return d, _lay(near, shaped(p)), elev
 
 
 POND_SURF = min(shaped((POND[0] + POND[2] * math.cos(a / 16 * math.tau), POND[1] + POND[3] * math.sin(a / 16 * math.tau)))
@@ -491,8 +531,8 @@ def built_surface(p):
     """Height of the road, spillway or bowl surface at p, or None off them. Ground roads share one
     height function, so overlapping road meshes at a junction agree."""
     near = _hash_query(_road_hash, p)
-    if near and min(d for d, _h in near.values()) <= 0:
-        return apply_roads(p, shaped(p))
+    if near and min(d for d, _h, _e in near.values()) <= 0:
+        return _lay(near, shaped(p))
     at = spill_at(p)
     if at and at[0] <= SPILL_LIP:
         return spill_cross(at[0], spill_bed(at[1]))
@@ -501,12 +541,12 @@ def built_surface(p):
     return None
 
 
-def built_cap(p, margin=BUILT_MARGIN):
+def built_cap(p, margin=BUILT_MARGIN, roads=True):
     """Highest the terrain may be at p without poking through a built surface within `margin` of it.
     A straight triangle edge under a quarter-pipe bulges above its curve, so the ground under the
     spillway and the bowl sits at their floor; around them it sits at their rim."""
     cap = math.inf
-    for d, road_h in _hash_query(_road_hash, p).values():
+    for d, road_h, _e in (_hash_query(_road_hash, p).values() if roads else ()):
         if d < margin:
             cap = min(cap, road_h - BUILT_GAP)
     at = spill_at(p)
@@ -554,9 +594,10 @@ def apply_pads(p, h):
 
 def ground_height(p):
     """Final terrain height: shaped terrain blended onto roads, water carved, snapped to TERRAIN_STEP,
-    building pads levelled, then held under the built surfaces."""
+    building pads levelled, then held under the spillway and bowl. Roads need no hold: blender_build
+    replaces the terrain around them with the road surface mesh."""
     h = round(carve_water(p, apply_roads(p, shaped(p))) / TERRAIN_STEP) * TERRAIN_STEP
-    return min(apply_pads(p, h), built_cap(p))
+    return min(apply_pads(p, h), built_cap(p, roads=False))
 
 
 def surface_class(p):
@@ -594,8 +635,8 @@ _tk = road_named("island-track")["pts"]
 _ti = min(range(len(_tk)), key=lambda i: math.dist(_tk[i], TRACK_JOIN))
 
 
-def along_track(m, sgn):
-    i, acc = _ti, 0
+def along_track(m, sgn, i=_ti):
+    acc = 0
     while acc < m:
         j = (i + sgn) % len(_tk)
         acc += math.dist(_tk[i], _tk[j]); i = j
@@ -603,6 +644,7 @@ def along_track(m, sgn):
 
 
 BRIDGE_START = road_named("bay-link")["pts"][0]  # on the track
+TRACK_START = min(range(len(_tk)), key=lambda i: math.dist(_tk[i], (520, 285)))  # the top straight
 FALLS_TOP = SPILL[-1]
 RACES = [
     dict(n=1, name="Heights Descent", typ="Stunt race",
@@ -674,8 +716,10 @@ RACES = [
                     [(tc(27), 1150), (900, 1150), (980, 1140), (tc(32), 1130)])],
          feats=[("kicker", p, "Humped bridge") for (p, _a) in crossings([[(tc(c), tc(32)), (tc(c), tc(40))] for c in (22, 27, 32, 37)], [CANAL])]),
 ]
-EXTRA = [(6, "Island Track", "Race / time attack", "Your original road-generator track, unchanged."),
-         (7, "Spillway Bowl", "Trick battle", "Dry concrete bowl beside the waterfall pool (could be your stunt_battle_arena, 6x4 tiles)."),
+RACES.append(dict(n=6, name="Island Track", typ="Race", desc="Two laps of your original track; the bridges and the runway branch off it.",
+                  wps=[g0(*along_track(m, -1, TRACK_START)) for m in range(0, 1400, 100)] + [g0(*_tk[TRACK_START])],
+                  gates=[], branches=[], feats=[]))
+EXTRA = [(7, "Spillway Bowl", "Trick battle", "Dry concrete bowl beside the waterfall pool, kickers and a rail on the floor."),
          (8, "Summit Launch", "Crash launch", "Full send off the cliff road toward the sea.")]
 
 
@@ -684,7 +728,12 @@ GATE_WIDTH = 36            # wider than any road, so branches rejoining at an an
 AUTO_GATE_EVERY = 250      # m between checkpoints on long legs (RaceTask's wrong-way check needs them)
 PICKUP_EVERY = 500         # m between pickup rows on the main line
 NO_RAMP = ("Humped bridge", "Canal hump", "Spillway walls")  # kickers the geometry already provides
-RACE_IDS = {1: "HEIGHTS_DESCENT", 2: "SPILLWAY", 3: "BAY_BRIDGE", 4: "CLIFF_ROAD", 5: "CANAL_LOOP"}
+RACE_IDS = {1: "HEIGHTS_DESCENT", 2: "SPILLWAY", 3: "BAY_BRIDGE", 4: "CLIFF_ROAD", 5: "CANAL_LOOP", 6: "ISLAND_TRACK"}
+EVENTS = {"Stunt race": ["stunt_race", "time_attack"], "Time attack": ["time_attack"], "Race": ["race", "time_attack"]}
+RACE_LAPS = 2              # "race" events; stunt races and time attacks are one run
+KICKER_EVERY = 220         # m of main line without a set piece before a kicker goes in
+KICKER_CLEAR = 40          # m a kicker keeps from junctions, gates, branches and other set pieces
+KICKER_W, KICKER_OFF = 6, 4  # a narrow kicker in the right-hand lanes: optional, traffic passes it
 _ELEVATED = [(x, y, h) for rd in ROADS if rd["kind"] in HALF_WIDTH and not rd["layer"]
              for x, y, h, e, _g in PROFILES[rd["name"]] if e]
 
@@ -773,13 +822,40 @@ def race_gates(rc, line):
     return picked if circuit else picked + [end], circuit
 
 
+def auto_kickers(rc, line, layers, gates):
+    """Set pieces for long featureless straights: a kicker every KICKER_EVERY m, clear of junctions,
+    gates, branches, decks and the authored features."""
+    joins = junctions()
+    busy = [near_i(line, where if kind != "ramp" else where[0]) for kind, where, _l in rc["feats"] if kind != "rail"]
+    busy += [k for _k, _l, pts in rc["branches"] for k in (near_i(line, pts[0]), near_i(line, pts[-1]))] + list(gates)
+    spans = [sorted((near_i(line, pts[0]), near_i(line, pts[-1]))) for _k, _l, pts in rc["branches"]]
+    out, acc = [], 0.0
+    for k in range(1, len(line) - 1):
+        acc += math.dist(line[k - 1], line[k])
+        if acc < KICKER_EVERY or plen(line[k:]) < 100:
+            continue
+        a, b = dir_at(line, max(0, k - 5)), dir_at(line, min(len(line) - 1, k + 5))
+        clear = (a[0] * b[0] + a[1] * b[1] > math.cos(math.radians(10)) and not layers[k]
+                 and all(plen(line[min(k, j):max(k, j) + 1]) > KICKER_CLEAR for j in busy)
+                 and not any(lo <= k <= hi for lo, hi in spans)
+                 and all(math.dist(line[k], j) > KICKER_CLEAR for j in joins)
+                 and all(math.dist(line[k], s[:2]) > KICKER_CLEAR for s in _ELEVATED))
+        if clear:
+            d = dir_at(line, k)
+            p = (line[k][0] - d[1] * KICKER_OFF, line[k][1] + d[0] * KICKER_OFF)  # right of the direction of travel
+            out.append(dict(xform(p, surface_h(p), yaw_z(d)), width=KICKER_W))
+            busy.append(k)
+            acc = 0.0
+    return out
+
+
 def export_race(rc):
     line, layers = RACE_LINES[rc["n"]]
     gates, circuit = race_gates(rc, line)
     gas, circle, _side = GAS_STATIONS[rc["n"]]
     at = lambda k: (line[k], surface_h(line[k], layers[k]))
     d0 = dir_at(line, 0)
-    out = dict(id=RACE_IDS[rc["n"]], circuit=circuit, stunt=rc["typ"] == "Stunt race",
+    out = dict(id=RACE_IDS[rc["n"]], circuit=circuit, events=EVENTS[rc["typ"]], laps=RACE_LAPS,
                circle=to_godot(circle[0], circle[1], ground_height(circle)),
                gas=xform(gas, ground_height(gas), yaw_z(unit(line[0][0] - gas[0], line[0][1] - gas[1]))),
                grid=xform(line[0], at(0)[1], yaw_z((-d0[0], -d0[1]))),
@@ -800,6 +876,7 @@ def export_race(rc):
         elif kind == "boost":
             k = near_i(line, where)
             out["pickups"].append(xform(where, surface_h(where, layers[k]), yaw_x(dir_at(line, k))))
+    out["ramps"] += auto_kickers(rc, line, layers, gates)
     rails = [where for kind, where, _l in rc["feats"] if kind == "rail"]
     rails += [pts for _k, label, pts in rc["branches"] if "rail" in label.lower()]
     for pts in rails:
@@ -813,6 +890,62 @@ def export_race(rc):
             out["pickups"].append(xform(line[k], at(k)[1], yaw_x(dir_at(line, k))))
             acc = 0.0
     return out
+
+
+LAUNCH_WALL = dict(collision_layer=3, width=36.0, height=0.75, depth=0.1, color_preset=4, neon_edges=True)  # as the old map's
+
+
+def export_arenas():
+    """Events without a route: the Spillway Bowl trick battle (grid on the bowl floor, pickups around
+    it) and the Summit Launch crash launch (grid at the summit, a low wall down Ridge Road where it
+    levels out above the cliff, so launches land on the clifftop)."""
+    floor = bowl_cross(0)
+    bowl = dict(id="SPILLWAY_BOWL", circuit=False, events=["trick_battle"], laps=1,
+                circle=to_godot(BOWL[0] + BOWL_R + 30, BOWL[1] + 18, ground_height((BOWL[0] + BOWL_R + 30, BOWL[1] + 18))),
+                grid=xform((BOWL[0], BOWL[1] + 16), floor, yaw_z((0, 1))),  # faces north across the floor
+                checkpoints=[], ramps=[], rails=[], props=[],
+                pickups=[xform((BOWL[0] + 20 * math.cos(a * math.tau / 4), BOWL[1] + 20 * math.sin(a * math.tau / 4)), floor, 0)
+                         for a in range(4)])
+    ridge = densify(road_named("ridge-road")["pts"], 4)  # runs cliff -> summit, so riders head toward index 0
+    g, w = near_i(ridge, (1382, 478)), near_i(ridge, (1415, 312))
+    travel = lambda k: unit(ridge[k - 1][0] - ridge[k + 1][0], ridge[k - 1][1] - ridge[k + 1][1])
+    d = travel(g)
+    circle = (ridge[g][0] - d[1] * 18, ridge[g][1] + d[0] * 18)
+    launch = dict(id="SUMMIT_LAUNCH", circuit=False, events=["crash_launch"], laps=1,
+                  circle=to_godot(circle[0], circle[1], ground_height(circle)),
+                  grid=xform(ridge[g], surface_h(ridge[g]), yaw_z((-d[0], -d[1]))),
+                  checkpoints=[], ramps=[], rails=[], pickups=[],
+                  props=[dict(xform(ridge[w], surface_h(ridge[w]) + LAUNCH_WALL["height"] / 2, yaw_z(travel(w))),
+                              scene="graybox", name="LaunchFenceWall", set=LAUNCH_WALL)])
+    return [bowl, launch]
+
+
+def export_spots():
+    """Free-roam stunt spots, always there: grind rails on both downtown canal banks and the docks
+    quay, launch ramps off the hill cul-de-sacs, and kickers + a rail on the bowl floor."""
+    rails, ramps = [], []
+
+    def rail(a, b, h=None):
+        ha, hb = (h, h) if h is not None else (ground_height(a), ground_height(b))
+        rails.append(dict(a=to_godot(a[0], a[1], ha), b=to_godot(b[0], b[1], hb)))
+
+    bridges = [2, 6, 10, 14, 18, 22]  # downtown columns crossing the straight canal
+    for c0, c1 in zip(bridges, bridges[1:]):
+        for side in (-1, 1):
+            y = CANAL[-1][1] + side * (CANAL_HW + 2)
+            rail((tc(c0) + 20, y), (tc(c1) - 20, y))
+    quay_x = tc(31) - HALF_WIDTH["street"] - SIDEWALK - 3
+    for y0, y1 in ((190, 340), (396, 570)):  # either side of the broken-bridge stub
+        rail((quay_x, y0), (quay_x, y1))
+    for rd in ROADS:
+        if rd["ends"][1] == "cul" and rd["kind"] == "hill":
+            end, before = rd["pts"][-1], rd["pts"][-2]
+            ramps.append(xform(end, surface_h(end), yaw_z(unit(end[0] - before[0], end[1] - before[1]))))
+    floor = bowl_cross(0)
+    for sgn in (-1, 1):  # back to back, launching at the quarter-pipes
+        ramps.append(xform((BOWL[0] + sgn * 10, BOWL[1]), floor, yaw_z((sgn, 0))))
+    rail((BOWL[0], BOWL[1] - 14), (BOWL[0], BOWL[1] + 6), floor)
+    return dict(ramps=ramps, rails=rails)
 
 
 # ---------------- lots: existing prop footprints on the tile grid ----------------
@@ -836,6 +969,13 @@ def district(p):
     return "heights"
 
 
+def clear_of_roads(c, r):
+    """No part of the tile on a road or its sidewalk (curved roads cross tiles at any angle)."""
+    x0, y0 = c * T, r * T
+    edge = [(x0 + k, y0) for k in range(0, T, 4)] + [(x0 + T, y0 + k) for k in range(0, T, 4)] +            [(x0 + T - k, y0 + T) for k in range(0, T, 4)] + [(x0, y0 + T - k) for k in range(0, T, 4)]
+    return all(s is None or s[0] >= SIDEWALK + 1 for s in map(road_sample, edge))
+
+
 def tile_map():
     road_t = set()
     for rd in ROADS:
@@ -847,7 +987,7 @@ def tile_map():
     for c in range(W // T):
         for r in range(H // T):
             p = (tc(c), tc(r))
-            if (c, r) in road_t or not on_land(p, 28):
+            if (c, r) in road_t or not on_land(p, 28) or not clear_of_roads(c, r):
                 continue
             if (dist_line(p, CANAL) < 34 or dist_line(p, SPILL) < 30 or math.dist(p, BOWL) < BOWL_R + 20
                     or math.dist(p, BASIN[:2]) < BASIN[2] + 24
@@ -858,24 +998,27 @@ def tile_map():
 
 
 def lot_facing(c, r, w, h, nat_w, road_t):
-    """Yaw (deg) turning the prop's front (+Z) toward the side of its footprint with the most road.
-    A prop placed rotated (w != natural width) can only face east/west, otherwise north/south."""
+    """Yaw (deg) turning the prop's front (+Z) toward the side of its footprint with the most road, or for
+    an interior lot the side nearest a road. A prop placed rotated (w != natural width) can only face east/west, otherwise north/south."""
     sides = {0: [(c + i, r + h) for i in range(w)], 180: [(c + i, r - 1) for i in range(w)],
              90: [(c + w, r + j) for j in range(h)], -90: [(c - 1, r + j) for j in range(h)]}
     if w != h:
         allowed = (0, 180) if w == nat_w else (90, -90)
         sides = {k: v for k, v in sides.items() if k in allowed}
-    return max(sides, key=lambda k: sum(t in road_t for t in sides[k]))
+    if any(t in road_t for v in sides.values() for t in v):
+        return max(sides, key=lambda k: sum(t in road_t for t in sides[k]))
+    mid = lambda k: (T * (sum(t[0] for t in sides[k]) / len(sides[k]) + .5), T * (sum(t[1] for t in sides[k]) / len(sides[k]) + .5))
+    return min(sides, key=lambda k: min(math.dist(mid(k), G.pts[n]) for n in range(len(G.pts)) if G.layer[n] == 0))  # interior lot
 
 
 def place_lots():
     road_t, free = tile_map()
     rng = random.Random(8)
-    prefs = {"downtown": [("skyscraper_01", .3), ("business_2", .45), ("business_1", 1)],
+    prefs = {"downtown": [("skyscraper_01", .85), ("business_2", .7), ("business_1", 1)],
              "canals": [("school", .02), ("park", .07), ("house_1", 1)],
-             "docks": [("gas_station", .05), ("business_2", .8), ("garage", .3), ("business_1", 1)]}
+             "docks": [("gas_station", .05), ("business_2", .8), ("garage", .3), ("business_1", 1)],
+             "island": [("park", .08), ("business_2", .12), ("house_1", 1)]}
     used, lots, once = set(), [], set()
-    near_road = lambda c, r: any((c + dc, r + dr) in road_t for dc, dr in ((1, 0), (-1, 0), (0, 1), (0, -1)))
     for (c, r), d in sorted(free.items(), key=lambda kv: (kv[0][1], kv[0][0])):
         if d not in prefs or (c, r) in used:
             continue
@@ -887,7 +1030,7 @@ def place_lots():
             (w, h), _ = PROPS[name]
             for ww, hh in ((w, h), (h, w)):
                 fp = [(c + i, r + j) for i in range(ww) for j in range(hh)]
-                if all(free.get(t) == d and t not in used for t in fp) and any(near_road(*t) for t in fp):
+                if all(free.get(t) == d and t not in used for t in fp):
                     used.update(fp)
                     lots.append((name, c, r, ww, hh, lot_facing(c, r, ww, hh, w, road_t)))
                     once.add(name)
@@ -1043,7 +1186,8 @@ def main():
     os.makedirs(os.path.dirname(LAYOUT_JSON), exist_ok=True)
     with open(LAYOUT_JSON, "w") as f:
         json.dump(dict(tile=T, size=[W, H], godot_offset=GODOT_OFFSET, props=export_props(), structures=export_structures(),
-                       races=[export_race(rc) for rc in RACES], dressing=export_dressing()), f, indent=1)
+                       races=[export_race(rc) for rc in RACES] + export_arenas(), spots=export_spots(),
+                       dressing=export_dressing()), f, indent=1)
     print("wrote", os.path.relpath(LAYOUT_JSON, REPO), "-", len(PROBS), "validator problems")
 
 

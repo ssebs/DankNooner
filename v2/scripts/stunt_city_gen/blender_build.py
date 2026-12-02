@@ -4,16 +4,18 @@
 
 Objects use Godot's import suffixes: `-col` gets a trimesh StaticBody. The terrain is a STEP grid like the
 old StuntCity's (vertices only move up/down, heights snapped by layout.py), split into triangles along the
-anti-diagonal so 45° shores stay clean. Everything built (roads, bridge decks, spillway, bowl, track
-barriers) is its own mesh at exact heights, with skirts down past the terrain that layout.py holds under
-them. The level keeps grass/sand on the unstable collision layer, built surfaces on the default one. Water
-has no collision, so deep water sinks you to the killbox (shallow-water lowsides: MAP_REWORK Phase 1).
+anti-diagonal so 45° shores stay clean. Ground roads replace the terrain around them with a finer mesh (see
+build_ground). The flyover, spillway, bowl and track barriers are their own meshes at exact heights, with
+skirts down past the terrain. The level keeps grass/sand on the unstable collision layer, built surfaces
+on the default one. Water has no collision, so deep water sinks you to the killbox (shallow-water
+lowsides: MAP_REWORK Phase 1).
 """
 import math
 import os
 import sys
 
 import bpy
+import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layout as L  # noqa: E402
@@ -23,7 +25,8 @@ OUT_DIR = os.path.join(L.REPO, "levels", "assets", "map_terrain_mine")
 BLEND_PATH = os.path.join(OUT_DIR, "StuntCity2.blend")
 GLB_PATH = os.path.join(OUT_DIR, "StuntCity2.glb")
 STEP = 8             # terrain grid (m), a quarter of the 32 m prop tile
-ROAD_STEP = 2        # along-road spacing of road meshes, so curves stay smooth
+FINE = 2             # m; road surface grid around roads, divides STEP
+CORNER_R = 6         # m; curb radius where roads meet
 SKIRT = 1.5          # built surfaces' side faces reach this far down, past the terrain under them
 DECK_SKIRT = 1.2     # bridge decks get side faces this deep
 WALL_H, WALL_T = 1.0, 0.4          # walls along long bridge decks
@@ -54,9 +57,10 @@ def material(name):
 
 
 def face_up(face, verts):
-    """Order a polygon so its normal points up (+Z)."""
-    a, b, c = (verts[i] for i in face[:3])
-    nz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    """Order a polygon so its normal points up (+Z), by its signed area (a clipped polygon's first three
+    corners can be nearly collinear)."""
+    pts = [verts[i] for i in face]
+    nz = sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(pts, pts[1:] + pts[:1]))
     return face if nz >= 0 else face[::-1]
 
 
@@ -106,30 +110,189 @@ def lowered(cos, depth):
     return [(x, y, z - depth) for x, y, z in cos]
 
 
-# ---------------- terrain ----------------
-def build_terrain():
+# ---------------- terrain + ground roads ----------------
+# Ground roads aren't strips: they're cut out of one distance field (metres past the nearest asphalt edge,
+# with curb returns rounded where roads meet), sampled on a FINE grid. Terrain triangles near a road are
+# replaced by fine ones split into asphalt (< 0), sidewalk (< SIDEWALK, CURB_H up) and a grass bank that
+# blends to the coarse terrain by SIDEWALK + BANK. Coarse triangles kept around them only touch the bank
+# where it already equals the terrain, so the seam is exact.
+BANDS = (("asphalt", -math.inf, 0.0), ("sidewalk", 0.0, L.SIDEWALK), ("bank", L.SIDEWALK, math.inf))
+
+
+def road_field(nfx, nfy):
+    """(distance past the asphalt edge, surface height, elevated) arrays on the FINE grid. The distance is
+    closed by CORNER_R: dilate, then erode, which fills the inside corners of junctions with a curve."""
+    a = np.full((nfy + 1, nfx + 1), 1e3)
+    s = np.zeros_like(a)
+    elev = np.zeros(a.shape, bool)
+    for j in range(nfy + 1):
+        for i in range(nfx + 1):
+            sample = L.road_sample((i * FINE, j * FINE))
+            if sample:
+                a[j, i], s[j, i], elev[j, i] = sample
+    r = CORNER_R
+    # Distance to the eroded-away region {a >= r}: exact on its rim, carried inward by grid steps.
+    seed = np.where(a >= r, 0.0, np.where(r - a < 1.5 * FINE, r - a, np.inf))
+    reach = math.ceil((r + 3) * math.sqrt(2) / FINE)
+    far = np.full_like(seed, np.inf)
+    out = seed.copy()
+    for dj in range(-reach, reach + 1):
+        for di in range(-reach, reach + 1):
+            step = math.hypot(di, dj) * FINE
+            if step > reach * FINE:
+                continue
+            shifted = far.copy()
+            shifted[max(0, dj):a.shape[0] + min(0, dj), max(0, di):a.shape[1] + min(0, di)] = \
+                seed[max(0, -dj):a.shape[0] - max(0, dj), max(0, -di):a.shape[1] - max(0, di)]
+            np.minimum(out, shifted + step, out=out)
+    closed = np.where((a > -3) & (a < r), np.minimum(a, r - out), a)
+    return closed, s, elev
+
+
+def coarse_at_fine(heights, nfx, nfy):
+    """The coarse terrain surface (same anti-diagonal split) at every fine grid vertex."""
+    k = STEP // FINE
+    ci = np.minimum(np.arange(nfx + 1) // k, heights.shape[1] - 2)
+    cj = np.minimum(np.arange(nfy + 1) // k, heights.shape[0] - 2)
+    fx = (np.arange(nfx + 1) - ci * k) / k
+    fy = (np.arange(nfy + 1) - cj * k) / k
+    CI, CJ = np.meshgrid(ci, cj)
+    FX, FY = np.meshgrid(fx, fy)
+    h00, h10, h01, h11 = heights[CJ, CI], heights[CJ, CI + 1], heights[CJ + 1, CI], heights[CJ + 1, CI + 1]
+    return np.where(FX + FY <= 1, h00 + (h10 - h00) * FX + (h01 - h00) * FY,
+                    h11 + (h01 - h11) * (1 - FX) + (h10 - h11) * (1 - FY))
+
+
+class FinePoint:
+    """A fine grid vertex or a band crossing on a fine triangle edge, with what the bands need."""
+    __slots__ = ("key", "xy", "a", "s", "c", "deck")
+
+    def __init__(self, key, xy, a, s, c, deck):
+        self.key, self.xy, self.a, self.s, self.c, self.deck = key, xy, a, s, c, deck
+
+    def height(self, band):
+        if band == "asphalt":
+            return self.s
+        if band == "sidewalk" or self.a <= L.SIDEWALK and not self.deck:
+            return self.s + L.CURB_H
+        if self.deck:  # bridge over water: open underneath, the bed keeps its height
+            return self.c
+        t = L.smoothstep((self.a - L.SIDEWALK) / L.BANK)
+        return self.s + L.CURB_H + (self.c - self.s - L.CURB_H) * t
+
+
+def crossing(p, q, level):
+    t = (level - p.a) / (q.a - p.a)
+    lerp = lambda u, v: u + (v - u) * t
+    key = ("x",) + tuple(sorted((p.key, q.key))) + (level,)
+    return FinePoint(key, (lerp(p.xy[0], q.xy[0]), lerp(p.xy[1], q.xy[1])), level, lerp(p.s, q.s), lerp(p.c, q.c),
+                     p.deck and q.deck)
+
+
+def band_poly(tri, lo, hi):
+    """The part of a triangle where lo <= a < hi: in-band corners and edge crossings, in boundary order."""
+    out = []
+    for k in range(3):
+        p, q = tri[k], tri[(k + 1) % 3]
+        if lo <= p.a < hi:
+            out.append(p)
+        cuts = [level for level in (lo, hi) if math.isfinite(level) and (p.a - level) * (q.a - level) < 0]
+        out += sorted((crossing(p, q, level) for level in cuts), key=lambda x: abs(x.a - p.a))
+    return out if len(out) >= 3 else None
+
+
+def level_segment(tri, level):
+    """The two points where `level` crosses the triangle, or None."""
+    pts = [crossing(p, q, level) for p, q in zip(tri, tri[1:] + tri[:1]) if (p.a - level) * (q.a - level) < 0]
+    return pts if len(pts) == 2 else None
+
+
+def build_ground(sidewalks):
+    """Terrain meshes by surface class, ground roads (road-col) and their sidewalks + curbs (into `sidewalks`)."""
     nx, ny = L.W // STEP, L.H // STEP
-    heights = [[L.ground_height((i * STEP, j * STEP)) for i in range(nx + 1)] for j in range(ny + 1)]
-    buffers = {}
+    nfx, nfy = L.W // FINE, L.H // FINE
+    heights = np.array([[L.ground_height((i * STEP, j * STEP)) for i in range(nx + 1)] for j in range(ny + 1)])
+    a, s, elev = road_field(nfx, nfy)
+    a[np.isin(a, [0.0, L.SIDEWALK])] += 1e-4  # grid-aligned edges sit exactly on a level, which band_poly can't split
+    c = coarse_at_fine(heights, nfx, nfy)
+    s = np.where(a < 1e3, s, c)
+    terrain, road, decks = {}, MeshBuffer(), MeshBuffer()
+    k = STEP // FINE
+    corner = np.add.outer(np.arange(k + 1), np.arange(k + 1))  # u + v inside one coarse cell
+    halves = (corner <= k, corner >= k)  # fine vertices of the coarse triangles (a, b, d) and (b, c, d)
+    deck_water = {}
+
+    def fine_point(i, j):
+        key = (i, j)
+        if key not in deck_water:
+            deck_water[key] = bool(elev[j, i]) and L.is_water((i * FINE, j * FINE))
+        return FinePoint(key, (i * FINE, j * FINE), a[j, i], s[j, i], c[j, i], deck_water[key])
+
+    def emit(buf, pts, band, height=None):
+        ids = tuple(buf.vert(p.key + (band,), to_blender(*p.xy, p.height(band) if height is None else height(p))) for p in pts)
+        buf.face(face_up(ids, buf.verts))
+
+    def emit_fine(tri):
+        centre = (sum(p.xy[0] for p in tri) / 3, sum(p.xy[1] for p in tri) / 3)
+        ground = terrain.setdefault(L.surface_class(centre), MeshBuffer())
+        over_water = all(p.deck for p in tri)
+        if over_water:  # the bed under a bridge
+            emit(ground, tri, "bed", lambda p: p.c)
+        for band, lo, hi in BANDS:
+            if band == "bank" and over_water:
+                continue
+            poly = band_poly(tri, lo, hi)
+            if poly:
+                emit({"asphalt": road, "sidewalk": sidewalks, "bank": ground}[band], poly, band)
+        curb = level_segment(tri, 0.0)
+        if curb:  # one-sided, facing the asphalt (the lowest corner)
+            low = min(tri, key=lambda p: p.a).xy
+            (x0, y0), (x1, y1) = curb[0].xy, curb[1].xy
+            if (x1 - x0) * (low[1] - y0) - (y1 - y0) * (low[0] - x0) < 0:
+                curb.reverse()
+            sidewalks.quad([to_blender(*curb[0].xy, curb[0].s), to_blender(*curb[1].xy, curb[1].s),
+                            to_blender(*curb[1].xy, curb[1].s + L.CURB_H), to_blender(*curb[0].xy, curb[0].s + L.CURB_H)], up=False)
+        edge = level_segment(tri, L.SIDEWALK) if over_water else None
+        if edge:
+            top = [to_blender(*p.xy, p.s + L.CURB_H) for p in edge]
+            decks.wall(lowered(top, DECK_SKIRT), top)
+
     for j in range(ny):
         for i in range(nx):
-            a, b, c, d = (i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)
-            for tri in ((a, b, d), (b, c, d)):
-                centre = (sum(k[0] for k in tri) * STEP / 3, sum(k[1] for k in tri) * STEP / 3)
-                buf = buffers.setdefault(L.surface_class(centre), MeshBuffer())
-                ids = tuple(buf.vert(k, to_blender(k[0] * STEP, k[1] * STEP, heights[k[1]][k[0]])) for k in tri)
-                buf.face(face_up(ids, buf.verts))
+            block = a[j * k:(j + 1) * k + 1, i * k:(i + 1) * k + 1]
+            corners = ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1))
+            for half, tri in zip(halves, ((0, 1, 3), (1, 2, 3))):
+                if block[half].min() >= L.SIDEWALK + L.BANK:  # nothing built within reach: plain terrain
+                    pts = [corners[n] for n in tri]
+                    centre = (sum(p[0] for p in pts) * STEP / 3, sum(p[1] for p in pts) * STEP / 3)
+                    buf = terrain.setdefault(L.surface_class(centre), MeshBuffer())
+                    ids = tuple(buf.vert(p, to_blender(p[0] * STEP, p[1] * STEP, heights[p[1], p[0]])) for p in pts)
+                    buf.face(face_up(ids, buf.verts))
+                    continue
+                for v in range(k):
+                    for u in range(k):
+                        fi, fj = i * k + u, j * k + v
+                        for t in _fine_tris(u, v, k, half is halves[0]):
+                            emit_fine([fine_point(fi + du, fj + dv) for du, dv in t])
     names = {"grass": "terrain-col", "sand": "sand-col", "seabed": "seabed"}
-    for cls, buf in buffers.items():
+    for cls, buf in terrain.items():
         add_mesh(names[cls], buf, [cls])
+    add_mesh("road-col", road, ["road"])
+    return decks
 
 
-# ---------------- roads ----------------
-def road_h(p):
-    """Road surface height: one function for every ground road, so meshes meeting at a junction agree."""
-    return L.apply_roads(p, L.shaped(p))
+def _fine_tris(u, v, k, upper):
+    """Fine triangles of fine cell (u, v) inside the coarse triangle (upper = (a, b, d), else (b, c, d)),
+    as vertex offsets. Both grids split along the anti-diagonal, so the fine ones tile the coarse exactly."""
+    out = []
+    if (u + v <= k - 1) == upper:
+        out.append(((0, 0), (1, 0), (0, 1)))
+    if (u + v <= k - 2) == upper:
+        out.append(((1, 0), (1, 1), (0, 1)))
+    return out
 
 
+# ---------------- elevated roads ----------------
 def skirted_strip(buf, rows, skirt_edges=True):
     """Surface from cross-section rows (each a list of 3D points, same length), skirts on its two edges."""
     for r0, r1 in zip(rows, rows[1:]):
@@ -141,19 +304,8 @@ def skirted_strip(buf, rows, skirt_edges=True):
             buf.wall(lowered(edge, SKIRT), edge)
 
 
-def disc(buf, centre, radius, height_fn, segments=24):
-    """Flat-ish patch (junction, cul-de-sac bulb) following height_fn, skirted at the rim."""
-    ring = [(centre[0] + radius * math.cos(a / segments * math.tau), centre[1] + radius * math.sin(a / segments * math.tau))
-            for a in range(segments + 1)]
-    rim = [to_blender(*p, height_fn(p)) for p in ring]
-    mid = to_blender(*centre, height_fn(centre))
-    for a in range(segments):
-        buf.quad([mid, rim[a], rim[a + 1]])
-    buf.wall(lowered(rim, SKIRT), rim)
-
-
 def halfway(prof):
-    """Profile samples with a midpoint between each pair (ROAD_STEP spacing); elevated if either end is."""
+    """Profile samples with a midpoint between each pair (2 m spacing); elevated if either end is."""
     out = []
     for a, b in zip(prof, prof[1:]):
         out.append(a)
@@ -172,12 +324,12 @@ def runs(segments):
     return out
 
 
-def deck_walls(buf, left, right, prof, a, b):
-    """Thin walls on both deck edges between samples a..b."""
+def deck_walls(buf, left, right, prof, a, b, lift):
+    """Thin walls on both deck edges between samples a..b, standing `lift` above the profile."""
     for side, inward in ((left, -1), (right, 1)):
         outer = side[a:b + 1]
         inner = offset(outer, inward * WALL_T)
-        hs = [prof[k][2] for k in range(a, b + 1)]
+        hs = [prof[k][2] + lift for k in range(a, b + 1)]
         bottom_o = [to_blender(*p, h) for p, h in zip(outer, hs)]
         top_o = [to_blender(*p, h + WALL_H) for p, h in zip(outer, hs)]
         top_i = [to_blender(*p, h + WALL_H) for p, h in zip(inner, hs)]
@@ -208,44 +360,33 @@ def flyover_pillars(buf, prof, hw):
             buf.wall([to_blender(*c, bottom) for c in corners], [to_blender(*c, top) for c in corners])
 
 
-def build_roads():
-    ribbons, decks = MeshBuffer(), MeshBuffer()
+def build_roads(decks):
+    """Flyover decks (with pillars), and walls along long bridges on ground roads (their surface is in
+    build_ground). Long walls stand at the sidewalk's outer edge."""
     for rd in L.ROADS:
         if rd["kind"] not in L.HALF_WIDTH:
             continue
         hw = L.HALF_WIDTH[rd["kind"]]
         prof = halfway(L.PROFILES[rd["name"]])
         xy = [(x, y) for x, y, *_rest in prof]
-        cols = max(1, math.ceil(2 * hw / 4))  # ~4 m across, so the surface can follow a crowned junction
-        strips = [offset(xy, hw - 2 * hw * c / cols) for c in range(cols + 1)]
-        left, right = strips[0], strips[-1]
         segs = range(len(prof) - 1)
         on_deck = lambda m: prof[m][3] or prof[m + 1][3]
-        # Ground runs follow the shared road surface.
-        for a, b in runs([m for m in segs if not on_deck(m)]):
-            skirted_strip(ribbons, [[to_blender(*s[m], road_h(s[m])) for s in strips] for m in range(a, b + 2)])
-        # Decks follow the profile, skirted underneath; long spans get walls.
         unfinished = lambda m: rd["layer"] and L.FLYOVER_GAP[0] < (xy[m][0] + xy[m + 1][0]) / 2 < L.FLYOVER_GAP[1]
+        edge = hw if rd["layer"] else hw + L.SIDEWALK
+        left, right = offset(xy, edge), offset(xy, -edge)
         for a, b in runs([m for m in segs if on_deck(m) and not unfinished(m)]):
-            for m in range(a, b + 1):
-                h0, h1 = prof[m][2], prof[m + 1][2]
-                decks.quad([to_blender(*left[m], h0), to_blender(*right[m], h0), to_blender(*right[m + 1], h1), to_blender(*left[m + 1], h1)])
-                for side in (left, right):
-                    decks.quad([to_blender(*side[m], h0), to_blender(*side[m + 1], h1),
-                                to_blender(*side[m + 1], h1 - DECK_SKIRT), to_blender(*side[m], h0 - DECK_SKIRT)], up=False)
-            if sum(math.dist(xy[m], xy[m + 1]) for m in range(a, b + 1)) > WALL_MIN_SPAN:
-                deck_walls(decks, left, right, prof, a, b + 1)
+            if rd["layer"]:
+                for m in range(a, b + 1):
+                    h0, h1 = prof[m][2], prof[m + 1][2]
+                    decks.quad([to_blender(*left[m], h0), to_blender(*right[m], h0), to_blender(*right[m + 1], h1), to_blender(*left[m + 1], h1)])
+                    for side in (left, right):
+                        decks.quad([to_blender(*side[m], h0), to_blender(*side[m + 1], h1),
+                                    to_blender(*side[m + 1], h1 - DECK_SKIRT), to_blender(*side[m], h0 - DECK_SKIRT)], up=False)
+            span = [m for m in range(a, b + 1) if rd["layer"] or L.is_water(xy[m])]  # a bridge's ramps don't count
+            if sum(math.dist(xy[m], xy[m + 1]) for m in span) > WALL_MIN_SPAN:
+                deck_walls(decks, left, right, prof, a, b + 1, 0.0 if rd["layer"] else L.CURB_H)
         if rd["layer"]:
             flyover_pillars(decks, prof, hw + PILLAR_W / 2)
-    for p in L.junctions():
-        hw = max(L.HALF_WIDTH[rd["kind"]] for rd in L.ROADS if rd["kind"] in L.HALF_WIDTH and not rd["layer"]
-                 and dist_line(p, rd["pts"]) < 2)
-        disc(ribbons, p, hw + 2, road_h)
-    for rd in L.ROADS:
-        for idx, end in ((0, rd["ends"][0]), (-1, rd["ends"][1])):
-            if end == "cul":
-                disc(ribbons, rd["pts"][idx], L.HALF_WIDTH[rd["kind"]] + 4, road_h)
-    add_mesh("road-col", ribbons, ["road"])
     add_mesh("bridge-col", decks, ["bridge"])
 
 
@@ -253,8 +394,8 @@ def build_roads():
 SPILL_OFFSETS = [-L.SPILL_LIP] + list(range(-L.SPILL_RIM, -9)) + list(range(10, L.SPILL_RIM + 1)) + [L.SPILL_LIP]
 
 
-def build_concrete():
-    buf = MeshBuffer()
+def build_concrete(buf):
+    """Spillway and bowl, into `buf` (which already holds the sidewalks)."""
     s_acc, samples = 0.0, []  # (point, arc length) from the drop-in to the falls
     for k, p in enumerate(L.SPILL_DENSE):
         if k:
@@ -344,9 +485,9 @@ def build_water():
 
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    build_terrain()
-    build_roads()
-    build_concrete()
+    sidewalks = MeshBuffer()
+    build_roads(build_ground(sidewalks))
+    build_concrete(sidewalks)
     build_barriers()
     build_water()
     bpy.ops.wm.save_as_mainfile(filepath=BLEND_PATH)

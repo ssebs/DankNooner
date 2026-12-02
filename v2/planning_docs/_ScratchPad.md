@@ -12,6 +12,7 @@ Must make good Steam trailer + marketing materials before publishing demo
 - hook + vibes
 - Show what the game will feel like
 - Description has gifs for unique features 
+- https://www.derek-lieu.com/start-here
 
 Ask Eddie if I can put up a sign with a QR code
 Make a hoodie

@@ -1,8 +1,9 @@
 @tool
 ## Builds the generated part of the map from layout.json (written by scripts/stunt_city_gen/layout.py):
-## buildings, structures kept from the old map (cable bridge towers, corkscrews), street dressing, and one
-## EventStartCircle per race (gas station, grid, checkpoints, ramps, rails, pickups, a Stunt Race + Time
-## Attack event).
+## buildings, structures kept from the old map (cable bridge towers, corkscrews), street dressing,
+## free-roam stunt spots (ramps, rails), and one EventStartCircle per event entry: its grid, checkpoints,
+## props (ramps, rails, extras like the crash launch wall), pickups, a gas station for races, and the
+## events it lists (stunt race, race, time attack, trick battle, crash launch).
 ## Press Rebuild after regenerating, then save the scene. Rebuild frees and re-creates every child of
 ## this node, so hand-placed nodes belong elsewhere in the level. Trees snap to the terrain's unstable
 ## collision layer, so the terrain's collision layers must be set before rebuilding.
@@ -35,6 +36,9 @@ const STOP_SIGN := preload("res://levels/components/props/stop_sign.tscn")
 const TREE_BUNDLE := preload("res://levels/assets/props/tree_bundle.tscn")
 const GRID_WIDTH := 16.0
 const RAMP_WIDTH := 12
+## Crash launch pays the least (Economy.md); same as the old map's event
+const CRASH_LAUNCH_PAYOUT_MONEY := 110
+const CRASH_LAUNCH_PAYOUT_XP := 28
 
 
 func rebuild():
@@ -68,6 +72,12 @@ func rebuild():
 		_place(trees, bundle, entry)
 		bundle.snap_to_ground()
 
+	var spots := _group(self, "StuntSpots")
+	for entry: Dictionary in data["spots"]["ramps"]:
+		_place(spots, RAMP.instantiate(), entry)
+	for entry: Dictionary in data["spots"]["rails"]:
+		_place_rail(spots, entry, Vector3.ZERO)
+
 	var gas_stations := _group(self, "GasStations")
 	var races := _group(self, "Races")
 	for race: Dictionary in data["races"]:
@@ -86,29 +96,37 @@ func _build_race(races: Node3D, gas_stations: Node3D, race: Dictionary):
 	var origin := Vector3(race["circle"][0], race["circle"][1], race["circle"][2])
 	circle.position = origin
 
-	var gas: Node3D = PROP_SCENES["gas_station"].instantiate()
-	gas.name = circle.name + "GasStation"
-	_place(gas_stations, gas, race["gas"])
-	circle.gas_station = gas
+	if race.has("gas"):  # races only: their FuelUpTask parks riders at its pumps
+		var gas: Node3D = PROP_SCENES["gas_station"].instantiate()
+		gas.name = circle.name + "GasStation"
+		_place(gas_stations, gas, race["gas"])
+		circle.gas_station = gas
 	circle.props = _group(circle, "Props")
 	circle.spawns = _group(circle, "Spawns")
 	circle.checkpoints = _group(circle, "Checkpoints")
 
-	var race_props := _group(circle.props, "RaceProps")
+	var event_props := _group(circle.props, "EventProps")
 	for entry: Dictionary in race["ramps"]:
 		var ramp: Ramp = RAMP.instantiate()
-		ramp.width = RAMP_WIDTH
-		_place(race_props, ramp, entry, origin)
+		ramp.width = entry.get("width", RAMP_WIDTH)
+		_place(event_props, ramp, entry, origin)
 	for entry: Dictionary in race["rails"]:
-		_place_rail(race_props, entry, origin)
+		_place_rail(event_props, entry, origin)
+	for entry: Dictionary in race.get("props", []):
+		var prop: Node3D = PROP_SCENES[entry["scene"]].instantiate()
+		prop.name = entry["name"]
+		for property: String in entry["set"]:
+			prop.set(property, entry["set"][property])
+		_place(event_props, prop, entry, origin)
 
 	var grid: SpawnGrid = SPAWN_GRID.instantiate()
-	grid.name = "RaceSpawns"
+	grid.name = "EventSpawns"
 	grid.side = SpawnGrid.RoadSide.FULL
 	grid.width = GRID_WIDTH
 	_place(circle.spawns, grid, race["grid"], origin)
 
-	var route := _group(circle.checkpoints, "RaceCheckpoints")
+	# Trick battle / crash launch have no route or drive to the start
+	var route: Node3D = null if race["checkpoints"].is_empty() else _group(circle.checkpoints, "RaceCheckpoints")
 	for i in race["checkpoints"].size():
 		var entry: Dictionary = race["checkpoints"][i]
 		var marker: CheckPointMarker = CHECKPOINT.instantiate()
@@ -117,32 +135,54 @@ func _build_race(races: Node3D, gas_stations: Node3D, race: Dictionary):
 		marker.width = entry["width"]
 		_place(route, marker, entry, origin)
 
-	var start_zone: Node3D = START_ZONE.instantiate()
-	start_zone.name = "StartZone"
-	_place(circle, start_zone, race["start_zone"], origin)
+	var start_zone: TriggerZone = null
+	if race.has("start_zone"):
+		start_zone = START_ZONE.instantiate()
+		start_zone.name = "StartZone"
+		_place(circle, start_zone, race["start_zone"], origin)
 
-	var definition_name := "EVENT_%s_NAME" % race["id"]
-	if race["stunt"]:
-		var stunt := _add_event(
-			circle,
-			"StuntRace",
-			_definition(definition_name, "EVENT_STUNT_RACE_DESC", GameModeType.Kind.STUNT_RACE),
-			[race_props, grid, route, start_zone]
-		)
-		stunt.pickups = _group(stunt, "Pickups")
-		for entry: Dictionary in race["pickups"]:
-			_place(stunt.pickups, PICKUP_SPAWNER.instantiate(), entry, origin)
-		_add_runners(stunt, true, false, "STUNT_RACE_OBJECTIVE")
-	var time_attack := _add_event(
-		circle,
-		"TimeAttack",
-		_definition(definition_name, "EVENT_TIME_ATTACK_RUN_DESC", GameModeType.Kind.TIME_ATTACK),
-		[race_props, grid, route, start_zone]
-	)
-	_add_runners(time_attack, false, true, "TIME_ATTACK_RUN_OBJECTIVE")
+	var name_key := "EVENT_%s_NAME" % race["id"]
+	var links := [event_props, grid, route, start_zone]
+	for kind: String in race["events"]:
+		match kind:
+			"stunt_race":
+				var stunt := _add_event(
+					circle, "StuntRace", _definition(name_key, "EVENT_STUNT_RACE_DESC", GameModeType.Kind.STUNT_RACE), links
+				)
+				_add_pickups(stunt, race["pickups"], origin)
+				_add_race_runners(stunt, true, false, 1, "STUNT_RACE_OBJECTIVE")
+			"race":
+				var track_race := _add_event(
+					circle, "Race", _definition(name_key, "EVENT_ISLAND_RACE_DESC", GameModeType.Kind.RACE), links
+				)
+				_add_race_runners(track_race, true, false, race["laps"], "RACE_OBJECTIVE")
+			"time_attack":
+				var time_attack := _add_event(
+					circle,
+					"TimeAttack",
+					_definition(name_key, "EVENT_TIME_ATTACK_RUN_DESC", GameModeType.Kind.TIME_ATTACK),
+					links
+				)
+				_add_race_runners(time_attack, false, true, 1, "TIME_ATTACK_RUN_OBJECTIVE")
+			"trick_battle":
+				var battle := _add_event(
+					circle,
+					"TrickBattle",
+					_definition(name_key, "EVENT_TRICK_BATTLE_DESC", GameModeType.Kind.TRICK_BATTLE),
+					links
+				)
+				_add_pickups(battle, race["pickups"], origin)
+				_add_countdown(battle)
+				_add_node(_add_node(battle, SequentialTaskRunner.new(), "BattleRunner"), TrickBattleTask.new(), "TrickBattleTask")
+			"crash_launch":
+				var definition := _definition(name_key, "EVENT_CRASH_LAUNCH_DESC", GameModeType.Kind.CRASH_LAUNCH)
+				definition.payout_money = CRASH_LAUNCH_PAYOUT_MONEY
+				definition.payout_xp = CRASH_LAUNCH_PAYOUT_XP
+				var launch := _add_event(circle, "CrashLaunch", definition, links)
+				_add_node(_add_countdown(launch), CrashLaunchTask.new(), "CrashLaunchTask")
 
 
-## links = [props group, spawn grid, checkpoints group, start zone]
+## links = [props group, spawn grid, checkpoints group or null, start zone or null]
 func _add_event(
 	circle: EventStartCircle, event_name: String, definition: GameModeEventDefinition, links: Array
 ) -> GameModeEvent:
@@ -158,11 +198,26 @@ func _add_event(
 	return event
 
 
-## Same runner tree as the hand-authored stunt race / time attack events in stunt_city.tscn.
-func _add_runners(event: GameModeEvent, fuel_up: bool, endless: bool, objective_key: String):
+func _add_pickups(event: GameModeEvent, entries: Array, origin: Vector3):
+	event.pickups = _group(event, "Pickups")
+	for entry: Dictionary in entries:
+		_place(event.pickups, PICKUP_SPAWNER.instantiate(), entry, origin)
+
+
+## Same runner tree as the hand-authored race / time attack events in stunt_city.tscn.
+func _add_race_runners(event: GameModeEvent, fuel_up: bool, endless: bool, laps: int, objective_key: String):
 	var drive_to_start := _add_node(event, DriveToStartRunner.new(), "DriveToStartRunner")
 	if fuel_up:
 		_add_node(drive_to_start, FuelUpTask.new(), "FuelUpTask")
+	var race_task := RaceTask.new()
+	race_task.total_laps = laps
+	race_task.endless = endless
+	race_task.objective_key = objective_key
+	_add_node(_add_countdown(event), race_task, "RaceTask")
+
+
+## The grid + countdown runner every event starts with; returned so a body task can follow it.
+func _add_countdown(event: GameModeEvent) -> Node:
 	var sequence := _add_node(event, SequentialTaskRunner.new(), "SequentialTaskRunner")
 	_add_node(sequence, GridSpawnTask.new(), "GridSpawnTask")
 	var countdown := _add_node(sequence, ConcurrentTaskRunner.new(), "ConcurrentTaskRunner")
@@ -172,11 +227,7 @@ func _add_runners(event: GameModeEvent, fuel_up: bool, endless: bool, objective_
 	sfx.advance_mode = SFXTask.AdvanceMode.AFTER_DURATION
 	sfx.duration_sec = 3.0
 	_add_node(countdown, sfx, "SFXTask")
-	var race_task := RaceTask.new()
-	race_task.total_laps = 1
-	race_task.endless = endless
-	race_task.objective_key = objective_key
-	_add_node(sequence, race_task, "RaceTask")
+	return sequence
 
 
 func _definition(event_name: String, description: String, kind: GameModeType.Kind) -> GameModeEventDefinition:

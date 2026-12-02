@@ -39,6 +39,11 @@ hand-tweak; hand edits in Godot that the next regeneration wipes.
 | Keep from the old map: cable bridge, bridge over road, island track, long runways into the corkscrews; rebuilt by the generator, not copied as road-generator nodes | user |
 | Terrain on a grid like the old map (vertices only move up/down, heights snapped), finer than 32 m; curved roads higher res | user |
 | Roads, decks, spillway, bowl are separate meshes at exact heights; terrain held just under them | Claude, from "go for it" |
+| Road layout + hills are fine; fix the road meshes, add buildings and events instead of redoing the layout | user |
+| Every road gets a curb + sidewalk, then a grass bank down/up to the terrain (no vertical lip) | user |
+| More buildings: fill the island, taller Downtown, fill the Canals gaps | user |
+| Events: Island Track / Bowl / Summit Launch, more set pieces on the race lines, free-roam stunt spots | user |
+| Arrow walls left out of the set pieces: their arrows are world-triplanar, direction unverified without Godot | Claude |
 | Corkscrew runways moved onto the new race lines (same feature: long straight into a dead-end corkscrew) | Claude, from "go for it" |
 
 ## Pipeline
@@ -49,20 +54,28 @@ scripts/stunt_city_gen/
   preview.py       imports layout -> map SVG / HTML mockup
   blender_build.py imports layout -> StuntCity2.blend + .glb   (blender -b --factory-startup --python)
 Godot (levels/racetracks/stunt_city_2/)
-  StuntCityLayout (@tool node, Rebuild button): layout.json -> props (later: TrafficNetwork,
-  checkpoints, race props). Owns all its children; hand-placed nodes live elsewhere.
+  StuntCityLayout (@tool node, Rebuild button): layout.json -> buildings, dressing, free-roam stunt
+  spots, one EventStartCircle per event entry (later: TrafficNetwork). Owns all its children;
+  hand-placed nodes live elsewhere.
 ```
 
 - **Coordinates:** 1 unit = 1 m. Map x/y → Godot `x = px - 1088`, `z = py - 256` (same offset as
   the old map), height → `y`.
-- **Mesh objects** keep the Godot `-col` convention: `terrain-col`, `sand-col`, `concrete-col`
-  (spillway, bowl), `bridge-col` (decks over water, flyover); `road` ribbons are visual, sitting 8 cm
-  over the flattened terrain that carries collision; `seabed`, `water-deep`, `water-shallow` have none.
+- **Mesh objects** keep the Godot `-col` convention: `terrain-col` (grass, incl. road banks),
+  `sand-col`, `road-col` (asphalt, incl. bridge decks on ground roads), `concrete-col` (sidewalks,
+  curbs, spillway, bowl), `bridge-col` (flyover, deck sides over water, long-bridge walls),
+  `barrier-col`; `seabed`, `water-deep`, `water-shallow` have no collision.
 - **Roads:** 32 m corridor per tile, 16 m asphalt (4 lanes × 4 m, matches `TrafficRoad.lane_width`).
-  Terrain is flattened across the road and blended into the slope.
+  Ground roads are not strips: `layout.road_sample` gives a distance past the nearest asphalt edge
+  (open ends cut square, cul-de-sacs as turning circles), and `blender_build` closes it by
+  `CORNER_R` so junction corners get curb returns. That field is cut into asphalt, a `SIDEWALK` at
+  `CURB_H`, and a grass `BANK` that blends to the terrain. Bridges over water keep an open underside
+  with side skirts; their ramps get banks like any road.
 - **Terrain:** a grid of triangles (split along the anti-diagonal so 45° shores stay clean), heights
-  snapped, flat pads under buildings. Built surfaces (roads, decks, spillway, bowl, track barriers)
-  are their own meshes with skirts; the terrain is held a little under them so it never pokes through.
+  snapped, flat pads under buildings. Near a road the coarse triangles are replaced by `FINE` ones
+  carrying the road surface; the coarse ones kept only meet the bank where it already equals the
+  terrain, so the seam is exact. The spillway and bowl are their own meshes with the terrain held
+  under them.
 - **Kept pieces:** the island track and cable bridge come from `island_chains.json`; the bridge's
   towers/cables from `bridge_supports.json` (both extracted from the old `stunt_city.tscn`), moved
   together, towers placed by `StuntCityLayout` as graybox props.
@@ -98,7 +111,8 @@ sequential, wrong-way fires 40 m past the next gate).
 | 4 | Cliff Road | 74 s | cliff jump onto the Crescent | dam railing | cliff guardrail, ridge crest, coast rollers |
 | 5 | Canal Loop (TA) | 76 s | canal-bank rail | — | six humped bridges |
 
-Plus: Island Track (race/TA), Spillway Bowl (trick battle), Summit Launch (crash launch).
+Plus: Island Track (race/TA, 2 laps), Spillway Bowl (trick battle, grid on the floor), Summit Launch
+(crash launch: grid at the summit, wall where Ridge Road levels out above the cliff).
 
 ## Left to the builder
 
@@ -124,7 +138,8 @@ Plus: Island Track (race/TA), Spillway Bowl (trick battle), Summit Launch (crash
 - [x] New level scene `stunt_city_2.tscn` with the GLB (working name until the swap)
 - [x] Add it to `LevelManager` (enum + both dicts) so it's playable (`STUNT_CITY_V2`, "Stunt City (New)")
 - [x] `StuntCityLayout` @tool node: Rebuild button, instances props from `layout.json`
-- [ ] Side-road corners on steep hill roads overlap the main road by up to ~1 m (needs junction patches)
+- [x] Side-road corners on steep hill roads overlap the main road (fixed by the road field mesh: one surface, no overlapping strips)
+- [x] Road meshes: curb + sidewalk + bank, rounded junction corners, square open ends, no vertical lip (built 2026-12-01, untested in Godot)
 - [ ] Flyover ramp ends overlap the frontage street below them
 
 ### Phase 1: slice (Heights + Spillway race)
@@ -136,13 +151,16 @@ Plus: Island Track (race/TA), Spillway Bowl (trick battle), Summit Launch (crash
 
 ### Phase 2: rest of the map
 - [ ] Downtown, Canals, Docks grids + lots, canal + bridges, island track + bay bridge, broken bridge
+- [x] Buildings: island filled (houses, parks, business_2), taller Downtown, interior lots in Canals/Docks/Downtown facing the nearest road; lots clear of roads + sidewalks (built 2026-12-01, untested)
 - [ ] `TrafficNetwork` generated from the road graph; bake
 - [x] Gas stations at race starts (fuel-up)
 - [x] Street dressing: lightposts, stop signs at T-junctions, tree bundles
 - [ ] Traffic lights (need `TrafficIntersection`s from the network)
 
 ### Phase 3: races
-- [ ] Island Track, Bowl, Summit Launch events
+- [x] Island Track (race + time attack), Spillway Bowl (trick battle), Summit Launch (crash launch) events; no bots (built 2026-12-01, untested)
+- [x] Set pieces: auto kickers on long featureless straights of every race line (built 2026-12-01, untested)
+- [x] Free-roam stunt spots: downtown canal bank rails, docks quay rails, hill cul-de-sac launch ramps, bowl kickers + rail (built 2026-12-01, untested)
 - [ ] Roof lines (warehouse roofs, rooftop run) need roof ramps + same-height roofs; Summit Park needs actual steps
 - [ ] Playtest pass: lengths 60-90 s, branches taken
 
