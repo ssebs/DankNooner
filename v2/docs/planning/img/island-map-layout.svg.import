@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d61ashodw8y"
-path="res://.godot/imported/stuntcity_top.png-fddbc5943f99a8f9c6e17dfd811e6ca7.ctex"
+uid="uid://d3fkukysums1l"
+path="res://.godot/imported/island-map-layout.svg-706c0d0ea4a78d4e11eb8b7ff402690e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://planning_docs/stunt_city_planning/stuntcity_top.png"
-dest_files=["res://.godot/imported/stuntcity_top.png-fddbc5943f99a8f9c6e17dfd811e6ca7.ctex"]
+source_file="res://docs/planning/img/island-map-layout.svg"
+dest_files=["res://.godot/imported/island-map-layout.svg-706c0d0ea4a78d4e11eb8b7ff402690e.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

@@ -19,7 +19,7 @@ Realistic controls meet arcade tricks: progressive braking, balance point wheeli
 
 ## V2 Status
 
-V2 is the multiplayer open-world rewrite, in active development. For live progress see [planning_docs/TODO.md](./v2/planning_docs/TODO.md).
+V2 is the multiplayer open-world rewrite, in active development. For live progress see [docs/TODO.md](./v2/docs/TODO.md).
 
 What works today:
 
@@ -27,25 +27,25 @@ What works today:
 - Server-authoritative physics with client prediction and rollback (netfox)
 - Manual gearbox with clutch, RPM, and progressive braking (or automatic)
 - 18 tricks: wheelies, stoppies, flips, 360s, superman, kickflip, burnouts, bunny hops, drift wheelies, and more
-- Trick combos that earn boost
+- Trick combos that earn boost, plus near-miss tricks for close calls with traffic
 - Crash detection, ragdoll, and speed wobbles
-- Gamemodes: Race, Stunt Race, Time Attack, Wheelie-only race, Trick Battle, and Megaramp Trick Comp, with mid-race challenges and a live leaderboard
+- Gamemodes: Race, Stunt Race, Time Attack, Wheelie-only race, Trick Battle, Megaramp Trick Comp, and Ragdoll Launch, with mid-race challenges and a live leaderboard
+- Racing AI that does tricks and uses items (easy/hard), racing through street traffic
 - Stunt Race items: bat, shotgun, oil slick, deployable ramp, gas can, and Rally Up
 - Fuel-up minigame at gas stations before races and in free roam
 - NPC traffic that follows baked lanes through intersections and stops at traffic lights
 - In-world garage: earn money from events, spend it on bike and character skins, color slots, mods, and horns
+- Progression: rider XP unlocks bikes, daily and per-bike challenges unlock skins, career stats
+- Tutorial level that teaches the controls and tricks
+- Music, with controls in the pause menu
 - IK rider animation that adapts per bike (hand and foot markers per `BikeSkinDefinition`)
 - Custom engine audio that blends with RPM, plus exhaust pops and burbles, positional for other riders
 - Remappable controls, minimap, plus quick and full respawn
 
-What's next (see [TODO.md](./v2/planning_docs/TODO.md)):
+What's next: [TODO.md](./v2/docs/TODO.md) has the current work, grouped by milestone. The big ones:
 
-- Racing AI, street races with traffic, and near-miss tricks
-- More gamemodes (crash-launch, follow-the-leader trick battles) and Stunt Race items
-- Progression: unlockable bikes, collectibles, and saved player stats
-- Larger map
-- Music
-- Steam demo
+- Steam demo (Next Fest, June '27)
+- Larger map (Highside Island) for the full release
 - Story mode (V3)
 
 <!-- TODO: short clip or screenshot of multiplayer free roam -->
@@ -57,7 +57,7 @@ V1 was a single-mechanic POC: hold a wheelie as long as you can without flipping
 | Phase | Status      | Notes                                                                                                                                        |
 | ----- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | V1    | Complete    | Wheelie balance POC on itch + standalone player controller ([v1.0](https://github.com/ssebs/moto-player-controller-godot/releases/tag/v1.0)) |
-| V2    | In progress | Multiplayer open-world rewrite. Track work in [TODO.md](./v2/planning_docs/TODO.md)                                                          |
+| V2    | In progress | Multiplayer open-world rewrite. Track work in [TODO.md](./v2/docs/TODO.md)                                                          |
 | V3    | Planned     | Story mode, quests, full polish                                                                                                              |
 
 Source for each version lives in [v1/](./v1/) and [v2/](./v2/).
@@ -72,23 +72,30 @@ Source for each version lives in [v1/](./v1/) and [v2/](./v2/).
 
 </details>
 
-## Planning Docs
+## Docs
 
-Design notes and current status live in [v2/planning_docs/](./v2/planning_docs/):
+Design notes and current status live in [v2/docs/](./v2/docs/):
 
-- [TODO](./v2/planning_docs/TODO.md) - active work and backlog
-- [Architecture](./v2/planning_docs/Architecture.md)
-- [GamemodeSystem](./v2/planning_docs/GamemodeSystem.md)
-- [StuntRaceGamemode](./v2/planning_docs/StuntRaceGamemode.md)
-- [PlayerController](./v2/planning_docs/PlayerController.md)
-- [ComboAndBoost](./v2/planning_docs/ComboAndBoost.md)
-- [AnimationController](./v2/planning_docs/AnimationController.md)
-- [AudioMiddleware](./v2/planning_docs/AudioMiddleware.md)
-- [LobbyGameFlowMP](./v2/planning_docs/LobbyGameFlowMP.md)
-- [Skins](./v2/planning_docs/Skins.md)
-- [Goals](./v2/planning_docs/Goals4Game.md)
-- [Story](./v2/planning_docs/Story.md)
-- [Marketing](./v2/planning_docs/Marketing.md)
+- [TODO](./v2/docs/TODO.md) - active work by milestone, built from the task files in [planning/tasks/](./v2/docs/planning/tasks/) by `v2/scripts/todo/`; finished work moves to [Done](./v2/docs/Done.md)
+
+How the systems work ([v2/docs/systems/](./v2/docs/systems/)):
+
+- [Architecture](./v2/docs/systems/Architecture.md)
+- [GamemodeSystem](./v2/docs/systems/GamemodeSystem.md)
+- [StuntRaceGamemode](./v2/docs/systems/StuntRaceGamemode.md)
+- [PlayerController](./v2/docs/systems/PlayerController.md)
+- [ComboAndBoost](./v2/docs/systems/ComboAndBoost.md)
+- [AnimationController](./v2/docs/systems/AnimationController.md)
+- [AudioMiddleware](./v2/docs/systems/AudioMiddleware.md)
+- [LobbyGameFlowMP](./v2/docs/systems/LobbyGameFlowMP.md)
+- [Skins](./v2/docs/systems/Skins.md)
+- [Progression](./v2/docs/systems/Progression.md) / [Economy](./v2/docs/systems/Economy.md)
+
+Planning ([v2/docs/planning/](./v2/docs/planning/)):
+
+- [Story](./v2/docs/planning/Story.md)
+- [Marketing](./v2/docs/planning/Marketing.md)
+- [StuntCity map rework](./v2/docs/planning/stunt_city_planning/MAP_REWORK.md)
 
 ## Media
 

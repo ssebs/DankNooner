@@ -73,7 +73,7 @@ folder_colors={
 "res://localization/": "gray",
 "res://managers/": "pink",
 "res://menus/": "orange",
-"res://planning_docs/": "gray",
+"res://docs/": "gray",
 "res://player/": "teal",
 "res://resources/": "green",
 "res://resources/player/": "teal"

@@ -1,0 +1,14 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "todo: sync",
+			"detail": "Build docs/TODO.md from docs/planning/tasks/ + Scratchpad, archive checked tasks to Done.md",
+			"type": "shell",
+			"command": "node scripts/todo/cli.js",
+			"options": { "cwd": "${workspaceFolder}" },
+			"presentation": { "reveal": "always", "panel": "shared", "clear": true },
+			"problemMatcher": []
+		}
+	]
+}

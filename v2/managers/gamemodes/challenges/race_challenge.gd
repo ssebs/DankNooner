@@ -3,7 +3,7 @@
 ## the gamemode ticks it each frame from synced player state and forwards TrickManager's
 ## combo bank/void events, then shows every challenge as a column on the live leaderboard.
 ## Add subclass .tres files to GameModeEventDefinition.race_challenges.
-## See planning_docs/StuntRaceGamemode.md.
+## See docs/systems/StuntRaceGamemode.md.
 class_name RaceChallenge extends Resource
 
 ## Leave empty for no leaderboard column.

@@ -3,8 +3,8 @@
 > **Status 2026-11-15:** see [Built](#built), [Next](#next) and [3D models to make](#3d-models-to-make).
 > Gamba wheel is out for now.
 >
-> **Demo scope.** The full release adds a story on top ([Story](./Story.md)); the big map's plans
-> are in TODO's New Large Map. Neither is covered here.
+> **Demo scope.** The full release adds a story on top ([Story](../planning/Story.md)); the big map's plans
+> are in [New Large Map](../planning/tasks/map.md#new-large-map). Neither is covered here.
 
 - [Built](#built)
 - [Next](#next)
@@ -336,7 +336,7 @@ pages on click. It opens the Saves menu today, so this needs deciding.
 Decided 2026-11-10. Demo and full builds share `user://` (`export.sh` only swaps the app id) and
 Steam Cloud syncs `savegame_*.json`, so demo saves are named `savegame_%d_demo.json`: still inside
 the cloud pattern, never colliding with a full save. Each build lists only its own saves. See also
-"Demo savegame" in TODO's Steam Prep.
+"Demo savegame" in [Demo release](../Done.md#demo-release).
 
 - **Saves menu:** the main menu's save card opens a horizontal row of slot cards (scrollbar hidden): one
   per save on disk, then empty cards in the lowest free slots until there are at least 3.

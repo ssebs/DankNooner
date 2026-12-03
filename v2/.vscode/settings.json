@@ -1,23 +1,20 @@
 {
-  "todoSidebar.onDoneAction": "move",
-  "editor.detectIndentation": false,
-  "editor.insertSpaces": false,
-  "editor.tabSize": 4,
-  "files.exclude": {
-    "**/.git": true,
-    "**/.DS_Store": true,
-    "**/Thumbs.db": true,
-    "**/*.uid": true,
-    "**/*.import": true,
-    "**/*.godot/*": true,
-    "**/*.stub": true
-  },
-  "[gdscript]": {
-    "editor.defaultFormatter": "geequlim.godot-tools"
-  },
-  "editor.formatOnSave": true,
-  "godotTools.editorPath.godot4": "c:\\Users\\ssebs\\Desktop\\DankNoonerDev\\win64-g472-s165-gs423-editor\\godotsteam.472.editor.win64.exe",
-  "todoSidebar.activeFile": "./planning_docs/TODO.md",
-  "cSpell.enabled": false,
-  "markdown.extension.toc.levels": "2..6"
+	"editor.detectIndentation": false,
+	"editor.insertSpaces": false,
+	"editor.tabSize": 4,
+	"files.exclude": {
+		"**/.git": true,
+		"**/.DS_Store": true,
+		"**/Thumbs.db": true,
+		"**/*.uid": true,
+		"**/*.import": true,
+		"**/*.godot/*": true,
+		"**/*.stub": true
+	},
+	"[gdscript]": {
+		"editor.defaultFormatter": "geequlim.godot-tools"
+	},
+	"editor.formatOnSave": true,
+	"godotTools.editorPath.godot4": "c:\\Users\\ssebs\\Desktop\\DankNoonerDev\\win64-g472-s165-gs423-editor\\godotsteam.472.editor.win64.exe",
+	"markdown.extension.toc.levels": "2..6",
 }

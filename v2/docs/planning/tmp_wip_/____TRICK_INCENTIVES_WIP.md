@@ -1,8 +1,8 @@
 # Trick Incentives (WIP)
 
 **Status 2026-11-24:** every section built, untested. How it works now lives in
-[ComboAndBoost](./ComboAndBoost.md#trick-incentives), [StuntRaceGamemode](./StuntRaceGamemode.md),
-[GamemodeSystem](./GamemodeSystem.md#races) and [Architecture](./Architecture.md#npc-traffic-manager).
+[ComboAndBoost](../../systems/ComboAndBoost.md#trick-incentives), [StuntRaceGamemode](../../systems/StuntRaceGamemode.md),
+[GamemodeSystem](../../systems/GamemodeSystem.md#races) and [Architecture](../../systems/Architecture.md#npc-traffic-manager).
 Delete this doc once playtested. Changes from the plan below: score gates were built then deleted
 (unclear in game), the "lower starting multiplier" gap rule was dropped, and the tab is "Tips".
 Landing boost auto-burns the boost the jump earned (throttle held) instead of a free boost. The
@@ -70,7 +70,7 @@ course, and the game should show players that while they ride.
 ## 4. Make the reward visible
 
 - **Live $ per banked combo** ("+$40") in the bank pop. Check against the pacing targets in
-  [Economy](./Economy.md).
+  [Economy](../../systems/Economy.md).
 - **End-of-race breakdown:** finish time, trick bonus time, $ from tricks.
 - **Rival callouts in the trick feed:** "Squid passed you on score."
 
@@ -99,7 +99,7 @@ Stops riding plain, and spamming one easy trick, from paying well.
 - **Visible:** callouts show a stale repeat as stale (greyed out / reduced multiplier), so it
   doesn't feel like a hidden nerf.
 - Lives in `ComboRules.accrue()` (rollback tick); any new state is a RollbackSynchronizer state
-  property. See [ComboAndBoost](./ComboAndBoost.md).
+  property. See [ComboAndBoost](../../systems/ComboAndBoost.md).
 
 ## 7. Mini clutch-up
 

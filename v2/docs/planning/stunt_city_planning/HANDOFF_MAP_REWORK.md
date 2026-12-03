@@ -1,10 +1,10 @@
 # Handoff: StuntCity map rework (brainstorm, not built yet)
 
-Folder with everything: `planning_docs/stunt_city_planning/` (this folder).
+Folder with everything: `docs/planning/stunt_city_planning/` (this folder).
 
 ## Why
 Playtesters ride stunt races checkpoint to checkpoint and skip tricks. The incentive systems
-(`____TRICK_INCENTIVES_WIP.md`) are built but untested. Root cause found: the map is a flat
+(`docs/planning/tmp_wip_/____TRICK_INCENTIVES_WIP.md`) are built but untested. Root cause found: the map is a flat
 traffic grid with ramps as optional detours. Goal: an open-world city (Forza Horizon / Skate 3 style)
 **planned around the races**, SSX Tricky-like: air and tricks are on the racing line, not off it.
 Deadline: tweaks needed within ~1 week. Demo Next Fest Feb '27.
@@ -40,7 +40,7 @@ Deadline: tweaks needed within ~1 week. Demo Next Fest Feb '27.
 - `levels/assets/map_terrain_mine/StuntCity.blend`: 4 meshes `grass-col`, `water-col`, `ground-col`, `road-col` (Godot `-col` suffix = collision), 32 m tile grid, Blender bounds X -1088..256, Y -896..256. Exported to `StuntCity.glb`, instanced in `stunt_city.tscn` as `StuntCity_REMEMBER_TO_REPLACE_ME` (offset y -12; grass/ground StaticBody `collision_layer = 17`, water collision off).
 - Map image coords used in the scripts: `px = godot_x + 1088`, `py = godot_z + 256`.
 - Blender 5.2 headless: `blender -b <file.blend> --python script.py -- args` (`/opt/homebrew/bin/blender`). No MCP needed.
-- `HighsideIsland.blend` has StuntCity pasted as the "calm side"; island plan image `planning_docs/img/island-map-layout.png` (~4 km, too big for now).
+- `HighsideIsland.blend` has StuntCity pasted as the "calm side"; island plan image `docs/planning/img/island-map-layout.png` (~4 km, too big for now).
 - Existing events: 4 EventStartCircles (stunt races ~0.6-1.6 km, nearly flat, 0-6 trick props each).
 
 ## Files here

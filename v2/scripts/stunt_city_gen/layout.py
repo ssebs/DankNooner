@@ -1,4 +1,4 @@
-"""StuntCity layout: the single source of truth for the map (see planning_docs/stunt_city_planning/MAP_REWORK.md).
+"""StuntCity layout: the single source of truth for the map (see docs/planning/stunt_city_planning/MAP_REWORK.md).
 
 Downtown / Canals / Docks sit on the 32 m tile grid the existing props use, so they drop in at 0/90°.
 Only the ring, hill roads, spillway and island track are curves. Every road end lands on a junction

@@ -1,5 +1,5 @@
 """Regression run: launches peers on res://tests/test_main.tscn, tiles their windows and prints a
-summary. Stdlib only. See planning_docs/Testing.md."""
+summary. Stdlib only. See docs/systems/Testing.md."""
 
 import argparse
 import ctypes

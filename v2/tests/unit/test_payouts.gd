@@ -1,6 +1,6 @@
 extends GutTest
 ## Event payout formula: RunnerGameMode.place_payout / level_payout. Shape only — the numbers are
-## tuned in test_economy_pacing.gd. See planning_docs/Economy.md.
+## tuned in test_economy_pacing.gd. See docs/systems/Economy.md.
 
 const BASE := 200
 const RATE := 0.1

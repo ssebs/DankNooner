@@ -6,7 +6,7 @@ This file provides guidance to Claude Code when working with code in this reposi
 
 DankNooner is a multiplayer motorcycle stunt game built in Godot 4.7 (GDScript). The project is in active development with Claude assisting on planning and implementation.
 
-**Source of Truth**: Always review `./planning_docs/Architecture.md` for current system designs and implementation details. The TODO.md in the same folder tracks active work. Other .md files in planning_docs/ will explain how various systems work.
+**Source of Truth**: Always review `./docs/systems/Architecture.md` for current system designs and implementation details. `./docs/TODO.md` tracks active work. Other .md files in `docs/systems/` explain how various systems work.
 
 **Intent**: This project is a portfolio-quality highlight of my SWE work. Code quality is a
 deliverable, not overhead. "AI slop" — code I can't read or didn't write — is a velocity
@@ -30,11 +30,22 @@ answer. Prefer deleting over adding.
 - Don't produce artifacts — new files, rewritten docs, full plans — unless asked.
 - Follow existing pattern / style per file / system.
 
-### planning_docs/TODO.md
+### Tasks: docs/TODO.md, docs/planning/tasks/, docs/Done.md
 
-- The user owns this file. Don't edit without an explicit instruction to.
-- The fat `Done` section stays. It's history, not clutter.
-- Links to plan docs are often stale (several point at deleted files). Verify before citing.
+- The user owns the order and section placement in TODO. Don't edit without an explicit instruction to.
+  `##` sections are milestones the user names freely (NOW, Demo MVP, Backlog, ...); only `## Queue`
+  is fixed. Inside a section, tasks are grouped under a `### <task file>` heading per file.
+- A task is a `###` heading in `docs/planning/tasks/*.md` or `docs/Scratchpad.md`; its top-level
+  checkboxes are subtasks. To add a task, write the heading there, never a new TODO line. Task files
+  are areas (features, bugs, polish, map, release, marketing, misc, wish), not milestones.
+- `node scripts/todo/cli.js` (VS Code task `todo: sync`) builds TODO from those files: new tasks go to
+  `## Queue`, counts refresh, checked + finished tasks move to the top of `docs/Done.md`. It owns
+  task-link lines; other TODO lines are the user's. Run it after editing task files.
+  Tests: `node --test scripts/todo/core.test.js`. Design: `docs/planning/tmp_wip_/____TODO_SCRIPT_WIP.md`.
+- Archiving a task breaks links to its old location; repoint them to `Done.md#<slug>`.
+- `Done.md` is history, not clutter. Its old links are often stale; verify before citing.
+- The user reads tasks via Foam hover previews, so use standard `[text](./file.md#heading)` links.
+- Ask before restructuring, merging or deleting docs; say what you think is stale and why.
 
 ## Running the Project
 
@@ -45,7 +56,7 @@ answer. Prefer deleting over adding.
 
 ## Patterns
 
-> Conventions for writing new code. **System inventories belong in `planning_docs/`, not here** —
+> Conventions for writing new code. **System inventories belong in `docs/systems/`, not here** —
 > a fact duplicated in both files is a fact that will disagree with itself.
 
 ### Manager Pattern
@@ -78,7 +89,7 @@ both dicts (`possible_levels`, `level_name_map`), then create the scene.
 `PlayerEntity` (CharacterBody3D) is composed of controllers wired in `player_entity.tscn`.
 Simulation controllers implement `on_movement_rollback_tick()` and run in `_rollback_tick()`
 (order is load-bearing); visual/local ones run in `_process()` and must never write simulation
-state. See [Architecture — Player Entity](./planning_docs/Architecture.md#player-entity).
+state. See [Architecture — Player Entity](./docs/systems/Architecture.md#player-entity).
 
 #### Netfox + RPC Pattern
 
@@ -92,7 +103,7 @@ For actions needing rollback sync on `PlayerEntity`:
 
 Gamemodes are `State`s extending `GameModeType`, run by `GamemodeManager`'s state machine.
 In-mode events are composed from `GameModeTask` leaves under a `TaskRunner`, authored in the
-level scene rather than in code. See [GamemodeSystem](./planning_docs/GamemodeSystem.md).
+level scene rather than in code. See [GamemodeSystem](./docs/systems/GamemodeSystem.md).
 
 ### Multiplayer / Netcode
 
@@ -103,22 +114,24 @@ resimulation cannot rewind what netfox doesn't record.
 
 Client-callable RPCs get a `request_*` entry point that derives the target from the sender.
 Broadcast RPCs are server-only and must reject non-server senders. See
-[Architecture — Multiplayer Networking](./planning_docs/Architecture.md#multiplayer-networking-architecture).
+[Architecture — Multiplayer Networking](./docs/systems/Architecture.md#multiplayer-networking-architecture).
 
-## Planning Docs
+## Docs
 
-`planning_docs/` is the source of truth for how systems actually work.
+`docs/systems/` is the source of truth for how systems actually work. `docs/planning/` holds
+project planning: `tasks/` (task files), `tmp_wip_/` (in-flight specs `____*_WIP.md` + parked
+plans like `_store_fixes`, `_STEAM_WORKSHOP`), Marketing strategy, Story, StuntCity map plans.
 
-- [Architecture](./planning_docs/Architecture.md) — **start here**; every system, how they wire together
-- [TODO](./planning_docs/TODO.md) — active work (user owns this file, see rules above)
-- [PlayerController](./planning_docs/PlayerController.md) — physics, gearbox, crash, tricks, rollback
-- [AnimationController](./planning_docs/AnimationController.md) — pose pipeline, procedural animation, IK, ragdoll
-- [ComboAndBoost](./planning_docs/ComboAndBoost.md) — trick combos, boost economy, scoring, tunables
-- [Economy](./planning_docs/Economy.md) — payouts, rider level, pacing targets, economy tests
-- [GamemodeSystem](./planning_docs/GamemodeSystem.md) — gamemode taxonomy, task/runner system
-- [LobbyGameFlowMP](./planning_docs/LobbyGameFlowMP.md) — host/join through game start
-- [Skins](./planning_docs/Skins.md) — slot-based color customization, bike/character definitions
-- [AudioMiddleware](./planning_docs/AudioMiddleware.md) — the FMOD replacement, buses, engine sound
+- [Architecture](./docs/systems/Architecture.md) — **start here**; every system, how they wire together
+- [TODO](./docs/TODO.md) — active work, built from [docs/planning/tasks/](./docs/planning/tasks/) (see Tasks above)
+- [PlayerController](./docs/systems/PlayerController.md) — physics, gearbox, crash, tricks, rollback
+- [AnimationController](./docs/systems/AnimationController.md) — pose pipeline, procedural animation, IK, ragdoll
+- [ComboAndBoost](./docs/systems/ComboAndBoost.md) — trick combos, boost economy, scoring, tunables
+- [Economy](./docs/systems/Economy.md) — payouts, rider level, pacing targets, economy tests
+- [GamemodeSystem](./docs/systems/GamemodeSystem.md) — gamemode taxonomy, task/runner system
+- [LobbyGameFlowMP](./docs/systems/LobbyGameFlowMP.md) — host/join through game start
+- [Skins](./docs/systems/Skins.md) — slot-based color customization, bike/character definitions
+- [AudioMiddleware](./docs/systems/AudioMiddleware.md) — the FMOD replacement, buses, engine sound
 
 ## Project Structure
 
@@ -131,7 +144,8 @@ Broadcast RPCs are server-only and must reject non-server senders. See
 - `resources/` - `BikeSkinDefinition` / `CharacterSkinDefinition` `.tres` files
 - `utils/state_machine/` - base `State`, `StateMachine`, `StateContext` classes
 - `utils/constants.gd` - global constants/enums
-- `planning_docs/` - Many relevant docs
+- `docs/` - `TODO.md` + `Done.md` + `Scratchpad.md`, `systems/` (how things work), `planning/` (plans + `tasks/` task files + `tmp_wip_/` in-flight specs/parked plans)
+- `scripts/todo/` - TODO sync script (Node, no deps)
 
 ## Code Style
 

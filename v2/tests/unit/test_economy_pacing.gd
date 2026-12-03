@@ -1,7 +1,7 @@
 extends GutTest
 ## Economy balance sim. Rider PROFILES play the demo's events through the game's own payout, combo
 ## and level code, then shop for bikes from a new save. test_print_balance_table prints the numbers
-## to rebalance from; the rest assert the Pacing targets in planning_docs/Economy.md. Scoring
+## to rebalance from; the rest assert the Pacing targets in docs/systems/Economy.md. Scoring
 ## tunables are read from main_game.tscn and event payouts from stunt_city.tscn, so scene
 ## overrides count.
 

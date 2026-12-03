@@ -1,9 +1,5 @@
 # Levels
 
-Stuff about levels
-
-TODO - add info here!
-
 ## Traffic Density
 
 `LevelDefinition.traffic_settings` is a `TrafficSettings` resource

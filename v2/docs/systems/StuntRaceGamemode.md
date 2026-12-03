@@ -173,7 +173,7 @@ partial fill.
 - Ramps & trick-friendly design
 - Curvy roads
 - Long straightaway
-- Risky shortcuts and boost lines (SSX Tricky style), see [MAP_REWORK](./stunt_city_planning/MAP_REWORK.md#races)
+- Risky shortcuts and boost lines (SSX Tricky style), see [MAP_REWORK](../planning/stunt_city_planning/MAP_REWORK.md#races)
 
 ### Ramps & routing (brainstormed)
 

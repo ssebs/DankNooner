@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5rpc28f1qera"
-path="res://.godot/imported/island-map-layout.png-c78aac69fd2e885091115be435323b5d.ctex"
+uid="uid://oe4f0f2pkuy3"
+path="res://.godot/imported/Screenshot 2026-11-11 at 22.26.28.png-027731121316a3e5dc64eb0b52f4d459.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://planning_docs/img/island-map-layout.png"
-dest_files=["res://.godot/imported/island-map-layout.png-c78aac69fd2e885091115be435323b5d.ctex"]
+source_file="res://docs/planning/img/Screenshot 2026-11-11 at 22.26.28.png"
+dest_files=["res://.godot/imported/Screenshot 2026-11-11 at 22.26.28.png-027731121316a3e5dc64eb0b52f4d459.ctex"]
 
 [params]
 

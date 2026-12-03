@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwms2afeyc58e"
-path="res://.godot/imported/ride-hud.png-a132ed0e0b6f7da10bbff5063a02c5ca.ctex"
+uid="uid://brm5wcnly46n3"
+path="res://.godot/imported/v7.svg-8ed2e5448f98f33b49c9bc67f0d7ec61.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://planning_docs/img/ride-hud.png"
-dest_files=["res://.godot/imported/ride-hud.png-a132ed0e0b6f7da10bbff5063a02c5ca.ctex"]
+source_file="res://docs/planning/stunt_city_planning/v7.svg"
+dest_files=["res://.godot/imported/v7.svg-8ed2e5448f98f33b49c9bc67f0d7ec61.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

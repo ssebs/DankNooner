@@ -1,224 +1,29 @@
-# TODO
-> **Convention:** `In-Progress 🚨` is the high-level focus; `Tasks 📋` has the details.
-> They're loosely priority-ordered, tails are wishes. Items go stale; verify against code.
-- [In-Progress 🚨](#in-progress-)
-	- [Steam Prep](#steam-prep)
-- [Tasks 📋](#tasks-)
-	- [Game-breaking bugs](#game-breaking-bugs)
-	- [Controller UX Improvements](#controller-ux-improvements)
-	- [HUD Improvements](#hud-improvements)
-	- [New Large Map](#new-large-map)
-	- [Progression \& Customization for final game](#progression--customization-for-final-game)
-	- [Gamemodes / scoring](#gamemodes--scoring)
-	- [Juice / "Feel"](#juice--feel)
-	- [Audio](#audio)
-	- [Tutorials (post-Challenge-system)](#tutorials-post-challenge-system)
-	- [Tricks / animation](#tricks--animation)
-	- [Cutscenes](#cutscenes)
-	- [Misc](#misc)
-	- [Polish](#polish)
-- [Done ✅](#done-)
----
+# Done
+> Finished tasks, newest first. Written by `node scripts/todo/cli.js`.
 
-> NOTE - WHEN BUILDING FOR DEMO, USE `5431410`, MAIN RELEASE USE `5416370`
-
-## In-Progress 🚨
-> Don't forget, have fun :D
-
-- [ ] [WIP MISC](_ScratchPad.md)
-
-- [ ] [Progression/Challenges](./Progression.md)
-  - [x] bike variants (scooter=>mini, cruiser=>naked)
-  - [x] wipe old saves
-  - [x] lock bikes behind XP level
-  - [x] update economy (XP+$ for events / scoring calculations)
-    - [x] add unit tests
-    - [x] SAVE TO NEW DOC
-  - [x] stats tracker w/ ui
-  - [x] daily / bike challenges
-  - [x] ui
-  - [ ] size challenge / daily payouts
-  - [ ] challenge content
-    - [x] ~10 challenges per bike type
-    - [ ] confetti vfx
-  - [ ] mods
-    - [x] meshes
-    - [ ] mod effects (wheelie bar, training wheels, wings)
-  - [ ] new bike skins (bicycle, ADV, retro sport, split vendor cart)
-  - [ ] steam stats + achievements (full build only)
-
-### Steam Prep
-> Demo Next Fest Feb '27 | Release free to play  w/ paid dlc for more content/skins
-
-- [ ] [_store_fixes](./_store_fixes.md)
-- [ ] test steam save sync
-- [ ] Audit `any_peer` RPCs for sender validation (public lobbies let strangers in)
-- [ ] Demo release
-  - [x] Start with tutorial level (lock StuntCity until tutorial is complete)
-  - [x] Demo build validated
-  - [x] Demo savegame should be different from main game
-  - [x] Basic progression w/ limit content
-  - [ ] verify difficulty works
-  - [ ] Balancing points / score
-  - [ ] Cleanup / refactor:
-    - [ ] del unused code/assets
-    - [ ] cleanup repo for public (Demo is open source, new private repo for full version)
-  - [ ] see [Marketing section of Scratchpad](./_ScratchPad.md#marketing)
+### Demo release
+> done 2026-12-02 · from tasks/release.md
+- [x] Start with tutorial level (lock StuntCity until tutorial is complete)
+- [x] Demo build validated
+- [x] Demo savegame should be different from main game
+- [x] Basic progression w/ limit content
 
 ---
 
-## Tasks 📋
-
-### Game-breaking bugs
-- [ ] Npcs missing checkpoints makes the player respawn
-  - [ ] need to confirm
-- [ ] return to lobby (force everyone)
-- [ ] review all code & cleanup to call authority done
-- [ ] Review WebRTC gen code for security
-- [ ] TP commands dont work on multiplayer?
-
-### Controller UX Improvements
-- [ ] full navigation across menus, HUDs & in-world UI
-
-### HUD Improvements
-- [ ] need to know when race is completed (single player is done vs entire lobby)
-
-### New Large Map
-- [ ] Make roads / map in blender
-- [ ] https://github.com/domlysz/BlenderGIS + https://superhivemarket.com/products/roadscape
-- [ ] big enough to cruise around like in Test Drive Unlimited 1
-- [ ] "Highside Island"
-- [ ] see img/island-map-layout.png/svg & levels\assets\highside_island\island-heightmap-preview.png
-  - [ ] see ../levels/assets/highside_island/CStoosmall1-4.png
-    - [ ] these show potential styles, but scale is a bit too small 
-- [ ] have a bad/dark part of the map to start story with, nice big city part, and freeway to nice/calm part w/ track
-- [ ] Interstate is a loop, not a connector: coastal ring + a mountain pass or two (TDU Oahu), links calm side / city / bad side; doubles as classic mode's road trip
-- [ ] Never gate roads/districts (FH5): fog-of-war map clears as you ride, early story events show locked; collectibles/gas stations/garages always work
-- [ ] No level streaming: keep it all loaded, cull with visibility ranges + occlusion; risk is long interstate sightlines to the skyline. Host must keep collision loaded wherever any player is
-  - [ ] full map/minimap needs a baked top-down image (also what fog of war draws over)
-- [ ] Calm side = current map (~2/3 beach/farm/track), tone its neon down so the city stands out
-- [ ] Bad side: across the rail tracks, orange sodium lights, flickering neon, chain-link, boarded windows; same style, only lighting/props change
-- [ ] Move the two skyscrapers by the island to the big city?
-- [ ] How to keep open source but DLC paid? release steam version on github actions too?
-  - [ ] export on github w/o some assets / steam features
-- [ ] add guac and load building to map
-- [ ] steam workshop for maps / other assets?
-- [ ] replace csgmesh for houses/other buildings for performance + looks
-
-### Progression & Customization for final game
-
-- [ ] Unlocks / Progression for bikes / characters w/ money / XP w/ Story — see [Progression](./Progression.md)
-  - [x] pay to unlock bikes + unlock at certain level?
-  - [ ] maybe like simpsons hit & run where 1 level has 1 bike type/map?
-  - [ ] How will this work with multiplayer? Could be everyone follows host's save
-    - [ ] idea 1 - each player's story progress lives in their own save. When playing together, the host's events run and everyone gets paid, but story progress only advances for the players who were at that point in the story.
-  - [ ] Story/Plot - growing a social media account to be a biketok content creator, need to get followers to progress (like skate 2/3), events are hosted like actual stunt events/competitions in skate
-  - [ ] Collectables
-  - [x] Unlockable mods
-  - [x] unlockable skins
-  - [x] Stats
-    - [x] total trick history (total time played, total wheelies, races won, etc.)
-- [ ] More skins / models (unlocks)
-  - [x] Cruiser
-  - [x] vespa
-  - [ ] ../assets_excluded_from_export/Exercise Bike by Dave Edwards - 9DwoznfSPHY.glb
-  - [ ] ../assets_excluded_from_export/Office Chair by Quaternius - UfKvrZBK6C.glb
-  - [ ] ../assets_excluded_from_export/Street Vendor Cart by Alan Zimmerman - f_LuAcP2_Yh.glb
-  - [ ] ../assets_excluded_from_export/Unicycle by Poly by Google - c4eT6ivB_Tm.glb
-  - [ ] ../assets_excluded_from_export/Witch Broom by MiniPoly - gwE8397gO3.glb
-  - [ ] dirt bike
-  - [ ] retro sport bike / cafe racer (xsr)
-  - [ ] tron bike
-  - [ ] pocket bike
-  - [ ] use shrunken car as a joke motorcycle
-  - [ ] invisible bike
-  - [ ] Create model combo for Dilly
-    - [ ] e-bike
-    - [ ] guy riding a bicycle with gloves & bicycle helmet
-    - [ ] use adventurer from Ultimate Modular Men Pack-glb
-      - [ ] add bicycle helmet + gloves on the src model
-    - [ ] (char mods? add a marker for top of head per character, then scale/offsets for each skin for the generic "hat", each hat should work on a base char size for it to fit on all)
-      - [ ] maybe place for: top of head, front of head, back
-  - [ ] 3d model & rig my daily riding outfit
-  - [x] more characters
-    - [x] pughead from guac and load
-    - [x] zombie from guac and load
-    - [x] misc
-
-### Gamemodes / scoring
-- [ ] Trick Battle / Score Attack gamemode
-  - [x] (longest wheelie / most combo tricks)
-  - [ ] follow the Leader / H.O.R.S.E.
-  - [x] 1 round highest score in 60s wins round
-  - [ ] 3 rounds, highest score in 60s wins round, best 2/3 wins game
-- [ ] Pizza Delivery
-- [ ] holding T pose should not grant so many points / score
-  - [ ] need some penalty for simple tricks vs combos
-- [ ] free roam wheelie challenge/points scoring should be longer than 1min and explain what it is
-- [ ] Time trial/pb scores should factor in which bike you're riding (have separate ones for each bike)
-- [ ] Armor/shield item stops you from getting hit by cars/items
-- [ ] close call oncoming traffic should 2x vs close call same dir?
-- [ ] Add first person checkbox option to force it for everyone during an event
-
-### Juice / "Feel"
-- [ ] Label3d + script so all in group are removed on runtime for notes
-- [ ] Slow time on ramp launches (client side somehow?)
-- [ ] Knock over light pole & fire hydrants & signs/ street lights
-- [ ] Transition animations between menu states
-- [ ] VFX on horn (to beat would be cool)
-
-### Audio
-- [ ] Soundscapes for ambient sounds
-- [ ] Meme mode setting (for sfx)
-
-### Tutorials (post-Challenge-system)
-- [ ] Basic [story](./Story.md) w/ levels
-- [ ] use cutscene system
-- [ ] don't force boring tut, make it hidden (see Half-Life 2/Valve games)
-
-### Tricks / animation
-- [ ] More tricks
-  - [ ] Whip / table
-  - [x] Burnout (stationary)
-  - [x] Superman
-  - [x] no-handed spread eagle
-  - [x] kickflip
-  - [ ] https://www.youtube.com/shorts/cAxcIZ83MfU
-  - [x] near miss tricks / score
-  - [x] 180 / 360 / 720 tricks
-  - [x] hardflip / mix backflip / 180 tricks
-- [ ] trick tweaks (just move butt a little from base trick)
-  - [x] Land into wheelie / stoppie should be a trick
-  - [ ] Wheelie + RIGHT animation (hand grab) — IK hand twd ground
-  - [ ] more wheelie tricks
-- [ ] trick animation to move up then play the mixamo anims
-- [ ] improve trick animation / fluidity
-
-### Cutscenes
-- [ ] dynamic, use animation player to define
-- [ ] move camera around
-- [ ] merge into existing inputmanager system to disable controls
-
-### Misc
-- [ ] fix ai slop / limit scope of game / delete old code/files / simplify
-- [ ] Add integration tests for features
-  - [ ] Testing.md
-    - [ ] progress made
-  - mock player going thru stunt race w/ checkpoints and picking up items -& using them 
-  - test save file parsing/progression
-  - e.g. fill up minigame is testable
-- [ ] Sweep for repeated pure helpers (math, formatting, lookups) duplicated across controllers/managers and move them into static `utils/` classes, starting from `ComboRules` (built with NPC racer Phase 3)
-
-### Polish
-- [ ] rotate fps cam down while doing wheelie to make it easier to see
-- [ ] 1, 2, 3 spam is possible for everyone, debounce this
-- [ ] more car models / cleaner w/ neon fx & working lights/blinder
-- [ ] Add more ramp flow / alternate driving line on level
-
+## Archive
 ---
 
-## Done ✅
-
+- [x] cant navigate save slots / choose to del on gamepad
+- [x] land 3 backflips daily doesnt count when doing a flip?
+  - [x] landing on front wheel, trick shout says wheelie
+  - [x] wheelie to backflip doesnt count as flick
+- [x] stop lowering boost fill by 2 bars when starting an event
+- [x] Limit content in the game, too much for a demo tbh
+- [x] Add thanks for playing the demo to the demo version when you unlock everything, but players can keep playing 
+- [x] change order of shown items in customize menu, should always show unlocked first, then order by unlock type (mini bike challenge, naked challenge, etc.)
+- [x] in customize, hovering the item should show the challenge card
+- [x] too easy to crash when steering a stoppie, allow some steering
+- [x] wire up trick battle arena @ eventstartcircle4
 - [x] rally up item shouldnt affect player who used it
 - [x] fuel up minigame refactor to be part of drive to start runner instead of its own gamemode
 - [x] stop making players wait when doing fill up before race that you have to drive to, once they hit the btn they can start moving.
@@ -568,7 +373,7 @@
   - [x] Zoom out FOV w/ speed / current_trick
   - [x] Should not rotate with player (loops, ramps)
 - [x] get fun gameplay loop going
-  - [x] [Stunt Race Gamemode](./StuntRaceGamemode.md) **WIP**
+  - [x] [Stunt Race Gamemode](./systems/StuntRaceGamemode.md) **WIP**
   - [x] make tricks + combos easier to do **WIP**
   - [x] Trick juice / points / leaderboard
   - [x] Score complex tricks more (high chair during wheelie vs just on ground)
@@ -895,7 +700,7 @@
   - [x] Review planning_docs/AnimationController.md
   - [x] Create way to play specific animations
 - [x] GamemodeEvent System & First tutorial
-  - [x] vibe code tutorial / connect systems from [GamemodeSystem.md](./GamemodeSystem.md)
+  - [x] vibe code tutorial / connect systems from [GamemodeSystem.md](./systems/GamemodeSystem.md)
   - [x] Review tutorial code
   - [x] Review gamemode transition code when entering circle to starting tutorial mode
   - [x] Single/multiplayer support
@@ -976,8 +781,8 @@
   - [x] settings for sensitivity/invert/tps|fps mode
   - [ ] Camera should not rotate with player (e.g. loops, ramps)
 - [x] Add HUD for player
-  - ![ride-hud.png](./img/ride-hud.png)
-  - See [tps-hud.excalidraw](./diagrams/tps-hud.excalidraw)
+  - ![ride-hud.png](./planning/img/ride-hud.png)
+  - See [tps-hud.excalidraw](./planning/diagrams/tps-hud.excalidraw)
   - [x] Basic text only HUD
   - Reqd:
     - [x] Throttle
@@ -1007,7 +812,7 @@
     - no sound for other players for now
     - sync animations (procedural position)
     - sync bike pos/rot
-  - [x] Update [doc](./PlayerController.md)
+  - [x] Update [doc](./systems/PlayerController.md)
 - [x] Sync clutch inputs & gear changes w/ server
 - [x] holding clutch while reving makes you move when it shouldn't
 - [x] Mac build won't run

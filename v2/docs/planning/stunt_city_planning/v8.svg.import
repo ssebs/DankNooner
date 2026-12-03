@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bdy1pt6ptvtkj"
-path="res://.godot/imported/Screenshot 2026-11-11 at 22.26.28.png-c939d1340ddcb8e4546b03886954e7e3.ctex"
+uid="uid://bkfnkf74g8rlb"
+path="res://.godot/imported/v8.svg-f86a53cb766dfb8be64035a578c5cb9e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://planning_docs/Screenshot 2026-11-11 at 22.26.28.png"
-dest_files=["res://.godot/imported/Screenshot 2026-11-11 at 22.26.28.png-c939d1340ddcb8e4546b03886954e7e3.ctex"]
+source_file="res://docs/planning/stunt_city_planning/v8.svg"
+dest_files=["res://.godot/imported/v8.svg-f86a53cb766dfb8be64035a578c5cb9e.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

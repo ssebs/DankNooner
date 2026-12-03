@@ -1,5 +1,5 @@
 extends GutTest
-## Bike challenge and reward data rules (planning_docs/Progression.md#bike-challenges-and-mastery).
+## Bike challenge and reward data rules (docs/systems/Progression.md#bike-challenges-and-mastery).
 ## Checks the shape of the lists, not their content, so tuning targets or swapping rewards passes.
 ## bike_types and daily_pool are read from main_game.tscn's SaveManager, like the game does.
 

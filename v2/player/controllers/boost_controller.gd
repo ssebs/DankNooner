@@ -1,7 +1,7 @@
 @tool
 ## Owns the boost meter: commit-on-press burn mechanics + the synced meter state.
 ## Earned by TrickController's combo accrual, spent here, banked by TrickManager.
-## Runs inside the rollback tick — see planning_docs/ComboAndBoost.md.
+## Runs inside the rollback tick — see docs/systems/ComboAndBoost.md.
 class_name BoostController extends Node
 
 @export var player_entity: PlayerEntity

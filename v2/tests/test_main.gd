@@ -1,6 +1,6 @@
 extends Node
 ## Boots main_game on per-peer test save/settings files, then hands off to the TestRunner.
-## Launched by tests/run.py — see planning_docs/Testing.md.
+## Launched by tests/run.py — see docs/systems/Testing.md.
 
 const ErrorLogger := preload("res://tests/error_logger.gd")
 const TestRunner := preload("res://tests/test_runner.gd")
