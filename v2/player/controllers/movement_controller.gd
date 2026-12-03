@@ -44,10 +44,14 @@ const WHEELIE_REAR_BRAKE_DROP: float = 3.0
 const CLUTCH_KICK_WINDOW: float = 0.2
 # Bunny hop: from a wheelie up to HOP_MAX_BALANCE_FRAC of the balance point, lean forward with the gas
 # off. The nose rocks down on the ground and the rear launches once it passes level. Airtime
-# 2 * HOP_VELOCITY / FALL_GRAVITY (0.23s) stays under AIR_TRICK_MIN_AIRTIME, so it's a bump to the
-# air-trick / landing systems.
+# 2 * HOP_VELOCITY / FALL_GRAVITY (0.23s) stays under AIR_TRICK_MIN_AIRTIME, so on flat ground it's a
+# bump to the air-trick / landing systems.
 const HOP_MAX_BALANCE_FRAC: float = 0.5
 const HOP_VELOCITY: float = 4.6
+# Extra hop launch per unit of upward velocity already carried — popping up a ramp / off its lip goes higher.
+const HOP_RAMP_MULT: float = 0.25
+# Forward speed a hop adds when it launches airborne (off a ramp lip).
+const HOP_RAMP_FORWARD: float = 8.0
 # Nose-down rate per radian of wheelie (1/s) — the rock down to level always takes 1 / this (~0.125s).
 const HOP_PITCH_KICK: float = 8.0
 # Wheel-force (power × bd.acceleration) floor to start a power wheelie — auto-scales by bike
@@ -150,6 +154,7 @@ var in_balance_point: bool = false
 var balance_locked: bool = false
 var hop_pitch_vel: float = 0.0 # synced — nose-down rate from the hop, cleared on landing
 var bunny_hopped: bool = false # true on the tick a hop fires; TrickController latches it
+var ramp_hopped: bool = false # synced — hopped off a ramp this jump, cleared on landing (boost trail)
 var is_grinding: bool = false # synced
 # Synced — the rail's top line, grind_to being the end the bike travels toward
 var grind_from: Vector3 = Vector3.ZERO
@@ -254,6 +259,7 @@ func on_movement_rollback_tick(delta: float):
 			air_time = 0.0
 			_wheelie_grace_consumed = false
 			hop_pitch_vel = 0.0
+			ramp_hopped = false
 	else:
 		# Takeoff — start grace window. Short hops (e.g. curbs) keep the wheelie;
 		# once grace expires we zero pitch_angle so longer airtime lets air tricks
@@ -805,6 +811,22 @@ func _pitch_angle_calc(delta: float):
 		# A bump or slope crest isn't a jump — the lock resumes on touchdown.
 		if air_time >= TrickController.AIR_TRICK_MIN_AIRTIME:
 			balance_locked = false
+		# Ramp hop: leaving the floor going up in a wheelie with lean forward pops a hop, any gas or
+		# wheelie height. No rock, so the held lean flows into a frontflip.
+		if (
+			was_on_floor
+			and player_entity.velocity.y > 0.0
+			and pitch_angle > deg_to_rad(TrickController.WHEELIE_PITCH_THRESHOLD_DEG)
+			and input_controller.nfx_lean >= 0.5
+		):
+			bunny_hopped = true
+			_hop_launch_vel = HOP_VELOCITY
+		# Ramp hop, or left a ramp lip mid-rock — pop now (plus a forward kick), not on landing.
+		if _hop_launch_vel > 0.0:
+			_hop_launch()
+			var flat_vel := Vector3(player_entity.velocity.x, 0.0, player_entity.velocity.z)
+			player_entity.velocity += flat_vel.normalized() * HOP_RAMP_FORWARD
+			ramp_hopped = true
 		# Hop rock stops short of a stoppie — the usual brake + lean method starts one after landing.
 		if hop_pitch_vel > 0.0:
 			pitch_angle = maxf(
@@ -960,9 +982,14 @@ func _bunny_hop_calc(in_wheelie: bool, delta: float) -> bool:
 		_hop_launch_vel = HOP_VELOCITY
 	pitch_angle -= hop_pitch_vel * delta
 	if pitch_angle <= 0.0:
-		player_entity.velocity.y += _hop_launch_vel
-		_hop_launch_vel = 0.0
+		_hop_launch()
 	return true
+
+
+func _hop_launch():
+	var up_vel := maxf(player_entity.velocity.y, 0.0)
+	player_entity.velocity.y += _hop_launch_vel + up_vel * HOP_RAMP_MULT
+	_hop_launch_vel = 0.0
 
 
 ## Engage/release the wheelie balance lock. Exposed as a plain toggle so a pickup item can drive
@@ -1353,6 +1380,7 @@ func do_reset():
 	hop_pitch_vel = 0.0
 	_hop_launch_vel = 0.0
 	bunny_hopped = false
+	ramp_hopped = false
 	is_grinding = false
 	grind_yaw = 0.0
 	_grind_gas_released = false

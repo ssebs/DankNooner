@@ -402,7 +402,7 @@ func _process(delta: float) -> void:
 
 	_update_horn(delta)
 	_update_exhaust_pops(delta)
-	boost_trail.emitting = boost_controller.is_boosting
+	boost_trail.emitting = boost_controller.is_boosting or movement_controller.ramp_hopped
 
 	if !is_local_client:
 		# Synced state, so a remote rider's RPM is current every frame.

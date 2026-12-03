@@ -112,8 +112,6 @@ one easy trick stops paying.
   duplicated per-node styleboxes, never the shared `hud_neon.tres` ones: changing a theme stylebox
   re-themes every HUD control, measured at +2 to 5 ms a frame. The boost trail
   stays boost-only. Leaving the riding HUD opens the music again. The filter and amplify live on MusicDuck in `default_bus_layout.tres`.
-- **Clutch-up tip.** A respawn with under one segment pops `HINT_CLUTCH_UP`, until the rider has
-  clutched up `_CLUTCH_TIP_STOP_AFTER` times (career stat `clutch_ups`).
 
 ## Tunables
 

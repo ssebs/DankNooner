@@ -46,9 +46,6 @@ const _IDLE_TELL_SECS := 4.0
 const _CHALLENGES_REFRESH_SECS := 0.25
 ## The minimap and RPM bar neon eases UI_BLUE -> UI_MAGENTA as the combo multiplier climbs to DANK.
 const _GLOW_TWEEN_SECS := 0.6
-## The after-respawn clutch-up tip retires once the rider has clutched up this many times.
-const _CLUTCH_TIP_STOP_AFTER := 3.0
-const _CLUTCH_TIP_HOLD_SECS := 3.0
 
 @onready var minimap: Minimap = %Minimap
 @onready var _rpm_bar: ProgressBar = %HUD_RPMProgress
@@ -144,14 +141,10 @@ var _shown_gamepad: bool = false
 var _shown_trick_state := TrickController.TrickState.NONE
 ## Seconds trick_state() has differed from _shown_trick_state.
 var _trick_state_diff_t: float = 0.0
-## Crashed since the last respawn — only a crash's respawn shows the clutch-up tip.
-var _crashed_since_respawn: bool = false
 ## Seconds since the last combo ran (_update_combo_tell).
 var _idle_t: float = 0.0
 ## In DANK mode last frame, to call out entering it.
 var _was_dank: bool = false
-## Last frame's trick, to catch a clutch-up's wheelie starting.
-var _prev_trick := TrickController.Trick.NONE
 ## Duplicated neon styleboxes (same trick as _rpm_fill_style), so a per-frame recolour redraws
 ## only their node instead of re-theming the whole HUD.
 var _glow_boxes: Array[StyleBoxFlat] = []
@@ -209,7 +202,6 @@ func Enter(_state_context: StateContext):
 	player_entity.crashed.connect(_on_crashed)
 	player_entity.uncrashed.connect(_on_respawned)
 	player_entity.respawned.connect(_on_respawned)
-	player_entity.respawned.connect(_on_respawned_clutch_tip)
 	# Local-only: expand the minimap into the full map while IN_MAP.
 	input_state_mgr.input_state_changed.connect(_on_input_state_changed)
 	input_state_mgr.respawn_quick_fired.connect(_on_respawn_quick_fired)
@@ -240,7 +232,6 @@ func Exit(_state_context: StateContext):
 	player_entity.crashed.disconnect(_on_crashed)
 	player_entity.uncrashed.disconnect(_on_respawned)
 	player_entity.respawned.disconnect(_on_respawned)
-	player_entity.respawned.disconnect(_on_respawned_clutch_tip)
 	player_entity.audio_manager.set_music_tell(AudioManager.MusicTell.OPEN)
 	_dank_badge.hide()
 	_was_dank = false
@@ -304,9 +295,6 @@ func Physics_Update(delta: float):
 	# Live wheelie / stoppie stopwatch, only while a race leaderboard (and its challenges) is up.
 	# Display-only local accumulation — the challenge's authoritative best is server-side.
 	var trick := trick_controller.current_trick
-	if trick != _prev_trick and trick in TrickController.WHEELIE_TRICKS and movement_controller.is_clutch_dumping():
-		save_manager.add_stat("clutch_ups", 1.0)
-	_prev_trick = trick
 	_update_combo_tell(dank, delta)
 	TrickSpotLabel.events_active = gamemode_manager.current_game_mode != GameModeType.Kind.FREE_ROAM
 	var pitch_held: bool = (
@@ -476,7 +464,6 @@ func _on_gear_changed(new_gear: int):
 
 
 func _on_crashed(_peer_id: int):
-	_crashed_since_respawn = true
 	_game_msg.text = tr("HUD_CRASHED")
 	_game_msg.visible = true
 	_crash_respawn_hint.visible = true
@@ -488,18 +475,6 @@ func _on_crashed(_peer_id: int):
 func _on_respawned():
 	_game_msg.visible = false
 	_crash_respawn_hint.visible = false
-
-
-## Back from a crash with nothing to boost on: remind how to open a combo, until the rider clutches
-## up unprompted.
-func _on_respawned_clutch_tip():
-	if !_crashed_since_respawn:
-		return
-	_crashed_since_respawn = false
-	var stats: Dictionary = save_manager.current_save["progression"].get("stats", {})
-	var clutch_ups: float = stats.get("lifetime", {}).get("clutch_ups", 0.0)
-	if boost_controller.boost_amount < 1.0 and clutch_ups < _CLUTCH_TIP_STOP_AFTER:
-		_trick_popups.pop_callout(tr("HINT_CLUTCH_UP"), TrickPopups.CALLOUT_COLOR, _CLUTCH_TIP_HOLD_SECS)
 
 
 ## Every peer: clear what the next match would otherwise open with (the server only clears these

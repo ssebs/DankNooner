@@ -161,8 +161,14 @@ On `do_respawn`, PlayerEntity iterates `_Controllers` children and calls `do_res
     - Lean forward recovery
     - Bunny hop (`_bunny_hop_calc()`): from a wheelie up to `HOP_MAX_BALANCE_FRAC` of the balance
       point, leaning forward with the gas off rocks the nose down on the ground (`hop_pitch_vel`,
-      scaled by wheelie angle), then launches `HOP_VELOCITY` up once pitch passes level. The rock continues airborne,
-      clamped at the stoppie threshold. Airtime stays under `AIR_TRICK_MIN_AIRTIME`. Sets
+      scaled by wheelie angle), then launches `HOP_VELOCITY` up once pitch passes level, plus
+      `HOP_RAMP_MULT` × any upward velocity already carried (ramps pop higher). Leaving a ramp lip
+      mid-rock launches right away. Ramp hop: taking off going up in a wheelie with lean forward
+      held launches the hop on the takeoff tick (any gas / wheelie height, no rock, so flips stay
+      open). Any airborne launch also adds `HOP_RAMP_FORWARD` horizontal speed and sets synced
+      `ramp_hopped` (cleared on landing), which lays the boost trail. The rock continues airborne,
+      clamped at the stoppie threshold.
+      On flat ground airtime stays under `AIR_TRICK_MIN_AIRTIME`. Sets
       `bunny_hopped` for the tick; TrickController latches `BUNNY_HOP` on the tap-trick latch
   - `_stoppie_calc()` — stoppie physics:
     - Manual: front brake + lean forward lifts the rear immediately

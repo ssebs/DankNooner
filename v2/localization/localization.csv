@@ -696,7 +696,6 @@ SPOT_RAIL,"RAIL","BARANDILLA","RAMPE","RAIL","RINGHIERA","レール","레일","�
 MAP_LEGEND_BONUS_RAMP,"Bonus Ramp","Rampa bonus","Tremplin bonus","Bonusrampe","Rampa bonus","ボーナスランプ","보너스 램프","奖励跳台","Бонусный трамплин","Rampa bonusowa"
 LB_SCORE_MONEY,"From Score","Por puntos","Du score","Aus Punkten","Dai punti","スコア分","점수 보상","得分奖励","За очки","Za wynik"
 FEED_PASSED_ON_SCORE,"{name} passed you on score","{name} te superó en puntos","{name} t'a dépassé au score","{name} hat dich bei den Punkten überholt","{name} ti ha superato nel punteggio","{name}がスコアであなたを抜いた","{name}님이 점수로 당신을 앞질렀습니다","{name} 的得分超过了你","{name} обогнал вас по очкам","{name} wyprzedził cię w punktach"
-HINT_CLUTCH_UP,"Clutch-up: hold clutch, rev, release to pop a wheelie","Embrague: mantén el embrague, acelera y suelta para levantar la rueda","Embrayage : tiens l'embrayage, monte les tours, relâche pour lever la roue","Kupplung: Kupplung halten, Gas geben, loslassen für einen Wheelie","Frizione: tieni la frizione, dai gas, rilascia per impennare","クラッチアップ: クラッチを握って回転を上げ、離してウィリー","클러치 업: 클러치를 잡고 회전수를 올린 뒤 놓으면 윌리","离合抬头：按住离合，轰油，松开即可翘头","Сцепление: зажмите сцепление, дайте газ, отпустите для вилли","Sprzęgło: trzymaj sprzęgło, wkręć obroty, puść, żeby wyrwać gumę"
 TRICKS_TIPS_TAB,"Tips","Consejos","Astuces","Tipps","Consigli","ヒント","팁","提示","Советы","Porady"
 TIP_GROUP_COMBO,"Combos","Combos","Combos","Combos","Combo","コンボ","콤보","连招","Комбо","Kombosy"
 TIP_GROUP_BOOST,"Boost","Turbo","Boost","Boost","Boost","ブースト","부스트","加速","Ускорение","Dopalacz"

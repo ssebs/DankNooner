@@ -26,8 +26,6 @@
 > Don't forget, have fun :D
 
 - [ ] [WIP MISC](_ScratchPad.md)
-- [ ] [StuntCity map rework](./stunt_city_planning/MAP_REWORK.md)
-
 
 - [ ] [Progression/Challenges](./Progression.md)
   - [x] bike variants (scooter=>mini, cruiser=>naked)
@@ -46,7 +44,6 @@
   - [ ] mods
     - [x] meshes
     - [ ] mod effects (wheelie bar, training wheels, wings)
-  - [ ] console cmds (add_bike_level, unlock_bike_max)
   - [ ] new bike skins (bicycle, ADV, retro sport, split vendor cart)
   - [ ] steam stats + achievements (full build only)
 
