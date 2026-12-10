@@ -30,6 +30,7 @@
 
 ### features
 
+- [ ] [Improve trick animation / fluidity](./planning/tasks/features.md#improve-trick-animation--fluidity)
 - [ ] [Progression / Challenges](./planning/tasks/features.md#progression--challenges) 7/12
 - [ ] [Trick incentives](./planning/tasks/features.md#trick-incentives) 5/6
 - [ ] [New skin popup](./planning/tasks/features.md#new-skin-popup) 0/2
@@ -82,7 +83,7 @@
 - [ ] [Gamemodes / scoring](./planning/tasks/features.md#gamemodes--scoring) 0/8
 - [ ] [Audio](./planning/tasks/features.md#audio) 0/2
 - [ ] [Tutorials (post-Challenge-system)](./planning/tasks/features.md#tutorials-post-challenge-system) 0/3
-- [ ] [Tricks / animation](./planning/tasks/features.md#tricks--animation) 0/4
+- [ ] [Tricks / animation](./planning/tasks/features.md#tricks--animation) 0/3
 - [ ] [Cutscenes](./planning/tasks/features.md#cutscenes) 0/3
 
 ### polish

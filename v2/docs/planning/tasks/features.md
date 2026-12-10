@@ -32,7 +32,8 @@
 - [ ] trick tweaks (just move butt a little from base trick)
   - [x] Land into wheelie / stoppie should be a trick
 - [ ] trick animation to move up then play the mixamo anims
-- [ ] improve trick animation / fluidity
+
+### Improve trick animation / fluidity
 
 ### Tutorials (post-Challenge-system)
 - [ ] Basic [story](../Story.md) w/ levels
