@@ -34,6 +34,7 @@
 - [ ] trick animation to move up then play the mixamo anims
 
 ### Improve trick animation / fluidity
+- [ ] Fix first-pass regressions (high chair, heel clicker, kickflip): see [Trick anim WIP](../tmp_wip_/____TRICK_ANIM_WIP.md)
 
 ### Tutorials (post-Challenge-system)
 - [ ] Basic [story](../Story.md) w/ levels

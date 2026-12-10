@@ -168,6 +168,7 @@ func _init_tricks() -> void:
 func stop_tricks() -> void:
 	_anim_runner.stop_all_and_reset(self, _pose_tracks)
 	_tricks.clear()
+	bike_skin.pivot_spin()
 	_rider_vfx.stop_all()
 	_bat_swing_layer = null
 	_shotgun_equip_layer = null
@@ -203,6 +204,7 @@ func update_tricks(delta: float) -> void:
 	for marker: Marker3D in [_butt_target, _chest_target, _head_target]:
 		marker.position += torso_offset
 	_anim_runner.apply_to_nodes(self, _pose_tracks)
+	bike_skin.pivot_spin()
 
 
 ## AnimationController.play_bat_swing: loop the bat_swing anim (rider pose + bat mesh) for

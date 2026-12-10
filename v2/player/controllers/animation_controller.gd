@@ -348,6 +348,7 @@ func _update_riding(delta: float) -> void:
 	# After the anims, whose flip roll track writes the whole rotation. Euler YXZ, so a flip's roll
 	# turns with the spin.
 	bike_skin.rotation.y = _shuv_visual_yaw
+	bike_skin.pivot_spin()
 
 	_update_idle_timer(delta)
 
@@ -803,6 +804,7 @@ func start_ragdoll(launch_impulse: Vector3 = Vector3.ZERO) -> void:
 	if _anim_runner:
 		_anim_runner.stop_all_and_reset(player_entity, _POSE_PIPELINE_PATHS)
 		_tricks.clear()
+		bike_skin.pivot_spin()
 	rider_vfx.stop_all()
 	_idle_layer = null
 	_back_up_start_layer = null
@@ -835,6 +837,7 @@ func do_reset():
 	if _anim_runner:
 		_anim_runner.stop_all_and_reset(player_entity, _POSE_PIPELINE_PATHS)
 		_tricks.clear()
+		bike_skin.pivot_spin()
 	rider_vfx.stop_all()
 	_idle_layer = null
 	_back_up_start_layer = null

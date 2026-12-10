@@ -214,6 +214,8 @@ The library is `resources/player/ik_anim_lib.res` (`TrickAnimator.LIBRARY`). It'
 
 `PlayMode`: `ONE_SHOT` (transient gesture, auto-fades), `LOOP_WHILE_LATCHED` (same call today, semantic intent), `HOLD_WHILE_LATCHED` (settles + holds; pair with `reverse_on_end: true` to unwind on trick_ended). No new vars, init branches, or cleanup spots needed — the registry drives everything.
 
+Authoring notes: give keys an easing (the key's transition: in-out where motion starts, holds or reverses, linear mid-motion), since all-linear keys read robotic. Keep consecutive euler rotation keys within π of each other per axis, or the limb spins the long way round. Feet must clear the bike while a flip spins it: `BikeSkin.pivot_spin()` turns the skin about `SPIN_PIVOT` (its middle), not its ground origin, and is re-applied after anims and resets.
+
 ### Trick VFX
 
 VFX go through method-track keys on the `RiderVFX` node (e.g. `two_left_feet` calls `set_sparks(true/false)` at 0.3s / 2.7s), not value tracks on particle nodes. `CustomAnimPlayer.apply_to_nodes` fires method keys on forward playback and resolves the node by name, so the same anim works on PlayerEntity and RiderVisual. Method keys don't rewind, so crash / respawn calls `RiderVFX.stop_all()`.

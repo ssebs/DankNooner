@@ -30,7 +30,7 @@
 
 ### features
 
-- [ ] [Improve trick animation / fluidity](./planning/tasks/features.md#improve-trick-animation--fluidity)
+- [ ] [Improve trick animation / fluidity](./planning/tasks/features.md#improve-trick-animation--fluidity) 0/1
 - [ ] [Progression / Challenges](./planning/tasks/features.md#progression--challenges) 7/12
 - [ ] [Trick incentives](./planning/tasks/features.md#trick-incentives) 5/6
 - [ ] [New skin popup](./planning/tasks/features.md#new-skin-popup) 0/2

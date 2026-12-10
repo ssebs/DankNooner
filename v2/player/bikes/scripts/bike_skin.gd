@@ -16,6 +16,9 @@ const WHEEL_SPIN_MULTIPLIER: float = 3.0
 const STEERING_VISUAL_MULTIPLIER: float = 1.0
 const STEERING_LERP_SPEED: float = 10.0
 const BRAKE_LIGHT_ENERGY_MULTIPLIER: float = 2.0
+## Bike-local point flip / shuvit anims spin the skin about. Its origin is the ground between the
+## wheels, which would swing the bike out from under the rider.
+const SPIN_PIVOT := Vector3(0.0, 0.5, 0.0)
 
 @onready var mesh_node: Node3D = %MeshNode
 
@@ -62,6 +65,11 @@ func rotate_wheels(front_speed: float, rear_speed: float, delta: float, is_in_wh
 			mesh_skin.front_wheel_node.rotation += axis * front_speed
 	if mesh_skin.rear_wheel_node:
 		mesh_skin.rear_wheel_node.rotation += axis * rear_speed
+
+
+## Call after anims write rotation: offsets position so the spin turns about SPIN_PIVOT.
+func pivot_spin() -> void:
+	position = SPIN_PIVOT - basis * SPIN_PIVOT
 
 
 ## Scales the taillight's authored emission up by brake input (0..1).
