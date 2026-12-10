@@ -32,6 +32,15 @@ Goal: trick anims smooth and realistic. Anims live in `resources/player/ik_anim_
 - **Kickflip: worse than before.** Suspects: the tuck (feet lift / torso drop), the forced left knee,
   or the centre pivot reading worse in game.
 
+## Second pass (2026-12-10, untested)
+
+- Kicks: dropped the feet lift / torso drop; only the left knee magnet moves (forward + up).
+- Heel clicker: torso stays back instead of shoving forward over the bars.
+- High chair: butt scooted up onto the tank, feet/knees narrowed to fit between the arms, torso leaned back slightly.
+- New `SPREAD_EM_WHEELIE` (wheelie, double-tap-hold up): tank seat, legs wide with knees raised so the thighs clear the arms; wheelie/air/grind, SPREAD 'EM! callout, demo reuses high chair runs; scores like high chair.
+- High chair feet: rest rotation pitched toes-up (was the original ~100° yaw, feet turned out).
+- `RiderVisual.update_tricks` rests hands/feet on the unflipped bike (bots' limbs chased the spin).
+
 ## Open issues / next
 
 - Review in game, not only the static renders: `RiderVisual.sync_targets` re-bases hands/feet on the

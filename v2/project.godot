@@ -68,12 +68,12 @@ enabled=PackedStringArray("res://addons/awaitable_http_request/plugin.cfg", "res
 folder_colors={
 "res://addons/": "gray",
 "res://dist/": "gray",
+"res://docs/": "gray",
 "res://entities/": "blue",
 "res://levels/": "orange",
 "res://localization/": "gray",
 "res://managers/": "pink",
 "res://menus/": "orange",
-"res://docs/": "gray",
 "res://player/": "teal",
 "res://resources/": "green",
 "res://resources/player/": "teal"

@@ -57,6 +57,7 @@ const HELD_TRICK_SCORE: Dictionary = {
 	TrickController.Trick.BURNOUT: 0.5,
 	TrickController.Trick.DRIFT_WHEELIE: 2.0,
 	TrickController.Trick.HIGH_CHAIR: 1.5,
+	TrickController.Trick.SPREAD_EM_WHEELIE: 1.5,
 	TrickController.Trick.KNEE_KNOCKER: 1.5,
 	TrickController.Trick.T_POSE: 1.5,
 	TrickController.Trick.TWO_LEFT_FEET: 1.5,

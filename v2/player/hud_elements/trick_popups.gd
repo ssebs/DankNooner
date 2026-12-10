@@ -24,6 +24,7 @@ const TRICK_CALLOUTS: Dictionary = {
 	TrickController.Trick.WHEELIE_MOD: "CALLOUT_WHEELIE",
 	TrickController.Trick.KNEE_KNOCKER: "CALLOUT_KNEE_KNOCKER",
 	TrickController.Trick.HIGH_CHAIR: "CALLOUT_HIGH_CHAIR",
+	TrickController.Trick.SPREAD_EM_WHEELIE: "CALLOUT_SPREAD_EM",
 	TrickController.Trick.DRIFT_WHEELIE: "CALLOUT_DRIFT_WHEELIE",
 }
 ## Flips in one jump -> callout text key, popped as that rotation completes; more uses

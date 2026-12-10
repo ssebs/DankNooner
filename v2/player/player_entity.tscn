@@ -9,7 +9,7 @@
 [ext_resource type="Resource" path="res://resources/bikes/mods/arrow_blue_mod.tres" id="7_8e6id"]
 [ext_resource type="PackedScene" uid="uid://bmyba87m3xuaa" path="res://player/bikes/bike_skin.tscn" id="7_lfjd4"]
 [ext_resource type="Script" uid="uid://d37r06yj5krm" path="res://player/controllers/input_controller.gd" id="7_mrv5j"]
-[ext_resource type="AnimationLibrary" uid="uid://dl7nnm6hi2wxk" path="res://resources/player/ik_anim_lib.res" id="8_8tb5v"]
+[ext_resource type="AnimationLibrary" path="res://resources/player/ik_anim_lib.res" id="8_8tb5v"]
 [ext_resource type="Script" uid="uid://b37it1dg63lir" path="res://player/controllers/animation_controller.gd" id="9_anim"]
 [ext_resource type="Script" uid="uid://c2c38w5opks8m" path="res://player/controllers/gearing_controller.gd" id="10_gear"]
 [ext_resource type="Script" uid="uid://bi0gffmw6lupt" path="res://player/controllers/movement_controller.gd" id="11_tivla"]
@@ -43,7 +43,7 @@ size = Vector3(8, 20, 2)
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_wreck"]
 friction = 0.5
 
-[sub_resource type="ImmediateMesh" id="ImmediateMesh_aaoqa"]
+[sub_resource type="ImmediateMesh" id="ImmediateMesh_wpb6x"]
 
 [node name="PlayerEntity" type="CharacterBody3D" unique_id=1507519799 node_paths=PackedStringArray("collision_shape_3d", "input_controller", "animation_controller", "gearing_controller", "trick_controller", "crash_controller", "movement_controller", "wobble_controller", "camera_controller", "boost_controller", "butt_target", "left_hand_target", "right_hand_target", "left_foot_target", "right_foot_target", "chest_target", "head_target", "left_arm_magnet", "right_arm_magnet", "left_leg_magnet", "right_leg_magnet", "front_wheel_ground_marker", "rear_wheel_ground_marker", "front_wheel_front_marker", "rear_wheel_back_marker", "exhaust_tip_marker", "headlight_marker", "gas_cap_marker", "grind_spot_rear_marker", "grind_spot_front_marker", "training_wheels_marker", "wheelie_bar_marker", "wings_marker")]
 collision_layer = 3
@@ -486,6 +486,6 @@ unique_name_in_owner = true
 top_level = true
 material_override = ExtResource("36_neon")
 cast_shadow = 0
-mesh = SubResource("ImmediateMesh_aaoqa")
+mesh = SubResource("ImmediateMesh_wpb6x")
 script = ExtResource("35_trail")
 bike_skin = NodePath("../VisualRoot/IKTargets/BikeSkin")

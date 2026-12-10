@@ -127,6 +127,12 @@ static func _build_entries() -> Array[_Entry]:
 		_make_entry(
 			TrickController.Trick.HIGH_CHAIR, "high_chair", PlayMode.HOLD_WHILE_LATCHED, true
 		),
+		_make_entry(
+			TrickController.Trick.SPREAD_EM_WHEELIE,
+			"spread_em_wheelie",
+			PlayMode.HOLD_WHILE_LATCHED,
+			true
+		),
 		_make_entry(TrickController.Trick.TWO_LEFT_FEET, "two_left_feet", PlayMode.ONE_SHOT, false),
 		_make_entry(TrickController.Trick.KICKFLIP, "kickflip", PlayMode.ONE_SHOT, false),
 		_make_entry(TrickController.Trick.HEELFLIP, "heelflip", PlayMode.ONE_SHOT, false),

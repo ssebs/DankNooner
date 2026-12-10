@@ -192,6 +192,8 @@ func end_trick(trick: TrickController.Trick) -> void:
 func update_tricks(delta: float) -> void:
 	_update_shotgun_anim()
 	_anim_runner.tick(delta)
+	# Rest pose off the unflipped bike, else hands and feet chase a flip's spin (the player's don't).
+	bike_skin.transform = Transform3D.IDENTITY
 	sync_targets()
 	for entry in _anim_markers:
 		var marker: Marker3D = entry[0]

@@ -46,6 +46,7 @@ enum Trick {
 	FS_SHUVIT,
 	TRE_FLIP,
 	LAZERFLIP,
+	SPREAD_EM_WHEELIE,
 }
 enum Dir {UP, DOWN, LEFT, RIGHT}
 ## TAP / DOUBLE_TAP latch their trick for TAP_TRICK_DURATION; HOLD / DOUBLE_TAP_HOLD keep it active
@@ -139,7 +140,7 @@ const BINDINGS: Dictionary = {
 		Gesture.TAP: [Trick.NONE, Trick.HEEL_CLICKER, Trick.NONE, Trick.NONE],
 		Gesture.DOUBLE_TAP: [Trick.NONE, Trick.NONE, Trick.NONE, Trick.NONE],
 		Gesture.HOLD: [Trick.HIGH_CHAIR, Trick.NONE, Trick.KNEE_KNOCKER, Trick.T_POSE],
-		Gesture.DOUBLE_TAP_HOLD: [Trick.NONE, Trick.NONE, Trick.NONE, Trick.NONE],
+		Gesture.DOUBLE_TAP_HOLD: [Trick.SPREAD_EM_WHEELIE, Trick.NONE, Trick.NONE, Trick.NONE],
 	},
 	TrickState.GROUND:
 	{
@@ -153,14 +154,14 @@ const BINDINGS: Dictionary = {
 		Gesture.TAP: [Trick.NONE, Trick.HEEL_CLICKER, Trick.NONE, Trick.NONE],
 		Gesture.DOUBLE_TAP: [Trick.NONE, Trick.NONE, Trick.HEELFLIP, Trick.KICKFLIP],
 		Gesture.HOLD: [Trick.HIGH_CHAIR, Trick.NONE, Trick.KNEE_KNOCKER, Trick.T_POSE],
-		Gesture.DOUBLE_TAP_HOLD: [Trick.NONE, Trick.NONE, Trick.SPREAD_EAGLE, Trick.SUPERMAN],
+		Gesture.DOUBLE_TAP_HOLD: [Trick.SPREAD_EM_WHEELIE, Trick.NONE, Trick.SPREAD_EAGLE, Trick.SUPERMAN],
 	},
 	TrickState.GRIND:
 	{
 		Gesture.TAP: [Trick.NONE, Trick.HEEL_CLICKER, Trick.NONE, Trick.NONE],
 		Gesture.DOUBLE_TAP: [Trick.NONE, Trick.NONE, Trick.HEELFLIP, Trick.KICKFLIP],
 		Gesture.HOLD: [Trick.HIGH_CHAIR, Trick.NONE, Trick.KNEE_KNOCKER, Trick.T_POSE],
-		Gesture.DOUBLE_TAP_HOLD: [Trick.NONE, Trick.NONE, Trick.NONE, Trick.NONE],
+		Gesture.DOUBLE_TAP_HOLD: [Trick.SPREAD_EM_WHEELIE, Trick.NONE, Trick.NONE, Trick.NONE],
 	},
 }
 
@@ -785,6 +786,8 @@ static func trick_to_str(trick: Trick) -> String:
 			return "TRE_FLIP"
 		Trick.LAZERFLIP:
 			return "LAZERFLIP"
+		Trick.SPREAD_EM_WHEELIE:
+			return "SPREAD_EM_WHEELIE"
 	return "NONE"
 
 
@@ -872,6 +875,8 @@ static func str_to_trick(s: String) -> Trick:
 			return Trick.TRE_FLIP
 		"LAZERFLIP":
 			return Trick.LAZERFLIP
+		"SPREAD_EM_WHEELIE":
+			return Trick.SPREAD_EM_WHEELIE
 	return Trick.NONE
 
 

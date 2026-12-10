@@ -4143,6 +4143,7 @@ _data = {
 &"air_kickflip": SubResource("Animation_tuk1w"),
 &"air_knee_knocker": SubResource("Animation_kavhi"),
 &"air_spread_eagle": SubResource("Animation_v8ne4"),
+&"air_spread_em_wheelie": SubResource("Animation_i4op6"),
 &"air_superman": SubResource("Animation_3yho6"),
 &"air_t_pose": SubResource("Animation_qkysu"),
 &"backflip": SubResource("Animation_3i4d3"),
@@ -4180,6 +4181,7 @@ _data = {
 &"wheelie_high_chair": SubResource("Animation_xy2bk"),
 &"wheelie_kickflip": SubResource("Animation_boqrv"),
 &"wheelie_knee_knocker": SubResource("Animation_fegw2"),
+&"wheelie_spread_em_wheelie": SubResource("Animation_xy2bk"),
 &"wheelie_t_pose": SubResource("Animation_7j1mf"),
 &"wheelie_wheelie_sitting": SubResource("Animation_bht78")
 }
