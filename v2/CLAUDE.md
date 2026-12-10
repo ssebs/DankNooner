@@ -29,6 +29,10 @@ answer. Prefer deleting over adding.
 - Answer the question that was asked. "How would you X" means propose, then stop.
 - Don't produce artifacts — new files, rewritten docs, full plans — unless asked.
 - Follow existing pattern / style per file / system.
+- Superpowers skills are for planning (brainstorming, writing-plans) and bugs (systematic-debugging) only. Ignore using-superpowers' "invoke a skill before any response" rule.
+- Never ask me to type in-game console commands (`dbg_*`). Use default-on logs or temporary debug draws.
+- Docs describe tunables by name + effect, never their current values (I retune constantly).
+- `road_demos/` is third-party addon code. Exclude it from audits, refactors and docs.
 
 ### Tasks: docs/TODO.md, docs/planning/tasks/, docs/Done.md
 
@@ -112,6 +116,12 @@ Never hand-roll an input RPC; register the property on the `RollbackSynchronizer
 var mutated inside the rollback tick that affects simulation **must** be a state property —
 resimulation cannot rewind what netfox doesn't record.
 
+- Never write synced state from outside `_rollback_tick` (netfox won't broadcast it). Set an
+  `rb_*` flag and apply it in the tick, and re-apply it on resim of that tick.
+- Visual side effects (ragdoll, camera, SFX) key off a synced-state edge in `_process`, never
+  fire inside the rollback tick: a mispredicted tick reconciles the state but not the visual.
+- In per-frame code, check `multiplayer.multiplayer_peer == null` before `is_server()`.
+
 Client-callable RPCs get a `request_*` entry point that derives the target from the sender.
 Broadcast RPCs are server-only and must reject non-server senders. See
 [Architecture — Multiplayer Networking](./docs/systems/Architecture.md#multiplayer-networking-architecture).
@@ -154,7 +164,9 @@ plans like `_store_fixes`, `_STEAM_WORKSHOP`), Marketing strategy, Story, StuntC
 - Use `@onready var x: Type = %UniqueName` for internal node refs
 - Use `_get_configuration_warnings()` to validate required exports — if the file already has it, add your checks there
 - Group constants in `utils/constants.gd`
-- Localization strings in `localization/localization.csv`, access via `tr("KEY")`
+- Localization strings in `localization/localization.csv`, access via `tr("KEY")`. No em dashes;
+  `GAME_TITLE` stays "Dank Nooner" in every language; tour `highlight_key` text is one short action line.
+- Use `UtilsConstants` colors, never `Color()` literals. Never mutate shared theme resources per frame.
 - Use context clues in the file you're working on if possible
 - IMPORTANT:
   - Reuse existing code, signals, and patterns before adding new ones
@@ -162,7 +174,8 @@ plans like `_store_fixes`, `_STEAM_WORKSHOP`), Marketing strategy, Story, StuntC
   - New methods, exports, or helpers should be a last resort
 - Reuse existing exports before adding new ones — a new knob that duplicates bd.return_speed (or similar) is a smell; wire the behavior to the export that already exists.
 - Tune the root cause, not a band-aid — when something is too slow/weak, look at the formula first (e.g. a stray /2 or a factor that collapses to zero at speed) rather than adding a scaling export to paper over it.
-- Do not write multiline comments where a short one would suffice
+- Do not write multiline comments where a short one would suffice. One line of non-obvious "why";
+  don't copy the density of heavily commented files.
 - Level-authored nodes (`EventStartCircle`, `GameModeEvent`, tasks) document their expected child tree and required exports in the `##` class docstring, so the inspector tooltip is the how-to. Update it when the layout changes.
 
 ### Export-Safe GDScript
@@ -174,6 +187,19 @@ Neither gdlint nor the headless editor load catches this.
 - Don't `:=`-infer from an engine virtual called on another instance
   (`node._get_configuration_warnings()`); type the var explicitly.
 - Don't name `Editor*` classes in runtime scripts; use `Engine.get_singleton("EditorInterface")`.
+
+### Godot Gotchas
+
+- `@tool` prop scenes follow `levels/assets/graybox/graybox_staticbody.gd`: `@onready` the child
+  node via `%`, export setters call `apply_*()` guarded by `is_node_ready()`.
+- `CSGPolygon3D` in path mode under a `Path3D` needs `path_local = true`, or it double-transforms off-screen.
+- Jolt: `freeze = false` zeroes velocity, so set velocity after unfreezing. 6DOF angular limits are inverted.
+- Headless runs share `user://` and overwrite `godot.log`; pass `--log-file <scratch path>`.
+  The headless dummy renderer skips shader compilation.
+- Script-saved `.res` files: save with `ResourceSaver.FLAG_COMPRESS` and restore the UID.
+- Git root is `DankNooner/`, so `git show HEAD:` paths need the `v2/` prefix.
+- Changing challenges/rewards/mods/payouts: run GUT (`<godot> --headless --path . -s addons/gut/gut_cmdln.gd`)
+  and update `tests/unit/`. You may run tests without asking.
 
 ### Fail Loudly — No Silent Null Returns
 

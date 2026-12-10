@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "godot-optimization",
+  "owner": "zate",
+  "repo": "cc-godot",
+  "path": "plugins/gd/skills/godot-optimization",
+  "branch": "main",
+  "sha": "ff1a1049baece3ec4d2137229d15d75a25af9f7d",
+  "source": "manual"
+}

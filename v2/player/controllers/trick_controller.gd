@@ -63,7 +63,6 @@ enum TrickState {NONE, GROUND, WHEELIE, AIR, GRIND}
 ## The plain wheelie tricks (not DRIFT_WHEELIE); a hold may switch between them.
 const WHEELIE_TRICKS: Array[Trick] = [Trick.WHEELIE_SITTING, Trick.WHEELIE_MOD]
 const TRICK_CAM_THRESHOLD: float = -0.5
-const TWO_LEFT_FEET_SPEED_THRESHOLD: float = 20
 ## Airborne time before any right-stick air trick can register. A bump or curb mid-ground-trick isn't
 ## a real jump: without this, a held ground trick flicks to an air trick on the hop and crashes on
 ## touchdown (landed-mid-air-trick).
@@ -375,10 +374,7 @@ func _bound_trick(gesture: Gesture, dir: int) -> Trick:
 	var state := trick_state()
 	if state == TrickState.NONE:
 		return Trick.NONE
-	var trick: Trick = BINDINGS[state][gesture][dir]
-	if trick == Trick.TWO_LEFT_FEET and movement_controller.speed <= TWO_LEFT_FEET_SPEED_THRESHOLD:
-		return Trick.NONE
-	return trick
+	return BINDINGS[state][gesture][dir]
 
 
 ## Which BINDINGS table applies right now, or NONE when stick tricks are gated off.
