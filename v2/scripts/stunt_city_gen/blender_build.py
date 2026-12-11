@@ -5,7 +5,7 @@
 Objects use Godot's import suffixes: `-col` gets a trimesh StaticBody. The terrain is a STEP grid like the
 old StuntCity's (vertices only move up/down, heights snapped by layout.py), split into triangles along the
 anti-diagonal so 45° shores stay clean. Ground roads replace the terrain around them with a finer mesh (see
-build_ground). The flyover, spillway, bowl and track barriers are their own meshes at exact heights, with
+build_ground). The spillway and track barriers are their own meshes at exact heights, with
 skirts down past the terrain. The level keeps grass/sand on the unstable collision layer, built surfaces
 on the default one. Water has no collision, so deep water sinks you to the killbox (shallow-water
 lowsides: MAP_REWORK Phase 1).
@@ -19,7 +19,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layout as L  # noqa: E402
-from geom import densify, dist_line, offset  # noqa: E402
+from geom import densify, dist_line, offset, plen  # noqa: E402
 
 OUT_DIR = os.path.join(L.REPO, "levels", "assets", "map_terrain_mine")
 BLEND_PATH = os.path.join(OUT_DIR, "StuntCity2.blend")
@@ -31,13 +31,19 @@ SKIRT = 1.5          # built surfaces' side faces reach this far down, past the 
 DECK_SKIRT = 1.2     # bridge decks get side faces this deep
 WALL_H, WALL_T = 1.0, 0.4          # walls along long bridge decks
 WALL_MIN_SPAN = 60                 # m; shorter decks (canal humps) stay open for jumps
-PILLAR_EVERY, PILLAR_W = 32, 1.2   # flyover pillars, either side of the street under it
 BARRIER_OFF, BARRIER_H, BARRIER_T = 6, 1.2, 0.4  # island track barriers: metres past the track edge
 BARRIER_STRIPE = 4
+GAS_GAP = 28         # m around a gas station's centre with no track barrier: its forecourt opens onto the track
+GUARD_H, GUARD_T = 0.9, 0.25      # hill-road guard rails at the sidewalk's outer edge
+GUARD_DROP, GUARD_LOOK = 3.0, 8   # a rail goes where the ground falls this far within this many m past the sidewalk
+GUARD_MIN = 12                    # m; shorter stretches get no rail
 LINE_W = 0.2         # m; glowing road lines: curb edges, centre dividers, lane dashes
 LINE_LIFT = 0.03     # m above the surface they mark
 LANE_DASH = (3, 6)   # m on, m off
 LINE_GLOW = 0.8      # emission strength: a light glow under the level's bloom, not a light source
+FLOW_W = 3           # m; half width of the spillway's low-flow channel
+FALLS_W = 10         # m; half width of the waterfall sheet: the spillway's flat bed (layout.spill_cross)
+FALLS_FAN = 60       # m before the lip over which the low flow spreads to the falls width
 
 COLORS = {
     "grass": (0.29, 0.54, 0.23), "sand": (0.79, 0.64, 0.42), "concrete": (0.62, 0.62, 0.60),
@@ -247,8 +253,14 @@ def build_ground(sidewalks, lines):
         centre = (sum(p.xy[0] for p in tri) / 3, sum(p.xy[1] for p in tri) / 3)
         ground = terrain.setdefault(L.surface_class(centre), MeshBuffer())
         over_water = all(p.deck for p in tri)
-        if over_water:  # the bed under a bridge
+        if over_water:  # the bed under a bridge, the deck's underside, and its edges for the abutments
             emit(ground, tri, "bed", lambda p: p.c)
+            under = band_poly(tri, -math.inf, L.SIDEWALK)
+            if under:  # faces down
+                cos = [to_blender(*p.xy, p.s - DECK_SKIRT) for p in under]
+                decks.quad([cos[n] for n in face_up(tuple(range(len(cos))), cos)][::-1], up=False)
+            for p, q in zip(tri, tri[1:] + tri[:1]):
+                deck_edges.setdefault(tuple(sorted((p.key, q.key))), []).append((p, q))
         for band, lo, hi in BANDS:
             if band == "bank" and over_water:
                 continue
@@ -275,6 +287,7 @@ def build_ground(sidewalks, lines):
             top = [to_blender(*p.xy, p.s + L.CURB_H) for p in edge]
             decks.wall(lowered(top, DECK_SKIRT), top)
 
+    deck_edges = {}
     for j in range(ny):
         for i in range(nx):
             block = a[j * k:(j + 1) * k + 1, i * k:(i + 1) * k + 1]
@@ -292,6 +305,11 @@ def build_ground(sidewalks, lines):
                         fi, fj = i * k + u, j * k + v
                         for t in _fine_tris(u, v, k, half is halves[0]):
                             emit_fine([fine_point(fi + du, fj + dv) for du, dv in t])
+    # Abutments: where a deck over water meets land, a wall from its underside down past the bed hides the
+    # hollow under the road on land. Deck edges seen once are the region's rim; those under the road are its ends.
+    for (p, q), *more in deck_edges.values():
+        if not more and p.a < L.SIDEWALK and q.a < L.SIDEWALK:
+            decks.wall([to_blender(*v.xy, v.c - 1) for v in (p, q)], [to_blender(*v.xy, v.s - DECK_SKIRT) for v in (p, q)])
     names = {"grass": "terrain-col", "sand": "sand-col", "seabed": "seabed"}
     for cls, buf in terrain.items():
         add_mesh(names[cls], buf, [cls])
@@ -314,7 +332,7 @@ def build_lines(lines):
     """Glow lines on two-way roads: a solid centre divider and dashed lane lines halfway to each curb,
     broken wherever another road comes within its curb (junctions)."""
     for rd in L.ROADS:
-        if rd["kind"] not in ("ring", "street", "hill") or rd["layer"]:
+        if rd["kind"] not in ("ring", "street", "hill"):
             continue
         hw = L.HALF_WIDTH[rd["kind"]]
         centre = densify(rd["pts"], 2)
@@ -381,29 +399,8 @@ def deck_walls(buf, left, right, prof, a, b, lift):
             buf.quad([top_o[k], top_o[k + 1], top_i[k + 1], top_i[k]])
 
 
-def flyover_pillars(buf, prof, hw):
-    """Square pillars under the flyover deck, just outside the street beneath it."""
-    xy = [(x, y) for x, y, *_rest in prof]
-    sides = (offset(xy, hw), offset(xy, -hw))
-    acc = PILLAR_EVERY / 2
-    for k in range(1, len(prof)):
-        acc += math.dist(xy[k - 1], xy[k])
-        if acc < PILLAR_EVERY:
-            continue
-        acc = 0.0
-        top = prof[k][2] - DECK_SKIRT
-        if top - L.ground_height(xy[k]) < 3 or L.FLYOVER_GAP[0] < xy[k][0] < L.FLYOVER_GAP[1]:
-            continue  # ramps and the unfinished section
-        for p in (sides[0][k], sides[1][k]):
-            bottom = L.ground_height(p) - SKIRT
-            s = PILLAR_W / 2
-            corners = [(p[0] - s, p[1] - s), (p[0] + s, p[1] - s), (p[0] + s, p[1] + s), (p[0] - s, p[1] + s), (p[0] - s, p[1] - s)]
-            buf.wall([to_blender(*c, bottom) for c in corners], [to_blender(*c, top) for c in corners])
-
-
 def build_roads(decks):
-    """Flyover decks (with pillars), and walls along long bridges on ground roads (their surface is in
-    build_ground). Long walls stand at the sidewalk's outer edge."""
+    """Walls along long bridges (their surface is in build_ground), at the sidewalk's outer edge."""
     for rd in L.ROADS:
         if rd["kind"] not in L.HALF_WIDTH:
             continue
@@ -412,31 +409,20 @@ def build_roads(decks):
         xy = [(x, y) for x, y, *_rest in prof]
         segs = range(len(prof) - 1)
         on_deck = lambda m: prof[m][3] or prof[m + 1][3]
-        unfinished = lambda m: rd["layer"] and L.FLYOVER_GAP[0] < (xy[m][0] + xy[m + 1][0]) / 2 < L.FLYOVER_GAP[1]
-        edge = hw if rd["layer"] else hw + L.SIDEWALK
-        left, right = offset(xy, edge), offset(xy, -edge)
-        for a, b in runs([m for m in segs if on_deck(m) and not unfinished(m)]):
-            if rd["layer"]:
-                for m in range(a, b + 1):
-                    h0, h1 = prof[m][2], prof[m + 1][2]
-                    decks.quad([to_blender(*left[m], h0), to_blender(*right[m], h0), to_blender(*right[m + 1], h1), to_blender(*left[m + 1], h1)])
-                    for side in (left, right):
-                        decks.quad([to_blender(*side[m], h0), to_blender(*side[m + 1], h1),
-                                    to_blender(*side[m + 1], h1 - DECK_SKIRT), to_blender(*side[m], h0 - DECK_SKIRT)], up=False)
-            span = [m for m in range(a, b + 1) if rd["layer"] or L.is_water(xy[m])]  # a bridge's ramps don't count
+        left, right = offset(xy, hw + L.SIDEWALK), offset(xy, -hw - L.SIDEWALK)
+        for a, b in runs([m for m in segs if on_deck(m)]):
+            span = [m for m in range(a, b + 1) if L.is_water(xy[m])]  # a bridge's ramps don't count
             if sum(math.dist(xy[m], xy[m + 1]) for m in span) > WALL_MIN_SPAN:
-                deck_walls(decks, left, right, prof, a, b + 1, 0.0 if rd["layer"] else L.CURB_H)
-        if rd["layer"]:
-            flyover_pillars(decks, prof, hw + PILLAR_W / 2)
+                deck_walls(decks, left, right, prof, a, b + 1, L.CURB_H)
     add_mesh("bridge-col", decks, ["bridge"])
 
 
-# ---------------- spillway, bowl, track barriers ----------------
+# ---------------- spillway, track barriers ----------------
 SPILL_OFFSETS = [-L.SPILL_LIP] + list(range(-L.SPILL_RIM, -9)) + list(range(10, L.SPILL_RIM + 1)) + [L.SPILL_LIP]
 
 
 def build_concrete(buf):
-    """Spillway and bowl, into `buf` (which already holds the sidewalks)."""
+    """Spillway, into `buf` (which already holds the sidewalks)."""
     s_acc, samples = 0.0, []  # (point, arc length) from the drop-in to the falls
     for k, p in enumerate(L.SPILL_DENSE):
         if k:
@@ -445,26 +431,53 @@ def build_concrete(buf):
             samples.append((p, s_acc))
     xy = [p for p, _s in samples]
     sides = {o: offset(xy, -o) for o in SPILL_OFFSETS}  # left to right
-    rows = [[to_blender(*sides[o][m], L.spill_cross(abs(o), L.spill_bed(s))) for o in SPILL_OFFSETS]
+    rows = [[to_blender(*sides[o][m], L.spill_cross(abs(o), s)) for o in SPILL_OFFSETS]
             for m, (_p, s) in enumerate(samples)]
     skirted_strip(buf, rows)
     buf.wall(lowered(rows[0], SKIRT), rows[0])  # top of the drop-in
     lip = rows[-1]
     buf.wall([(x, y, L.SEA) for x, y, _z in lip], lip)  # the waterfall face
-
-    radii = [0.0] + [L.BOWL_R - 26 + 22 * i / 11 for i in range(12)] + [L.BOWL_R]
-    segs = 48
-    rings = [[to_blender(L.BOWL[0] + r * math.cos(a / segs * math.tau), L.BOWL[1] + r * math.sin(a / segs * math.tau), L.bowl_cross(r))
-              for a in range(segs + 1)] for r in radii]
-    for r0, r1 in zip(rings, rings[1:]):
-        for a in range(segs):
-            buf.quad([r0[a], r1[a], r1[a + 1], r0[a + 1]])
-    buf.wall(lowered(rings[-1], SKIRT), rings[-1])
     add_mesh("concrete-col", buf, ["concrete"])
 
 
+def build_guardrails():
+    """Rails along hill roads where the ground beside the sidewalk falls away steeply, broken at junctions,
+    bridges and the spillway."""
+    buf = MeshBuffer()
+    for rd in L.ROADS:
+        if rd["kind"] != "hill":
+            continue
+        centre = densify(rd["pts"], 2)
+        edge_off = L.HALF_WIDTH["hill"] + L.SIDEWALK
+        for side in (1, -1):
+            edge, look = offset(centre, side * edge_off), offset(centre, side * (edge_off + GUARD_LOOK))
+            tops = []  # sidewalk top height per edge point, None where there's no rail
+            for p, q in zip(edge, look):
+                sample = L.road_sample(p)
+                spill = L.spill_at(p)
+                h = sample[1] + L.CURB_H
+                on = (sample[0] >= L.SIDEWALK - 0.5 and L.roads_within(p, L.SIDEWALK + L.BANK) == 1
+                      and not L.is_water(p) and not (spill and spill[0] < L.SPILL_LIP + 4)
+                      and h - L.ground_height(q) > GUARD_DROP)
+                tops.append(h if on else None)
+            for a, b in runs([k for k in range(len(edge) - 1) if tops[k] is not None and tops[k + 1] is not None]):
+                if plen(edge[a:b + 2]) < GUARD_MIN:
+                    continue
+                outer = edge[a:b + 2]
+                inner = offset(outer, -side * GUARD_T)
+                hs = tops[a:b + 2]
+                for line in (outer, inner):
+                    buf.wall([to_blender(*xy, h - SKIRT) for xy, h in zip(line, hs)],
+                             [to_blender(*xy, h + GUARD_H) for xy, h in zip(line, hs)])
+                for k in range(len(outer) - 1):
+                    buf.quad([to_blender(*outer[k], hs[k] + GUARD_H), to_blender(*outer[k + 1], hs[k + 1] + GUARD_H),
+                              to_blender(*inner[k + 1], hs[k + 1] + GUARD_H), to_blender(*inner[k], hs[k] + GUARD_H)])
+    add_mesh("guardrail-col", buf, ["bridge"])
+
+
 def build_barriers():
-    """Red/white walls either side of the island track, broken where another road joins it."""
+    """Red/white walls either side of the island track, broken where another road joins it and in front
+    of gas stations."""
     buf = MeshBuffer()
     track = L.road_named("island-track")
     hw = L.HALF_WIDTH["track"]
@@ -475,6 +488,7 @@ def build_barriers():
     def clear(p):
         return (dist_line(p, track["pts"]) > hw + BARRIER_OFF - 0.5  # another leg of the track isn't closer
                 and all(dist_line(p, rd["pts"]) > L.HALF_WIDTH[rd["kind"]] + BARRIER_OFF for rd in others)
+                and all(math.dist(p, gas) > GAS_GAP for gas, _c, _s in L.GAS_STATIONS.values())
                 and not L.is_water(p))
 
     for d in (hw + BARRIER_OFF, -(hw + BARRIER_OFF)):
@@ -507,15 +521,18 @@ def build_water():
         sea.face(face_up((centre, centre + 1 + a, centre + 1 + (a + 1) % 32), sea.verts))
     add_mesh("water-deep", sea, ["water"])
 
-    # spillway low-flow channel + the waterfall sheet at the lip
+    # spillway low-flow channel, fanning out over the flat bed before the lip, + the waterfall sheet
     flow = MeshBuffer()
-    s_acc, pts = 0.0, []
+    s_acc, pts, widths = 0.0, [], []
     for a, b in zip(L.SPILL_DENSE, L.SPILL_DENSE[1:]):
         s_acc += math.dist(a, b)
-        if s_acc >= L.SPILL_START + 8:
+        if s_acc >= L.SPILL_START and L.spill_bed(s_acc) <= L.POND_SURF:  # leaves the dam face at pond level
             pts.append((b, L.spill_bed(s_acc) + 0.35))
+            widths.append(FLOW_W + (FALLS_W - FLOW_W) * L.smoothstep((s_acc - (L.SPILL_LEN - FALLS_FAN)) / FALLS_FAN))
     xy = [p for p, _h in pts]
-    left, right = offset(xy, 3), offset(xy, -3)
+    unit = offset(xy, 1)
+    left, right = ([(x + (ux - x) * w * side, y + (uy - y) * w * side) for (x, y), (ux, uy), w in zip(xy, unit, widths)]
+                   for side in (1, -1))
     for k in range(len(pts) - 1):
         flow.quad([to_blender(*left[k], pts[k][1]), to_blender(*right[k], pts[k][1]),
                    to_blender(*right[k + 1], pts[k + 1][1]), to_blender(*left[k + 1], pts[k + 1][1])])
@@ -531,6 +548,7 @@ def main():
     build_lines(lines)
     build_concrete(sidewalks)
     build_barriers()
+    build_guardrails()
     build_water()
     bpy.ops.wm.save_as_mainfile(filepath=BLEND_PATH)
     bpy.ops.export_scene.gltf(filepath=GLB_PATH, export_format="GLB")

@@ -79,6 +79,7 @@ var level_img_map: Dictionary[LevelName,Texture] = {
 	LevelName.TEST_CITY_01: load("res://resources/img/level_previews/TEST_CITY_01.jpg"),
 	LevelName.RACETRACK_01: load("res://resources/img/level_previews/RACETRACK_01.jpg"),
 	LevelName.STUNTTRACK_01: load("res://resources/img/level_previews/STUNT_CITY.jpg"),
+	LevelName.STUNT_CITY_V2: load("res://resources/img/level_previews/STUNT_CITY_NEW.jpg"),
 }
 
 var current_level_name: LevelName = LevelName.LEVEL_SELECT_LABEL

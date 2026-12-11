@@ -1,9 +1,11 @@
-[gd_resource type="Resource" script_class="TrafficSettings" format=3]
+[gd_resource type="Resource" script_class="TrafficSettings" format=3 uid="uid://dwqyt6175ekrw"]
 
-[ext_resource type="Script" path="res://resources/traffic/traffic_settings.gd" id="1_trfst"]
+[ext_resource type="Script" uid="uid://bqkmh4ppf72gt" path="res://resources/bikes/bike_skin_definition.gd" id="1_f2qa7"]
+[ext_resource type="Script" uid="uid://c82qxqpywlr1o" path="res://resources/traffic/traffic_settings.gd" id="1_trfst"]
+[ext_resource type="Script" uid="uid://p2mjdn2eyh12" path="res://resources/cars/car_skin_definition.gd" id="2_y11xa"]
 
 [resource]
 script = ExtResource("1_trfst")
-traffic_count = 8
-car_chance = 0.5
-cruise_speed = 22.0
+traffic_count = 64
+near_target = 11
+car_chance = 0.95

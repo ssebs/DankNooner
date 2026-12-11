@@ -5,7 +5,7 @@
 import math, sys
 
 from geom import poly_d, crossings, plen
-from layout import (W, H, T, ISLAND, MAIN, CANAL, SPILL, POND, BASIN, BOWL, BOWL_R, BROKEN, ROADS, G, PROBS, PROPS,
+from layout import (W, H, T, ISLAND, MAIN, CANAL, SPILL, POND, BASIN, ARENA, ARENA_HALF, BROKEN, ROADS, G, PROBS, PROPS,
                     LOTS, YARDS, HOUSES, RACES, EXTRA, MAX_GRADE, hill, route)
 
 
@@ -60,7 +60,8 @@ def base_svg(faded=False, show_lots=True):
     s.append(f'<circle cx="{BASIN[0]}" cy="{BASIN[1]}" r="{BASIN[2]}" fill="#2f5f8f" stroke="#8a8a8a" stroke-width="5"/>')
     fx, fy = SPILL[-1]
     s.append(f'<path d="M{fx-18:.0f},{fy:.0f} h36" stroke="#fff" stroke-width="10" stroke-dasharray="4 3"/>')  # waterfall
-    s.append(f'<circle cx="{BOWL[0]}" cy="{BOWL[1]}" r="{BOWL_R}" fill="#c9a874" stroke="#8a7350" stroke-width="6"/>')
+    s.append(f'<rect x="{ARENA[0] - ARENA_HALF[0]}" y="{ARENA[1] - ARENA_HALF[1]}" width="{2 * ARENA_HALF[0]}" '
+             f'height="{2 * ARENA_HALF[1]}" fill="#c9a874" stroke="#8a7350" stroke-width="6"/>')
     (bx0, by), (bx1, _) = BROKEN
     s.append(f'<path d="M{bx0-24},{by} h40 M{bx1-16},{by} h40" stroke="#aaa" stroke-width="22"/>')
     g = f'<g opacity="{.5 if faded else 1}">'
@@ -74,13 +75,12 @@ def base_svg(faded=False, show_lots=True):
     for rd in ROADS:
         if rd["kind"] == "ring":
             d = poly_d(rd["pts"])
-            fill = "#d0d0d0" if rd["layer"] else "#5a5a5a"
-            g += f'<path d="{d}" fill="none" stroke="#111" stroke-width="{30 if rd["layer"] else 24}" stroke-linejoin="round"/><path d="{d}" fill="none" stroke="{fill}" stroke-width="{19 if rd["layer"] else 13}" stroke-linejoin="round"/>'
+            g += f'<path d="{d}" fill="none" stroke="#111" stroke-width="24" stroke-linejoin="round"/><path d="{d}" fill="none" stroke="#5a5a5a" stroke-width="13" stroke-linejoin="round"/>'
     for (x, y), a in BRIDGES:
         g += f'<rect x="-24" y="-12" width="48" height="24" fill="#eee" stroke="#444" stroke-width="3" transform="translate({x:.0f},{y:.0f}) rotate({math.degrees(a):.0f})"/>'
     dots = []
     for n, nb in G.adj.items():
-        if len(nb) >= 3 and G.layer[n] == 0 and all(math.dist(G.pts[n], q) > 20 for q in dots):
+        if len(nb) >= 3 and all(math.dist(G.pts[n], q) > 20 for q in dots):
             dots.append(G.pts[n])
             x, y = G.pts[n]
             g += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="5" fill="#fff" stroke="#222" stroke-width="1.5"/>'
@@ -98,7 +98,7 @@ def base_svg(faded=False, show_lots=True):
 
 
 CONT = contours([10, 20, 30, 40, 50])
-BRIDGES = crossings([rd["pts"] for rd in ROADS if rd["kind"] != "gap" and rd["layer"] == 0], [CANAL])
+BRIDGES = crossings([rd["pts"] for rd in ROADS if rd["kind"] != "gap"], [CANAL])
 BRIDGES += [b for b in crossings([rd["pts"] for rd in ROADS if rd["kind"] in ("hill", "street")], [SPILL])
             if math.dist(b[0], SPILL[0]) > 20 and math.dist(b[0], (1276, 1040)) > 20]
 
@@ -228,8 +228,7 @@ html = f"""<style>
       <li><b>Every road end is a junction or a drawn cul-de-sac</b> (black ring). A validator lists loose ends and crossings without a junction; red ✕ on the map if any.</li>
       <li><b>Canal</b> runs straight along downtown row 34, then meanders gently through Canals between two streets, so it only crosses columns (bridges ~90°).</li>
       <li><b>Heights</b> hand-drawn: Summit Drive (continues the docks street), Ridge Road (cliff → summit → dam), Crescent (Canals → dam → coast road), 3 cul-de-sacs.</li>
-      <li><b>Water:</b> reservoir pond on the hill; the Crescent runs across its dam. The spillway carries a thin low-flow channel down the middle and ends in a waterfall into a pool, which feeds the canal. The trick bowl moved beside the pool (dry).</li>
-      <li><b>Flyover</b> deck with a ground street underneath (layering; races choose upper or lower).</li>
+      <li><b>Water:</b> reservoir pond on the hill; the Crescent runs across its dam. The spillway carries a thin low-flow channel down the middle and ends in a waterfall into a pool, which feeds the canal. The stunt arena sits beside the pool.</li>
       <li><b>Races are courses, not routes:</b> main line + branches that split and rejoin between checkpoint gates (see below).</li>
     </ul>
     <div class="label">Numbers</div>

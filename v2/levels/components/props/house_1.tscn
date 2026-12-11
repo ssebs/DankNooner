@@ -42,6 +42,7 @@ material_overlay = SubResource("ShaderMaterial_yxl4f")
 collision_layer = 3
 
 [node name="chimney" parent="House_1" index="1" unique_id=679985927]
+layers = 3
 material_overlay = SubResource("ShaderMaterial_yxl4f")
 
 [node name="StaticBody3D" parent="House_1/chimney" index="0" unique_id=632499343]
@@ -69,12 +70,14 @@ material_overlay = SubResource("ShaderMaterial_yxl4f")
 collision_layer = 3
 
 [node name="ground" parent="House_1" index="7" unique_id=1883086462]
+layers = 3
 material_override = SubResource("StandardMaterial3D_7kpfu")
 
 [node name="StaticBody3D" parent="House_1/ground" index="0" unique_id=763614088]
 collision_layer = 3
 
 [node name="House" parent="House_1" index="8" unique_id=797538227]
+layers = 3
 material_overlay = SubResource("ShaderMaterial_yxl4f")
 
 [node name="StaticBody3D" parent="House_1/House" index="0" unique_id=491579398]

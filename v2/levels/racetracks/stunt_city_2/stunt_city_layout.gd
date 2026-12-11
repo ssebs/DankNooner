@@ -1,12 +1,17 @@
 @tool
 ## Builds the generated part of the map from layout.json (written by scripts/stunt_city_gen/layout.py):
 ## buildings, structures kept from the old map (cable bridge towers, corkscrews), street dressing,
-## free-roam stunt spots (ramps, rails), and one EventStartCircle per event entry: its grid, checkpoints,
-## props (ramps, rails, extras like the crash launch wall), pickups, a gas station for races, and the
-## events it lists (stunt race, race, time attack, trick battle, crash launch).
-## Press Rebuild after regenerating, then save the scene. Rebuild frees and re-creates every child of
-## this node, so hand-placed nodes belong elsewhere in the level. Trees snap to the terrain's unstable
-## collision layer, so the terrain's collision layers must be set before rebuilding.
+## the TrafficNetwork (roads, intersections, light poles), free-roam stunt spots (ramps, rails), and one
+## EventStartCircle per event entry: its grid, checkpoints,
+## props (ramps, rails, extras like the crash launch wall), pickups, a gas station for races, the stunt
+## arena for the trick battle (walls only during the event), and the events it lists (stunt race, race,
+## time attack, trick battle, crash launch).
+## Press Rebuild after regenerating, then Bake the TrafficNetwork and the level's NPCNavRegions, then save
+## the scene. The traffic bake snaps lanes to the road collision layer, so the GLB's road body must be on it.
+## Rebuild frees and re-creates every child of this node, so hand-placed nodes go under the level's
+## HandPlaced node. Generated nodes are named by their id: to delete or move one, add it to
+## scripts/stunt_city_gen/overrides.py. Trees snap to the terrain's unstable collision layer, so the
+## terrain's collision layers must be set before rebuilding.
 class_name StuntCityLayout extends Node3D
 
 @export_tool_button("Rebuild") var rebuild_btn = rebuild
@@ -34,6 +39,8 @@ const GRIND_RAIL := preload("res://levels/assets/props/grind_rail.tscn")
 const LIGHTPOST := preload("res://levels/assets/props/lightpost.tscn")
 const STOP_SIGN := preload("res://levels/components/props/stop_sign.tscn")
 const TREE_BUNDLE := preload("res://levels/assets/props/tree_bundle.tscn")
+const TRAFFIC_LIGHT := preload("res://levels/components/props/traffic_light.tscn")
+const ARENA := preload("res://levels/components/props/stunt_battle_arena.tscn")
 const GRID_WIDTH := 16.0
 const RAMP_WIDTH := 12
 ## Crash launch pays the least (Economy.md); same as the old map's event
@@ -72,6 +79,8 @@ func rebuild():
 		_place(trees, bundle, entry)
 		bundle.snap_to_ground()
 
+	_build_traffic(data["traffic"])
+
 	var spots := _group(self, "StuntSpots")
 	for entry: Dictionary in data["spots"]["ramps"]:
 		_place(spots, RAMP.instantiate(), entry)
@@ -82,10 +91,46 @@ func rebuild():
 	var races := _group(self, "Races")
 	for race: Dictionary in data["races"]:
 		_build_race(races, gas_stations, race)
+	# What the level's NPCNavRegions parse, as the old map's prop groups.
+	# Races stay out: NPCNavRegion bakes their props per event.
+	for nav_source: Node3D in [buildings, structures, dressing, spots, gas_stations]:
+		nav_source.add_to_group(&"navigation_mesh_source_group", true)
 
 	DebugUtils.DebugMsg(
 		"StuntCityLayout: %d buildings, %d races" % [buildings.get_child_count(), races.get_child_count()]
 	)
+
+
+## Roads and intersections index each other by position in their lists; light poles name their intersection.
+func _build_traffic(data: Dictionary):
+	var network: TrafficNetwork = _add_node(self, TrafficNetwork.new(), "TrafficNetwork")
+	var roads: Array[TrafficRoad] = []
+	for i in data["roads"].size():
+		var entry: Dictionary = data["roads"][i]
+		var road: TrafficRoad = _add_node(network, TrafficRoad.new(), "Road%d" % i)
+		road.lane_width = entry["lane_width"]
+		for p: Array in entry["points"]:
+			var point: TrafficRoadPoint = _add_node(road, TrafficRoadPoint.new(), "Point")
+			point.position = Vector3(p[0], p[1], p[2])
+		roads.append(road)
+	var intersections: Array[TrafficIntersection] = []
+	for i in data["intersections"].size():
+		var entry: Dictionary = data["intersections"][i]
+		var intersection: TrafficIntersection = TrafficIntersection.new()
+		intersection.name = "Intersection%d" % i
+		_place(network, intersection, entry)
+		intersection.radius = entry["radius"]
+		intersection.control = TrafficIntersection.ControlType[entry["control"]]
+		for slot: String in ["north", "east", "south", "west"]:
+			if entry.has(slot):
+				intersection.set(slot, roads[entry[slot]])
+		intersections.append(intersection)
+	var poles := _group(network, "TrafficLights")
+	for entry: Dictionary in data["lights"]:
+		var light: TrafficLight = TRAFFIC_LIGHT.instantiate()
+		light.intersection = intersections[entry["intersection"]]
+		light.slot = TrafficIntersection.Slot[entry["slot"]]
+		_place(poles, light, entry)
 
 
 func _build_race(races: Node3D, gas_stations: Node3D, race: Dictionary):
@@ -106,6 +151,8 @@ func _build_race(races: Node3D, gas_stations: Node3D, race: Dictionary):
 	circle.checkpoints = _group(circle, "Checkpoints")
 
 	var event_props := _group(circle.props, "EventProps")
+	if race.has("arena"):
+		_place_arena(circle, event_props, race["arena"], origin)
 	for entry: Dictionary in race["ramps"]:
 		var ramp: Ramp = RAMP.instantiate()
 		ramp.width = entry.get("width", RAMP_WIDTH)
@@ -238,10 +285,27 @@ func _definition(event_name: String, description: String, kind: GameModeType.Kin
 	return definition
 
 
+## The arena's floor and ramps stay out in free roam; its walls become event props, so they only close
+## in while the event runs.
+func _place_arena(circle: EventStartCircle, event_props: Node3D, entry: Dictionary, origin: Vector3):
+	var arena: Node3D = ARENA.instantiate()
+	arena.name = "Arena"
+	_place(circle, arena, entry, origin)
+	var borders: Node3D = arena.get_node("Borders")
+	for wall: Node3D in borders.get_children():
+		var copy: Node3D = wall.duplicate()
+		event_props.add_child(copy, true)
+		copy.owner = owner
+		copy.global_transform = wall.global_transform
+	borders.visible = false
+	borders.process_mode = Node.PROCESS_MODE_DISABLED
+
+
 func _place_rail(parent: Node3D, entry: Dictionary, origin: Vector3):
 	var a := Vector3(entry["a"][0], entry["a"][1], entry["a"][2]) - origin
 	var b := Vector3(entry["b"][0], entry["b"][1], entry["b"][2]) - origin
 	var rail: Node3D = GRIND_RAIL.instantiate()
+	rail.name = entry["id"]
 	rail.length = a.distance_to(b)
 	parent.add_child(rail, true)
 	rail.owner = owner
@@ -249,7 +313,10 @@ func _place_rail(parent: Node3D, entry: Dictionary, origin: Vector3):
 	rail.transform = Transform3D(Basis.looking_at(b - a, Vector3.UP, true), (a + b) / 2)
 
 
+## Entries with an id (layout.py's override key) are named by it; grids, gates and circles aren't.
 func _place(parent: Node, node: Node3D, entry: Dictionary, origin := Vector3.ZERO):
+	if entry.has("id"):
+		node.name = entry["id"]
 	parent.add_child(node, true)
 	node.owner = owner
 	node.position = Vector3(entry["x"], entry["y"], entry["z"]) - origin

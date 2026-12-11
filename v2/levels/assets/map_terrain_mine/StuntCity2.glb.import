@@ -24,8 +24,8 @@ nodes/import_as_skeleton_bones=false
 nodes/use_name_suffixes=true
 nodes/use_node_type_suffixes=true
 meshes/ensure_tangents=true
-meshes/generate_lods=true
-meshes/create_shadow_meshes=true
+meshes/generate_lods=false
+meshes/create_shadow_meshes=false
 meshes/light_baking=1
 meshes/lightmap_texel_size=0.2
 meshes/force_disable_compression=false
@@ -39,7 +39,40 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"materials": {
+"bridge": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://levels/racetracks/stunt_city_2/materials/bridge.tres",
+"use_external/path": "res://levels/racetracks/stunt_city_2/materials/bridge.tres"
+},
+"concrete": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://levels/racetracks/stunt_city_2/materials/concrete.tres",
+"use_external/path": "res://levels/racetracks/stunt_city_2/materials/concrete.tres"
+},
+"grass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://levels/racetracks/stunt_city_2/materials/grass.tres",
+"use_external/path": "res://levels/racetracks/stunt_city_2/materials/grass.tres"
+},
+"road": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://levels/assets/map_terrain_mine/road_material.tres",
+"use_external/path": "uid://bbd265hdx34nq"
+},
+"sand": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://levels/racetracks/stunt_city_2/materials/sand.tres",
+"use_external/path": "res://levels/racetracks/stunt_city_2/materials/sand.tres"
+},
+"seabed": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://levels/racetracks/stunt_city_2/materials/seabed.tres",
+"use_external/path": "res://levels/racetracks/stunt_city_2/materials/seabed.tres"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

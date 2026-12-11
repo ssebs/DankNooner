@@ -12,7 +12,8 @@
 > Add something to [Scratchpad.md](./Scratchpad.md) & run the cli to add it to the queue
 ---
 
-
+- [ ] pause menu - lobby screen covers music display. move music 
+- [ ] selecting horn while scrolled down in the list moves it and its hard to tell you clicked 
 ---
 
 ## NOW
