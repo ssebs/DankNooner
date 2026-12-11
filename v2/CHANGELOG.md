@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.1.8 - 2026-12-10
+
+- stunt city new looking better
+- rm speed req for two left feet
+- add back spread leg wheelie
+- animations = improved jank
+- doc refactor
+- add bunny hop on ramps + remove useless msg.
+- improved slop
+- ai slop map, general idea might be okay if redone
+- vibe make city 2, its ugly
+- planning
+- docs
+- add trick incentives + fix mini bike unable to wheelie at top speed.
+
 ## v0.1.7 - 2026-11-23
 
 - fix joining invite doesnt take you out of current game + host start countdown
