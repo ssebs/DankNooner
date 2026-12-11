@@ -3,9 +3,29 @@
 ### StuntCity map tweaks
 - [x] perma add the stunt arena to map somewhere
 - [ ] design the maps around races vs map first then race
-  - [ ] more ramps & garages & grinds in the level
-  - [ ] more ramp flow / alternate driving line
   - [ ] [StuntCity map rework](../stunt_city_planning/MAP_REWORK.md)
+    - [x] v1
+    - [x] improved layout + sidewalks
+    - [x] improved bridge ramps
+    - [x] add traffic
+    - [ ] cleanup bumps in road that dont make sense
+    - [ ] cleanup traffic lights that dont make sense
+    - [ ] add grindable guard rails
+    - [ ] broken bridge doesn't look broken
+    - [ ] lots of culdesacs where roads should meet instead.
+    - [ ] event start circles / gas station locations
+    - [ ] mountains at edge of bottom of map instead of island
+    - [ ] more props in level
+    - [ ] roads connecting houses don't make sense, add driveways, parked cars
+    - [ ] add ramp/shortcuts
+    - [ ] bumpy roads up the mountain still
+    - [ ] see if generator can be simplified a bit
+    - [ ] water shader
+  - [ ] more ramps
+  - [ ] more garages 
+  - [ ] more grinds
+  - [ ] more ramp flow
+  - [ ] alternate driving line
 - [ ] Look at existing racing game maps for inspiration. Actually impl map in blender
 
 ### New Large Map

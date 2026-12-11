@@ -71,8 +71,9 @@ func _physics_process(delta: float):
 	if !_initialized:
 		return
 	var t := Time.get_ticks_usec()  # PROF: temp
-	# A car has no rig to pose and doesn't lean, it only flips when it crashes
+	# A car has no rig to pose and doesn't lean: it pitches with the road and flips when it crashes
 	if npc.vehicle_type == NPCRiderEntity.VehicleType.CAR:
+		_update_climb(delta)
 		_apply_car_flip(delta)
 		DebugUtils.Prof("npc.anim", t)  # PROF: temp
 		return
@@ -233,6 +234,7 @@ func _apply_car_flip(delta: float) -> void:
 	var target_roll := deg_to_rad(car_crash_roll_deg) if crashed else 0.0
 	var vr := npc.visual_root
 	vr.rotation.z = lerp_angle(vr.rotation.z, target_roll, rotation_blend_speed * delta)
+	vr.rotation.x = -_climb
 	# Rolling about the base would bury the roof, so lift it as rolling about the hitbox centre would
 	vr.position.y = npc.collision_shape_3d.position.y * (1.0 - cos(vr.rotation.z))
 
