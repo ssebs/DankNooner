@@ -6,7 +6,7 @@ This file provides guidance to Claude Code when working with code in this reposi
 
 DankNooner is a multiplayer motorcycle stunt game built in Godot 4.7 (GDScript). The project is in active development with Claude assisting on planning and implementation.
 
-**Source of Truth**: Always review `./docs/systems/Architecture.md` for current system designs and implementation details. `./docs/TODO.md` tracks active work. Other .md files in `docs/systems/` explain how various systems work.
+**Source of Truth**: Always review `./docs/systems/Architecture.md` for current system designs and implementation details. The [GitHub project](https://github.com/users/ssebs/projects/1) tracks active work. Other .md files in `docs/systems/` explain how various systems work.
 
 **Intent**: This project is a portfolio-quality highlight of my SWE work. Code quality is a
 deliverable, not overhead. "AI slop" — code I can't read or didn't write — is a velocity
@@ -21,11 +21,11 @@ answer. Prefer deleting over adding.
 - Use spatial comments (debug notes in levels) for in-world documentation
 - Don't remove TODO comments unless you're implementing the whole system.
 - Use `DebugUtils.DebugMsg()` for debug/print statements
-- Read-only `git` commands (status/log/show/diff) are fine; never commit/add/rm/push without explicit approval. Don't run `gh`.
+- Read-only `git` commands (status/log/show/diff) are fine; never commit/add/rm/push without explicit approval. `gh` is for issues/the project only: reading is fine, ask before creating, editing or closing.
 - Follow existing patterns, do not add duplicate logic that is found in another file / controller.
 - Do NOT GUESS, VERIFY BY READING EXISTING CODE.
 - Do NOT GUESS, if a decision on how something should work needs to be decided then ask first.
-- Verify TODO/doc claims against the code before acting on them — many are stale.
+- Verify issue/doc claims against the code before acting on them — many are stale.
 - Answer the question that was asked. "How would you X" means propose, then stop.
 - Don't produce artifacts — new files, rewritten docs, full plans — unless asked.
 - Follow existing pattern / style per file / system.
@@ -34,21 +34,18 @@ answer. Prefer deleting over adding.
 - Docs describe tunables by name + effect, never their current values (I retune constantly).
 - `road_demos/` is third-party addon code. Exclude it from audits, refactors and docs.
 
-### Tasks: docs/TODO.md, docs/planning/tasks/, docs/Done.md
+### Tasks: GitHub project
 
-- The user owns the order and section placement in TODO. Don't edit without an explicit instruction to.
-  `##` sections are milestones the user names freely (NOW, Demo MVP, Backlog, ...); only `## Queue`
-  is fixed. Inside a section, tasks are grouped under a `### <task file>` heading per file.
-- A task is a `###` heading in `docs/planning/tasks/*.md` or `docs/Scratchpad.md`; its top-level
-  checkboxes are subtasks. To add a task, write the heading there, never a new TODO line. Task files
-  are areas (features, bugs, polish, map, release, marketing, misc, wish), not milestones.
-- `node scripts/todo/cli.js` (VS Code task `todo: sync`) builds TODO from those files: new tasks go to
-  `## Queue`, counts refresh, checked + finished tasks move to the top of `docs/Done.md`. It owns
-  task-link lines; other TODO lines are the user's. Run it after editing task files.
-  Tests: `node --test scripts/todo/core.test.js`. Design: `docs/planning/tmp_wip_/____TODO_SCRIPT_WIP.md`.
-- Archiving a task breaks links to its old location; repoint them to `Done.md#<slug>`.
-- `Done.md` is history, not clutter. Its old links are often stale; verify before citing.
-- The user reads tasks via Foam hover previews, so use standard `[text](./file.md#heading)` links.
+- Tasks are issues in `ssebs/DankNooner` (public) on the [Dank Nooner project](https://github.com/users/ssebs/projects/1).
+  Status: Inbox → Backlog → In progress → Done. Milestones are releases (Demo MVP); labels are areas
+  (feature, bug, polish, map, release, marketing, misc). Epics are parent issues with sub-issues;
+  small steps are checkboxes in the issue body.
+- New issues land in Inbox automatically. The user owns triage (status, milestone, order).
+- `docs/Scratchpad.md` is the user's quick capture. `docs/planning/FullGame.md` holds full-game plans
+  and the wishlist, not in the project yet.
+- Specs stay in `docs/`; link them from issues as `https://github.com/ssebs/DankNooner/blob/main/v2/<path>`.
+- `Done.md` is frozen history (also imported as closed issues). Its old links are often stale; verify before citing.
+- The user reads docs via Foam hover previews, so use standard `[text](./file.md#heading)` links.
 - Ask before restructuring, merging or deleting docs; say what you think is stale and why.
 
 ## Running the Project
@@ -129,11 +126,11 @@ Broadcast RPCs are server-only and must reject non-server senders. See
 ## Docs
 
 `docs/systems/` is the source of truth for how systems actually work. `docs/planning/` holds
-project planning: `tasks/` (task files), `tmp_wip_/` (in-flight specs `____*_WIP.md` + parked
-plans like `_store_fixes`, `_STEAM_WORKSHOP`), Marketing strategy, Story, StuntCity map plans.
+project planning: `tmp_wip_/` (in-flight specs `____*_WIP.md` + parked plans like
+`_STEAM_WORKSHOP`), FullGame plans, Marketing strategy, Story, StuntCity map plans.
 
 - [Architecture](./docs/systems/Architecture.md) — **start here**; every system, how they wire together
-- [TODO](./docs/TODO.md) — active work, built from [docs/planning/tasks/](./docs/planning/tasks/) (see Tasks above)
+- [GitHub project](https://github.com/users/ssebs/projects/1) — active work (see Tasks above)
 - [PlayerController](./docs/systems/PlayerController.md) — physics, gearbox, crash, tricks, rollback
 - [AnimationController](./docs/systems/AnimationController.md) — pose pipeline, procedural animation, IK, ragdoll
 - [ComboAndBoost](./docs/systems/ComboAndBoost.md) — trick combos, boost economy, scoring, tunables
@@ -154,8 +151,7 @@ plans like `_store_fixes`, `_STEAM_WORKSHOP`), Marketing strategy, Story, StuntC
 - `resources/` - `BikeSkinDefinition` / `CharacterSkinDefinition` `.tres` files
 - `utils/state_machine/` - base `State`, `StateMachine`, `StateContext` classes
 - `utils/constants.gd` - global constants/enums
-- `docs/` - `TODO.md` + `Done.md` + `Scratchpad.md`, `systems/` (how things work), `planning/` (plans + `tasks/` task files + `tmp_wip_/` in-flight specs/parked plans)
-- `scripts/todo/` - TODO sync script (Node, no deps)
+- `docs/` - `Done.md` + `Scratchpad.md`, `systems/` (how things work), `planning/` (plans + `tmp_wip_/` in-flight specs/parked plans)
 
 ## Code Style
 

@@ -1,4 +1,4 @@
 # Scratch Pad
-> Quick capture: `### Task` + `- [ ]` subtasks. Run `> Tasks: Run Task` → `todo: sync` and it shows up in TODO's Queue.
+> Quick capture. Move items to the [GitHub project](https://github.com/users/ssebs/projects/1) when triaging.
 ---
 

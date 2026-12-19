@@ -3,7 +3,7 @@
 > Notes & todo's related to marketing
 
 ## Steam Demo Launch
-Tasks: [tasks/marketing.md](./tasks/marketing.md)
+Tasks: [GitHub project](https://github.com/users/ssebs/projects/1)
 
 ## Notes
 - [ ] weave through traffic doing wheelies to build clout

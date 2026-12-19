@@ -1,5 +1,5 @@
 # Done
-> Finished tasks, newest first. Written by `node scripts/todo/cli.js`.
+> Frozen history, newest first. Finished tasks before the move to the [GitHub project](https://github.com/users/ssebs/projects/1), where they are also closed issues.
 
 ### Demo release
 > done 2026-12-02 · from tasks/release.md

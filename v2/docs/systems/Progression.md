@@ -4,7 +4,7 @@
 > Gamba wheel is out for now.
 >
 > **Demo scope.** The full release adds a story on top ([Story](../planning/Story.md)); the big map's plans
-> are in [New Large Map](../planning/tasks/map.md#new-large-map). Neither is covered here.
+> are in [New Large Map](../planning/FullGame.md#new-large-map). Neither is covered here.
 
 - [Built](#built)
 - [Next](#next)
