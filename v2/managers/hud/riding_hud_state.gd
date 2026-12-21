@@ -62,6 +62,7 @@ const _GLOW_TWEEN_SECS := 0.6
 @onready var _target_compass: TargetCompass = %TargetCompass
 @onready var _compass_strip: CompassStrip = %CompassStrip
 @onready var _event_warning: Label = %HUD_EventWarning
+@onready var _task_progress: Label = %HUD_TaskProgress
 @onready var _dank_badge: Label = %HUD_DankBadge
 @onready var _event_tricks: Label = %HUD_EventTricks
 @onready var _boost_gauge: BoostGauge = %BoostGauge
@@ -775,6 +776,12 @@ func push_event_progress(peer_id: int, text: String) -> void:
 	_rpc_set_event_progress.rpc_id(peer_id, text)
 
 
+## Server-side, every frame: the peer's current task's counter (wheelie timer, "Now land it!"), top
+## centre where the player is already looking.
+func push_task_progress(peer_id: int, text: String) -> void:
+	_rpc_set_task_progress.rpc_id(peer_id, text)
+
+
 ## Server-side: replace the step with a status line (waiting, complete). Localized per client.
 func push_event_status(peer_id: int, text_key: String) -> void:
 	_rpc_set_event_status.rpc_id(peer_id, text_key)
@@ -830,6 +837,7 @@ func clear_event_text() -> void:
 	_event_objective = ""
 	_event_tour_key = ""
 	_profile_card.show_event_progress("")
+	_rpc_set_task_progress("")
 	_rpc_clear_event_warning()
 	_rpc_set_event_pin("")
 	_show_event_on_card()
@@ -846,6 +854,7 @@ func _rpc_set_event_step(index: int, total: int, objective: String, show_count: 
 	_event_objective = objective
 	# The last step's live line is stale.
 	_profile_card.show_event_progress("")
+	_rpc_set_task_progress("")
 	_show_event_on_card()
 
 
@@ -854,11 +863,18 @@ func _rpc_set_event_progress(text: String):
 	_profile_card.show_event_progress(text)
 
 
+@rpc("call_local", "unreliable")
+func _rpc_set_task_progress(text: String):
+	_task_progress.text = text
+	_task_progress.visible = text != ""
+
+
 @rpc("call_local", "reliable")
 func _rpc_set_event_status(text_key: String):
 	_event_step = ""
 	_event_objective = ""
 	_show_event_on_card()
+	_rpc_set_task_progress("")
 	_rpc_set_event_progress(tr(text_key))
 
 

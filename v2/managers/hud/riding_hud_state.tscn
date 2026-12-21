@@ -22,6 +22,9 @@ shader_parameter/color = Color(0.02, 0.027, 0.06, 0.55)
 shader_parameter/radius = 0.5
 shader_parameter/top_size = Vector2(0.4, 0.12)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_task_progress"]
+content_margin_top = 32.0
+
 [node name="RidingHUDState" type="Node" unique_id=1177239669]
 script = ExtResource("1_8neiw")
 metadata/_custom_type_script = "uid://ce4n2xjrhv4j8"
@@ -632,6 +635,17 @@ layout_mode = 2
 mouse_filter = 2
 script = ExtResource("99_cstrp")
 minimap = NodePath("../../AspectContainer/MarginContainer/BottomLeftVBox/MapRow/MapVBox/Minimap")
+
+[node name="HUD_TaskProgress" type="Label" parent="UI/TopCenterVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"LiveLabel"
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxEmpty_task_progress")
+horizontal_alignment = 1
+auto_translate_mode = 2
 
 [node name="HUD_EventWarning" type="Label" parent="UI/TopCenterVBox" unique_id=1935886846]
 unique_name_in_owner = true

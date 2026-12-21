@@ -145,7 +145,7 @@ func _update_player(
 
 	var progress := task.get_progress(state.lesson_state)
 	if progress != "":
-		riding_hud.push_event_progress(peer_id, progress)
+		riding_hud.push_task_progress(peer_id, progress)
 
 	if !_should_eval(task, state):
 		return

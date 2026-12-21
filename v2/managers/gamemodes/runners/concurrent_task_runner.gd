@@ -123,7 +123,7 @@ func _update_player(
 		else:
 			all_done = false
 	if progress != "":
-		riding_hud.push_event_progress(peer_id, progress)
+		riding_hud.push_task_progress(peer_id, progress)
 	if all_done:
 		_complete_player(peer_id, state)
 

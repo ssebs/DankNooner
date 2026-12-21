@@ -166,8 +166,9 @@ Every runner event's text lives in `RidingHUDState`'s event pane, which takes ov
 card's leaderboard tab (`ProfileCard.show_event`, forced open like an event board): tab titled for
 the event, step count (`shows_step_count()`; races and the tutorial hide it), the objective in gold,
 the `ShowTourTask`'s tour (its `summary_key`, else its last page; live button icons), the progress
-line (lap clock / countdown / timers / status) and, under them, the board when there is one. The
-warning line flashes top-centre; the challenges' suggested tricks and the trick feed sit top-right,
+line (lap clock / countdown / status) and, under them, the board when there is one. A task's own
+`get_progress` (tutorial timers, "Now land it!") shows top-centre instead, under the compass
+(`push_task_progress`), where the rider is looking. The warning line flashes under it; the challenges' suggested tricks and the trick feed sit top-right,
 under the card. Races don't put the rider's place in the progress line; the leaderboard's Pos
 column has it. Runners and tasks
 call `riding_hud.push_event_*` server-side; the text is pre-localized there, so the client doesn't
