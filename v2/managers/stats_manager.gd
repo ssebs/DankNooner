@@ -4,7 +4,8 @@
 ##
 ## Trick holds come from the server's TrickManager.combo_banked (no resim double counts, and a crash
 ## voids them), sent to each rider for their own save; so are event results. Distance, top speed,
-## airtime and crashes are read from the local rider on its own client.
+## airtime and crashes are read from the local rider on its own client. Nothing is recorded in the
+## tutorial, so it advances no challenges.
 class_name StatsManager extends BaseManager
 
 ## Local: one sample recorded on this client's save (see ChallengeDefinition.stat for the keys).
@@ -34,7 +35,7 @@ func _process(delta: float):
 	if Engine.is_editor_hint():
 		return
 	# No local rider in menus or after a despawn — skip is intentional
-	if !is_instance_valid(_player) or _player.is_crashed:
+	if !is_instance_valid(_player) or _player.is_crashed or _is_tutorial():
 		return
 	var movement := _player.movement_controller
 	var speed := absf(movement.speed)
@@ -49,12 +50,21 @@ func _process(delta: float):
 
 
 func _add(key: String, amount: float):
+	if _is_tutorial():
+		return
 	save_manager.add_stat(key, amount)
 	stat_recorded.emit(key, amount)
 
 
+## The tutorial is a lead-in: riding it shouldn't count toward progression.
+func _is_tutorial() -> bool:
+	return gamemode_manager.current_game_mode == GameModeType.Kind.TUTORIAL
+
+
 ## Seconds of each run (a trick hold, a jump): saved as key_count, key_secs and key_best_secs.
 func _add_runs(key: String, runs: Array):
+	if _is_tutorial():
+		return
 	save_manager.add_stat(key + "_count", runs.size())
 	save_manager.max_stat(key + "_best_secs", runs.max())
 	for run: float in runs:

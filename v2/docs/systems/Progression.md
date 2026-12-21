@@ -304,6 +304,8 @@ plus the existing `+$N` / `+N XP` pops (`RidingHUDState.pop_earned`). `AudioMana
 - **Broad set for the Career page,** not only what challenges read: trick counts and times
   (wheelie, stoppie, balance point, airtime, flips, grinds), crashes, wins and finishes by mode,
   plus distance, top speed, near misses and money earned.
+- **The tutorial records no stats,** so it advances no challenges or dailies. Its completion
+  payout still pays (see [Economy](./Economy.md#economy-pass)).
 - **Save is the source of truth.** The same counters push to Steam stats, which drive Steam
   achievements. Achievements are bragging rights for 100%ing; they unlock nothing in game.
 - **The demo ships no Steam achievements,** but the system is built and the demo still saves
