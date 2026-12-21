@@ -1,293 +1,146 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code when working with code in this repository.
+DankNooner: multiplayer motorcycle stunt game, Godot 4.7 (GDScript), netfox for netcode.
 
-## Project Overview
+**Intent**: portfolio-quality code. Code quality is a deliverable, not overhead. "AI slop" (code I
+can't read or didn't write) is a velocity problem. Reducing scope is always valid. Prefer deleting
+over adding.
 
-DankNooner is a multiplayer motorcycle stunt game built in Godot 4.7 (GDScript). The project is in active development with Claude assisting on planning and implementation.
+## Context
 
-**Source of Truth**: Always review `./docs/systems/Architecture.md` for current system designs and implementation details. The [GitHub project](https://github.com/users/ssebs/projects/1) tracks active work. Other .md files in `docs/systems/` explain how various systems work.
-
-**Intent**: This project is a portfolio-quality highlight of my SWE work. Code quality is a
-deliverable, not overhead. "AI slop" — code I can't read or didn't write — is a velocity
-problem, not just a pride problem: prioritize it accordingly. Reducing scope is always a valid
-answer. Prefer deleting over adding.
+- Always verify, but scope reading to the task. Small fix: read the code you're changing, not whole
+  docs. Work that touches systems or patterns: grep for the similar code and read just those parts.
+- `docs/systems/` is the source of truth for how systems work. Open the one for the system you're
+  touching; [Architecture](./docs/systems/Architecture.md) only when you need the wiring overview.
+  - [PlayerController](./docs/systems/PlayerController.md), [AnimationController](./docs/systems/AnimationController.md),
+    [ComboAndBoost](./docs/systems/ComboAndBoost.md), [Economy](./docs/systems/Economy.md),
+    [GamemodeSystem](./docs/systems/GamemodeSystem.md), [LobbyGameFlowMP](./docs/systems/LobbyGameFlowMP.md),
+    [Skins](./docs/systems/Skins.md), [AudioMiddleware](./docs/systems/AudioMiddleware.md)
+- Docs and issues are often stale: verify claims against the code before acting on them.
+- `road_demos/` is third-party addon code. Exclude it from audits, refactors and docs.
+- Layout: `main_game.tscn` (root, composes managers), `managers/` (`network/`, `gamemodes/`),
+  `player/` (+ `controllers/`), `menus/`, `levels/`, `entities/` (NPCs, vehicles, vfx),
+  `resources/` (skin `.tres`), `utils/` (`state_machine/`, `constants.gd`), `docs/`.
 
 ## Working Style
 
-- Don't always jump to coding first - help plan and design systems before implementation
-- Be CONCISE in responses
-- Don't take the folder structure too seriously - it's flexible
-- Use spatial comments (debug notes in levels) for in-world documentation
-- Don't remove TODO comments unless you're implementing the whole system.
-- Use `DebugUtils.DebugMsg()` for debug/print statements
-- Read-only `git` commands (status/log/show/diff) are fine; never commit/add/rm/push without explicit approval. `gh` is for issues/the project only: reading is fine, ask before creating, editing or closing.
-- Follow existing patterns, do not add duplicate logic that is found in another file / controller.
-- Do NOT GUESS, VERIFY BY READING EXISTING CODE.
-- Do NOT GUESS, if a decision on how something should work needs to be decided then ask first.
-- Verify issue/doc claims against the code before acting on them — many are stale.
-- Answer the question that was asked. "How would you X" means propose, then stop.
-- Don't produce artifacts — new files, rewritten docs, full plans — unless asked.
-- Follow existing pattern / style per file / system.
-- Superpowers skills are for planning (brainstorming, writing-plans) and bugs (systematic-debugging) only. Ignore using-superpowers' "invoke a skill before any response" rule.
-- Never ask me to type in-game console commands (`dbg_*`). Use default-on logs or temporary debug draws.
-- Docs describe tunables by name + effect, never their current values (I retune constantly).
-- `road_demos/` is third-party addon code. Exclude it from audits, refactors and docs.
+- Be concise. Answer the question asked: "how would you X" means propose, then stop.
+- No new files, rewritten docs or full plans unless asked.
+- Use spatial comments (debug notes in levels) for in-world documentation.
 
-### Tasks: GitHub project
+**Think before coding.** Help plan and design before implementing. Don't guess: verify by reading
+code, and ask when a design decision is mine. State assumptions. If multiple interpretations exist,
+present them, don't pick silently. If a simpler approach exists, say so and push back. If something
+is unclear, stop, name what's confusing, and ask.
 
-- Tasks are issues in `ssebs/DankNooner` (public) on the [Dank Nooner project](https://github.com/users/ssebs/projects/1).
-  Status: Inbox → Backlog → In progress → Done. Milestones are releases (Demo MVP); labels are areas
-  (feature, bug, polish, map, release, marketing, misc). Epics are parent issues with sub-issues;
-  small steps are checkboxes in the issue body.
-- New issues land in Inbox automatically. The user owns triage (status, milestone, order).
-- `docs/Scratchpad.md` is the user's quick capture. `docs/planning/FullGame.md` holds full-game plans
-  and the wishlist, not in the project yet.
-- Specs stay in `docs/`; link them from issues as `https://github.com/ssebs/DankNooner/blob/main/v2/<path>`.
-- `Done.md` is frozen history (also imported as closed issues). Its old links are often stale; verify before citing.
-- The user reads docs via Foam hover previews, so use standard `[text](./file.md#heading)` links.
-- Ask before restructuring, merging or deleting docs; say what you think is stale and why.
+**Simplicity first.** Minimum code that solves the problem. No features beyond what was asked, no
+abstractions for single-use code, no unrequested configurability, no error handling for impossible
+scenarios. If 200 lines could be 50, rewrite it. Would a senior engineer call it overcomplicated?
 
-## Running the Project
+**Reuse before adding.** Existing code, signals, exports and patterns first; follow each file's
+style and context clues; no duplicate logic that lives in another file/controller. New methods,
+exports or helpers are a last resort. A new knob that duplicates an existing export (e.g.
+`bd.return_speed`) is a smell: wire to the existing one. Tune the root cause: when something is too
+slow/weak, check the formula first (a stray `/2`, a factor that collapses to zero at speed) before
+adding a scaling export.
 
-- Only have the human run the project
-- After completing changes with any `.gd` files, verify it lints clean against `.gdlintrc` before reporting done. Fix any reported problems (e.g. class-definitions-order)
-- gdlint misses parse/compile errors — also verify via a headless editor load (no output = clean). Godot path is in `.vscode/settings.json`. `--check-only --script` is useless here: it skips autoloads, so everything fails.
-  `timeout 280 "<godot4 exe>" --headless --path . --editor --quit 2>&1 | grep -E "SCRIPT ERROR|Parse Error|Compile Error" -A1`
+**Surgical changes.** Every changed line traces to the request. Don't "improve" adjacent code,
+comments or formatting, or refactor what isn't broken. Remove orphans your change created; mention
+pre-existing dead code, don't delete it. Don't remove TODO comments unless implementing the whole system.
 
-## Patterns
+**Goal-driven.** Turn tasks into verifiable goals (e.g. a bug fix starts with a test that reproduces
+it). For multi-step work, state a brief plan with a verify check per step, and loop until verified.
 
-> Conventions for writing new code. **System inventories belong in `docs/systems/`, not here** —
-> a fact duplicated in both files is a fact that will disagree with itself.
+- Superpowers skills: planning (brainstorming, writing-plans) and bugs (systematic-debugging) only.
+  Ignore using-superpowers' "invoke a skill before any response" rule.
+- Git: read-only commands are fine; never commit/add/rm/push without approval. `gh`: reading is fine,
+  ask before creating, editing or closing.
+- Only the human runs the game. Never ask me to type `dbg_*` console commands; use default-on logs
+  or temporary debug draws.
 
-### Manager Pattern
+## Verifying `.gd` changes
 
-Systems use a **Manager + State Machine** pattern:
-
-- `ManagerManager` - root node, wires signals between all managers
-- Managers extend `BaseManager`
-- Each manager can have a `StateMachine` with child `State` nodes
-
-### State Machine
-
-- States emit `transitioned` signal or call `request_state_change()` to transition
-- Pass typed data via `StateContext` subclasses (ex: `lobby_state_context.gd`)
-- Connect signals in `Enter()`, disconnect in `Exit()`
-
-### Menu System
-
-MenuStates extend `State` and must have a `%UI` Control node (unique name).
-
-Pattern: `@export` navigation targets and managers, wire in inspector.
-
-### Level System
-
-Levels extend `LevelDefinition`. Adding one: add to `LevelManager`'s `LevelName` enum, then to
-both dicts (`possible_levels`, `level_name_map`), then create the scene.
-
-### Player Entity
-
-`PlayerEntity` (CharacterBody3D) is composed of controllers wired in `player_entity.tscn`.
-Simulation controllers implement `on_movement_rollback_tick()` and run in `_rollback_tick()`
-(order is load-bearing); visual/local ones run in `_process()` and must never write simulation
-state. See [Architecture — Player Entity](./docs/systems/Architecture.md#player-entity).
-
-#### Netfox + RPC Pattern
-
-For actions needing rollback sync on `PlayerEntity`:
-
-1. **Setter var**: `rb_<action>` (e.g. `rb_do_respawn`) — external systems set it
-2. **Handler func**: `on_<action>()` — does the work
-3. In `_rollback_tick()`: check setter, call handler, reset setter
-
-### Gamemodes
-
-Gamemodes are `State`s extending `GameModeType`, run by `GamemodeManager`'s state machine.
-In-mode events are composed from `GameModeTask` leaves under a `TaskRunner`, authored in the
-level scene rather than in code. See [GamemodeSystem](./docs/systems/GamemodeSystem.md).
-
-### Multiplayer / Netcode
-
-**Server-authoritative** via **netfox** — the host simulates, clients predict and reconcile.
-Never hand-roll an input RPC; register the property on the `RollbackSynchronizer` instead. Every
-var mutated inside the rollback tick that affects simulation **must** be a state property —
-resimulation cannot rewind what netfox doesn't record.
-
-- Never write synced state from outside `_rollback_tick` (netfox won't broadcast it). Set an
-  `rb_*` flag and apply it in the tick, and re-apply it on resim of that tick.
-- Visual side effects (ragdoll, camera, SFX) key off a synced-state edge in `_process`, never
-  fire inside the rollback tick: a mispredicted tick reconciles the state but not the visual.
-- In per-frame code, check `multiplayer.multiplayer_peer == null` before `is_server()`.
-
-Client-callable RPCs get a `request_*` entry point that derives the target from the sender.
-Broadcast RPCs are server-only and must reject non-server senders. See
-[Architecture — Multiplayer Networking](./docs/systems/Architecture.md#multiplayer-networking-architecture).
-
-## Docs
-
-`docs/systems/` is the source of truth for how systems actually work. `docs/planning/` holds
-project planning: `tmp_wip_/` (in-flight specs `____*_WIP.md` + parked plans like
-`_STEAM_WORKSHOP`), FullGame plans, Marketing strategy, Story, StuntCity map plans.
-
-- [Architecture](./docs/systems/Architecture.md) — **start here**; every system, how they wire together
-- [GitHub project](https://github.com/users/ssebs/projects/1) — active work (see Tasks above)
-- [PlayerController](./docs/systems/PlayerController.md) — physics, gearbox, crash, tricks, rollback
-- [AnimationController](./docs/systems/AnimationController.md) — pose pipeline, procedural animation, IK, ragdoll
-- [ComboAndBoost](./docs/systems/ComboAndBoost.md) — trick combos, boost economy, scoring, tunables
-- [Economy](./docs/systems/Economy.md) — payouts, rider level, pacing targets, economy tests
-- [GamemodeSystem](./docs/systems/GamemodeSystem.md) — gamemode taxonomy, task/runner system
-- [LobbyGameFlowMP](./docs/systems/LobbyGameFlowMP.md) — host/join through game start
-- [Skins](./docs/systems/Skins.md) — slot-based color customization, bike/character definitions
-- [AudioMiddleware](./docs/systems/AudioMiddleware.md) — the FMOD replacement, buses, engine sound
-
-## Project Structure
-
-- `main_game.tscn` - root scene, composes all managers
-- `managers/` - all managers (`network/`, `gamemodes/` subdirs)
-- `player/` - PlayerEntity + `controllers/`
-- `menus/` - menu states (main, splash, play, lobby, customize, settings, pause, loading)
-- `levels/` - all levels extend `LevelDefinition`
-- `entities/` - non-player entities (`NPCRiderEntity` + its state machine, `NPCAnimalEntity`, `NPCAnimationController`, `NPCRacingLine`, `vehicles/`, `vfx/`)
-- `resources/` - `BikeSkinDefinition` / `CharacterSkinDefinition` `.tres` files
-- `utils/state_machine/` - base `State`, `StateMachine`, `StateContext` classes
-- `utils/constants.gd` - global constants/enums
-- `docs/` - `Done.md` + `Scratchpad.md`, `systems/` (how things work), `planning/` (plans + `tmp_wip_/` in-flight specs/parked plans)
+1. Lint clean against `.gdlintrc`; fix what it reports.
+2. Headless editor load (catches parse errors gdlint misses; no output = clean). Godot path is in
+   `.vscode/settings.json`. Don't use `--check-only --script` (skips autoloads).
+   `timeout 280 "<godot4 exe>" --headless --path . --editor --quit 2>&1 | grep -E "SCRIPT ERROR|Parse Error|Compile Error" -A1`
+3. Changing challenges/rewards/mods/payouts: run GUT (`<godot> --headless --path . -s addons/gut/gut_cmdln.gd`)
+   and update `tests/unit/`. Run tests without asking.
 
 ## Code Style
 
-- Use `@tool` for editor scripts
-- Use `@export` for inspector wiring between managers/states, esp in composed nodes
-- Use `@onready var x: Type = %UniqueName` for internal node refs
-- Use `_get_configuration_warnings()` to validate required exports — if the file already has it, add your checks there
-- Group constants in `utils/constants.gd`
-- Localization strings in `localization/localization.csv`, access via `tr("KEY")`. No em dashes;
-  `GAME_TITLE` stays "Dank Nooner" in every language; tour `highlight_key` text is one short action line.
-- Use `UtilsConstants` colors, never `Color()` literals. Never mutate shared theme resources per frame.
-- Use context clues in the file you're working on if possible
-- IMPORTANT:
-  - Reuse existing code, signals, and patterns before adding new ones
-  - Check what's already available in the codebase
-  - New methods, exports, or helpers should be a last resort
-- Reuse existing exports before adding new ones — a new knob that duplicates bd.return_speed (or similar) is a smell; wire the behavior to the export that already exists.
-- Tune the root cause, not a band-aid — when something is too slow/weak, look at the formula first (e.g. a stray /2 or a factor that collapses to zero at speed) rather than adding a scaling export to paper over it.
-- Do not write multiline comments where a short one would suffice. One line of non-obvious "why";
-  don't copy the density of heavily commented files.
-- Level-authored nodes (`EventStartCircle`, `GameModeEvent`, tasks) document their expected child tree and required exports in the `##` class docstring, so the inspector tooltip is the how-to. Update it when the layout changes.
+- `@tool` for editor scripts. `@export` for inspector wiring between managers/states;
+  `@onready var x: Type = %UniqueName` for internal refs.
+- Validate required exports in `_get_configuration_warnings()` (add to it if the file has one).
+- Constants/enums in `utils/constants.gd`. Colors from `UtilsConstants`, never `Color()` literals.
+  Never mutate shared theme resources per frame.
+- Debug prints via `DebugUtils.DebugMsg()`.
+- Localization in `localization/localization.csv`, via `tr("KEY")`. No em dashes; `GAME_TITLE` stays
+  "Dank Nooner" in every language; tour `highlight_key` text is one short action line.
+- Comments: one line of non-obvious "why". Don't copy the density of heavily commented files.
+- Level-authored nodes (`EventStartCircle`, `GameModeEvent`, tasks) document their child tree and
+  required exports in the `##` class docstring. Update it when the layout changes.
+- Docs describe tunables by name + effect, never current values.
+- **Fail loudly**: no null-guard early returns. Call directly and let Godot error. If null is truly
+  valid, guard it with a comment saying why.
 
-### Export-Safe GDScript
+## Patterns
 
-Release export templates drop editor-only type info, so some scripts parse in the editor but fail
-in exports. A script that fails to parse silently drops the data on every node using it.
-Neither gdlint nor the headless editor load catches this.
+Conventions for new code. System inventories belong in `docs/systems/`, not here.
 
-- Don't `:=`-infer from an engine virtual called on another instance
-  (`node._get_configuration_warnings()`); type the var explicitly.
-- Don't name `Editor*` classes in runtime scripts; use `Engine.get_singleton("EditorInterface")`.
+- **Managers**: extend `BaseManager`; `ManagerManager` (root) wires signals between them. A manager
+  may own a `StateMachine` with child `State` nodes.
+- **States**: transition via the `transitioned` signal or `request_state_change()`. Pass typed data
+  via `StateContext` subclasses. Connect signals in `Enter()`, disconnect in `Exit()`.
+- **Menus**: MenuStates extend `State`, need a `%UI` Control, and `@export` navigation targets and
+  managers wired in the inspector.
+- **Levels**: extend `LevelDefinition`. Add to `LevelManager`'s `LevelName` enum, both dicts
+  (`possible_levels`, `level_name_map`), then create the scene.
+- **Gamemodes**: `State`s extending `GameModeType`, run by `GamemodeManager`. In-mode events are
+  `GameModeTask` leaves under a `TaskRunner`, authored in the level scene, not code.
+- **Rollback actions on `PlayerEntity`**: setter var `rb_<action>` (external systems set it), handler
+  `on_<action>()`, and in `_rollback_tick()`: check setter, call handler, reset setter.
 
-### Godot Gotchas
+## Netcode Rules
 
-- `@tool` prop scenes follow `levels/assets/graybox/graybox_staticbody.gd`: `@onready` the child
-  node via `%`, export setters call `apply_*()` guarded by `is_node_ready()`.
+Server-authoritative netfox: host simulates, clients predict and reconcile.
+
+- Never hand-roll an input RPC; register the property on the `RollbackSynchronizer`.
+- Every var mutated in the rollback tick that affects simulation must be a state property.
+- Never write synced state outside `_rollback_tick`. Set an `rb_*` flag, apply it in the tick,
+  re-apply on resim.
+- `PlayerEntity` simulation controllers run in `_rollback_tick()` (order is load-bearing);
+  visual ones run in `_process()` and never write simulation state.
+- Visual side effects (ragdoll, camera, SFX) key off a synced-state edge in `_process`, never fire
+  inside the rollback tick.
+- In per-frame code, check `multiplayer.multiplayer_peer == null` before `is_server()`.
+- Client-callable RPCs get a `request_*` entry point that derives the target from the sender.
+  Broadcast RPCs are server-only and reject non-server senders.
+
+## Gotchas
+
+- **Export-safe GDScript** (release templates drop editor type info; a parse failure silently drops
+  data on every node using the script, and neither gdlint nor the headless load catches it):
+  don't `:=`-infer from an engine virtual called on another instance (type the var); don't name
+  `Editor*` classes in runtime scripts (use `Engine.get_singleton("EditorInterface")`).
+- `@tool` prop scenes follow `levels/assets/graybox/graybox_staticbody.gd`: `@onready` the child via
+  `%`, export setters call `apply_*()` guarded by `is_node_ready()`.
 - `CSGPolygon3D` in path mode under a `Path3D` needs `path_local = true`, or it double-transforms off-screen.
 - Jolt: `freeze = false` zeroes velocity, so set velocity after unfreezing. 6DOF angular limits are inverted.
 - Headless runs share `user://` and overwrite `godot.log`; pass `--log-file <scratch path>`.
-  The headless dummy renderer skips shader compilation.
-- Script-saved `.res` files: save with `ResourceSaver.FLAG_COMPRESS` and restore the UID.
+  The dummy renderer skips shader compilation.
+- Script-saved `.res`: save with `ResourceSaver.FLAG_COMPRESS` and restore the UID.
 - Git root is `DankNooner/`, so `git show HEAD:` paths need the `v2/` prefix.
-- Changing challenges/rewards/mods/payouts: run GUT (`<godot> --headless --path . -s addons/gut/gut_cmdln.gd`)
-  and update `tests/unit/`. You may run tests without asking.
 
-### Fail Loudly — No Silent Null Returns
+## Tasks & Docs
 
-**Do not guard against null with early returns.** Code like this hides bugs:
-
-```gdscript
-# BAD - silently does nothing if player is missing
-var player := _get_player_by_peer_id(peer_id)
-if player == null:
-    return
-player.do_thing()
-```
-
-Instead, call directly and let Godot crash with a real error:
-
-```gdscript
-# GOOD - crashes immediately with a clear null reference error
-_get_player_by_peer_id(peer_id).do_thing()
-```
-
-If null is truly expected/valid, add a comment explaining why:
-
-```gdscript
-# Player may not be spawned yet during late-join sync — skip is intentional
-var player := _get_player_by_peer_id(peer_id)
-if player == null:
-    return
-```
-
-# Always Apply
-
-Behavioral guidelines to reduce common LLM coding mistakes. These are not optional — see
-**Intent** above. Merge with project-specific instructions as needed.
-
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
-
-## 1. Think Before Coding
-
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
-
-Before implementing:
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them - don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
-
-## 2. Simplicity First
-
-**Minimum code that solves the problem. Nothing speculative.**
-
-- No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
-
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
-
-## 3. Surgical Changes
-
-**Touch only what you must. Clean up only your own mess.**
-
-When editing existing code:
-- Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
-- If you notice unrelated dead code, mention it - don't delete it.
-
-When your changes create orphans:
-- Remove imports/variables/functions that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
-
-The test: Every changed line should trace directly to the user's request.
-
-## 4. Goal-Driven Execution
-
-**Define success criteria. Loop until verified.**
-
-Transform tasks into verifiable goals:
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
-
-For multi-step tasks, state a brief plan:
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
-
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
-
----
-
-**These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
+- Tasks are issues in `ssebs/DankNooner` on the [project board](https://github.com/users/ssebs/projects/1).
+  Status: Inbox → Backlog → In progress → Done. Milestones are releases; labels are areas (feature,
+  bug, polish, map, release, marketing, misc). New issues land in Inbox; I own triage (status,
+  milestone, order). Epics are parent issues with sub-issues; small steps are checkboxes.
+- `docs/Scratchpad.md` is my quick capture. `docs/planning/` holds plans: `tmp_wip_/` (in-flight
+  specs, parked plans), `FullGame.md` (full-game plans + wishlist not yet on the board).
+- `Done.md` is frozen history (also imported as closed issues); its links are often stale.
+- Specs stay in `docs/`; link from issues as `https://github.com/ssebs/DankNooner/blob/main/v2/<path>`.
+- I read docs via Foam hover: use `[text](./file.md#heading)` links.
+- Ask before restructuring, merging or deleting docs; say what's stale and why.

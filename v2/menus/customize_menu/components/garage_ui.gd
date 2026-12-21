@@ -23,8 +23,6 @@ const FONT_SIZE: int = 16
 const MAX_LIST_HEIGHT: float = 480
 ## Longer loadout names ellipsize; the tab strip scrolls.
 const TAB_MAX_WIDTH: float = 200
-## Between the list panel and a locked mod's challenge card.
-const REWARD_GAP: float = 12
 
 ## Clickable only in CustomizeMenuState (see its scene).
 @onready var save_card: ProfileCard = %SaveCard
@@ -836,9 +834,8 @@ func _show_reward(source: Dictionary, row: GarageRow):
 	)
 	# Display only: the pad must not walk onto it.
 	_reward_box.get_child(0).focus_mode = Control.FOCUS_NONE
-	_reward_box.reset_size()
-	var y := minf(row.global_position.y, get_viewport_rect().size.y - _reward_box.size.y)
-	_reward_box.global_position = Vector2(_panel.get_global_rect().end.x + REWARD_GAP, y)
+	# Beside the panel in an HBox, which sizes it; the top margin lines it up with the row.
+	_reward_box.add_theme_constant_override("margin_top", int(row.global_position.y - _panel.global_position.y))
 	_reward_box.show()
 
 
