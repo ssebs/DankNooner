@@ -182,6 +182,7 @@ var _spawn_timer: float = _default_spawn_timer
 # Wheelie physics
 var _rb_prev_held: bool = false # synced — RB rising-edge detection for engaging the balance lock
 var _lock_throttle_released: bool = false # synced — rule C: re-pressing throttle exits after a release
+var _lock_lean_released: bool = false # synced — lean held through the lock tap is ignored until released
 var _prev_clutch_held: bool = false
 var _clutch_kick_window: float = 0.0
 var _hop_launch_vel: float = 0.0 # synced — >0 while the hop rocks down on the ground, awaiting launch
@@ -866,7 +867,7 @@ func _pitch_angle_calc(delta: float):
 	# nudges the held pitch; drift out of the sweet spot and the lock drops (rider lost balance).
 	_update_balance_lock()
 	if balance_locked:
-		if input_controller.nfx_lean != 0.0:
+		if input_controller.nfx_lean != 0.0 and _lock_lean_released:
 			pitch_angle -= input_controller.nfx_lean * bd.rotation_speed * delta
 		else:
 			pitch_angle = move_toward(
@@ -997,6 +998,7 @@ func _hop_launch():
 func set_balance_locked(locked: bool) -> void:
 	balance_locked = locked
 	_lock_throttle_released = false
+	_lock_lean_released = false
 
 
 ## RB-tap engage + exit rules for the balance lock. Runs after in_balance_point is known this tick.
@@ -1009,6 +1011,8 @@ func _update_balance_lock() -> void:
 		# Rule C: throttle can be released while locked, but touching it again releases the lock.
 		if input_controller.nfx_throttle < BALANCE_LOCK_INPUT_EPS:
 			_lock_throttle_released = true
+		if absf(input_controller.nfx_lean) < BALANCE_LOCK_INPUT_EPS:
+			_lock_lean_released = true
 		var throttle_exit := (
 			_lock_throttle_released and input_controller.nfx_throttle >= BALANCE_LOCK_INPUT_EPS
 		)
@@ -1372,6 +1376,7 @@ func do_reset():
 	balance_locked = false
 	_rb_prev_held = false
 	_lock_throttle_released = false
+	_lock_lean_released = false
 	_stoppie_locked_by_wheelie = false
 	is_reversing = false
 	was_on_floor = false
