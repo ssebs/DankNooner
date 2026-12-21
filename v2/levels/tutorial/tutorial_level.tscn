@@ -142,6 +142,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0, 32)
 transform = Transform3D(-4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, -3.821371e-15, 0, -8.742278e-08, -1, -110.375, 4.9250035, -16.375002)
 height = 120.0
 
+[node name="Wall" parent="Scenery" unique_id=1144047366 instance=ExtResource("6_gb")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -106.5, 1.4249998, 92.25)
+width = 128.0
+height = 3.0
+depth = 24.0
+color_preset = 5
+
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1803781262]
 transform = Transform3D(0.19617997, -0.94997144, -0.24303903, 0.92850906, 0.100282654, 0.3575113, -0.31525278, -0.29580045, 0.90173054, 12.095804, 144.87276, -1.7741599)
 light_color = Color(0.6, 0.65, 1, 1)
@@ -191,6 +198,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 0.05, 160.5)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140, 0.05, 190)
 
 [node name="Gates" type="Node3D" parent="." unique_id=1613385607]
+visible = false
 
 [node name="SteerGate1" parent="Gates" unique_id=1494692459 instance=ExtResource("gate")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 0, 140)
@@ -198,8 +206,17 @@ width = 7.0
 is_active = false
 
 [node name="Wall" parent="Gates/SteerGate1" unique_id=1369776695 instance=ExtResource("6_gb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 1.5, 0)
-width = 8.5
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.25, 1.5, 0)
+collision_layer = 3
+width = 64.0
+height = 3.0
+color_preset = 4
+neon_edges = true
+
+[node name="Wall2" parent="Gates/SteerGate1" unique_id=1319346489 instance=ExtResource("6_gb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.25, 1.5, 0)
+collision_layer = 3
+width = 64.0
 height = 3.0
 color_preset = 4
 neon_edges = true
@@ -210,8 +227,17 @@ width = 7.0
 is_active = false
 
 [node name="Wall" parent="Gates/SteerGate2" unique_id=2017791600 instance=ExtResource("6_gb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.75, 1.5, 0)
-width = 8.5
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.25, 1.5, 0)
+collision_layer = 3
+width = 64.0
+height = 3.0
+color_preset = 4
+neon_edges = true
+
+[node name="Wall2" parent="Gates/SteerGate2" unique_id=510570307 instance=ExtResource("6_gb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 1.5, 0)
+collision_layer = 3
+width = 64.0
 height = 3.0
 color_preset = 4
 neon_edges = true
@@ -222,8 +248,17 @@ width = 7.0
 is_active = false
 
 [node name="Wall" parent="Gates/SteerGate3" unique_id=1640119412 instance=ExtResource("6_gb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.75, 1.5, 0)
-width = 8.5
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.25, 1.5, 0)
+collision_layer = 3
+width = 64.0
+height = 3.0
+color_preset = 4
+neon_edges = true
+
+[node name="Wall2" parent="Gates/SteerGate3" unique_id=534539875 instance=ExtResource("6_gb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -36.25, 1.5, 0)
+collision_layer = 3
+width = 64.0
 height = 3.0
 color_preset = 4
 neon_edges = true
