@@ -316,7 +316,10 @@ func _rebuild(focus_index: int = -1):
 	_scroll.custom_minimum_size.y = minf(_rows.get_combined_minimum_size().y, MAX_LIST_HEIGHT)
 	# Before focusing, so the focused row's own preview wins.
 	_preview_current()
+	# follow_focus would scroll to the new row before it's laid out (y = 0), snapping the list to the top.
+	_scroll.follow_focus = focus_index < 0
 	_focus_row(focus_index)
+	_scroll.follow_focus = true
 
 
 func _focus_row(index: int):
