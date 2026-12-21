@@ -19,7 +19,8 @@ Repo `ssebs/DankNooner` (public), project https://github.com/users/ssebs/project
    in the body. Don't add details, scope or priority the note doesn't have; if a note is too vague to
    title, ask. Link related issues as `#N` in the body.
 4. **Fields**: one area label (feature, bug, polish, map, release, marketing, misc). Sub-issues take
-   the parent's milestone; otherwise no milestone unless the user gives one. Priority (P0/P1/P2)
+   the parent's milestone; otherwise the user's milestone, else the open milestone
+   (`gh api repos/ssebs/DankNooner/milestones`; ask if there's more than one). Priority (P0/P1/P2)
    is P1 unless the user gives one. Leave Status alone: new issues land in Inbox.
 5. **Preview and wait**: show the tree (existing issues as `#N title`, new ones marked `+`, with label,
    milestone, checkboxes), then any edits to existing issues. Create nothing until the user OKs it.

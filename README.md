@@ -19,7 +19,7 @@ Realistic controls meet arcade tricks: progressive braking, balance point wheeli
 
 ## V2 Status
 
-V2 is the multiplayer open-world rewrite, in active development. For live progress see [docs/TODO.md](./v2/docs/TODO.md).
+V2 is the multiplayer open-world rewrite, in active development. For live progress see the [GitHub project](https://github.com/users/ssebs/projects/1/views/6).
 
 What works today:
 
@@ -42,7 +42,7 @@ What works today:
 - Custom engine audio that blends with RPM, plus exhaust pops and burbles, positional for other riders
 - Remappable controls, minimap, plus quick and full respawn
 
-What's next: [TODO.md](./v2/docs/TODO.md) has the current work, grouped by milestone. The big ones:
+What's next: the [GitHub project](https://github.com/users/ssebs/projects/1/views/6) has the current work. The big ones:
 
 - Steam demo (Next Fest, June '27)
 - Larger map (Highside Island) for the full release
@@ -57,7 +57,7 @@ V1 was a single-mechanic POC: hold a wheelie as long as you can without flipping
 | Phase | Status      | Notes                                                                                                                                        |
 | ----- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | V1    | Complete    | Wheelie balance POC on itch + standalone player controller ([v1.0](https://github.com/ssebs/moto-player-controller-godot/releases/tag/v1.0)) |
-| V2    | In progress | Multiplayer open-world rewrite. Track work in [TODO.md](./v2/docs/TODO.md)                                                          |
+| V2    | In progress | Multiplayer open-world rewrite. Track work on the [GitHub project](https://github.com/users/ssebs/projects/1/views/6) |
 | V3    | Planned     | Story mode, quests, full polish                                                                                                              |
 
 Source for each version lives in [v1/](./v1/) and [v2/](./v2/).
@@ -76,7 +76,7 @@ Source for each version lives in [v1/](./v1/) and [v2/](./v2/).
 
 Design notes and current status live in [v2/docs/](./v2/docs/):
 
-- [TODO](./v2/docs/TODO.md) - active work by milestone, built from the task files in [planning/tasks/](./v2/docs/planning/tasks/) by `v2/scripts/todo/`; finished work moves to [Done](./v2/docs/Done.md)
+- [GitHub project](https://github.com/users/ssebs/projects/1/views/6) - active work; older finished work is in [Done](./v2/docs/Done.md)
 
 How the systems work ([v2/docs/systems/](./v2/docs/systems/)):
 
