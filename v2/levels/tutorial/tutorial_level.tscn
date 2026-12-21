@@ -143,7 +143,7 @@ transform = Transform3D(-4.371139e-08, 1, -8.742278e-08, 1, 4.371139e-08, -3.821
 height = 120.0
 
 [node name="Wall" parent="Scenery" unique_id=1144047366 instance=ExtResource("6_gb")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -106.5, 1.4249998, 92.25)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -106.5, 1.4249998, 93)
 width = 128.0
 height = 3.0
 depth = 24.0
