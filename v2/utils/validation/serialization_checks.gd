@@ -42,7 +42,8 @@ static func _check_player_definition() -> Array[String]:
 	var custom := Loadout.new()
 	custom.name = "custom"
 	custom.bike = _fixture_bike()
-	custom.bike.colors = [Color.RED, Color(0.25, 0.5, 0.75, 1)] as Array[Color]
+	# One per unique slot: from_dict fits colors to the mesh, and the naked bike has one.
+	custom.bike.colors = [Color(0.25, 0.5, 0.75, 1)] as Array[Color]
 	custom.character = _fixture_character()
 	custom.character.colors = [Color.GREEN] as Array[Color]
 	player.default_character = _fixture_character()

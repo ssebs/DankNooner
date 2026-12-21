@@ -3,7 +3,7 @@
 ## Nodes in the "validate" group will be checked for:
 ## - @export object properties that are null
 ## - @onready %UniqueNode references that failed to resolve
-## - Buttons without corresponding _on_<name>_pressed() handlers
+## - Enabled buttons with no _on_<name>_pressed() handler and no <name>.pressed.connect() call
 ##
 ## Usage: Call AutoValidator.validate_tree(get_tree()) from main_game.gd after tree is ready
 
@@ -128,6 +128,12 @@ static func _check_button_handlers(node: Node) -> Array[String]:
         if _is_in_comment(source, result.get_start()):
             continue
         var var_name = result.get_string(1)
+        if source.contains("%s.pressed.connect(" % var_name):
+            continue
+        # Null is already reported by _check_unique_nodes; disabled = locked placeholder
+        var button: Button = node.get(var_name)
+        if button != null and button.disabled:
+            continue
         var handler = _find_button_handler(node, var_name)
         if handler.is_empty():
             var expected = "_on_%s_pressed" % var_name

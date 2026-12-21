@@ -488,29 +488,6 @@ highlight_key = "TOUR_TUT_WHEELIE_HIGHLIGHT"
 script = ExtResource("wheelie")
 must_land = true
 
-[node name="Teleport_Balance" type="Node" parent="TutorialCircle/TutorialEvent/Mission2_Stunting101" unique_id=191625351 node_paths=PackedStringArray("marker")]
-script = ExtResource("teleport")
-marker = NodePath("../../../../Markers/RoadStart")
-
-[node name="Balance_Tour" type="Node" parent="TutorialCircle/TutorialEvent/Mission2_Stunting101" unique_id=1030187986]
-script = ExtResource("showtour")
-
-[node name="Tour" type="Node" parent="TutorialCircle/TutorialEvent/Mission2_Stunting101/Balance_Tour" unique_id=1461141148]
-script = ExtResource("tour")
-tour_id = &"tut_balance"
-summary_key = "TOUR_TUT_BALANCE_SUMMARY"
-
-[node name="Step" type="Node" parent="TutorialCircle/TutorialEvent/Mission2_Stunting101/Balance_Tour/Tour" unique_id=1829155502]
-script = ExtResource("step")
-title_key = "TOUR_TUT_BALANCE_TITLE"
-body_key = "TOUR_TUT_BALANCE_BODY"
-highlight_key = "TOUR_TUT_BALANCE_HIGHLIGHT"
-
-[node name="WheelieDuration_Balance" type="Node" parent="TutorialCircle/TutorialEvent/Mission2_Stunting101" unique_id=262892223]
-script = ExtResource("wheelie")
-balance_point = true
-must_land = true
-
 [node name="Teleport_ClutchUp" type="Node" parent="TutorialCircle/TutorialEvent/Mission2_Stunting101" unique_id=871890165 node_paths=PackedStringArray("marker")]
 script = ExtResource("teleport")
 marker = NodePath("../../../../Markers/RoadStart")
@@ -555,6 +532,29 @@ highlight_key = "TOUR_TUT_LOCK_HIGHLIGHT"
 [node name="WheelieDuration_Lock" type="Node" parent="TutorialCircle/TutorialEvent/Mission2_Stunting101" unique_id=798384973]
 script = ExtResource("wheelie")
 locked = true
+must_land = true
+
+[node name="Teleport_Balance" type="Node" parent="TutorialCircle/TutorialEvent/Mission2_Stunting101" unique_id=191625351 node_paths=PackedStringArray("marker")]
+script = ExtResource("teleport")
+marker = NodePath("../../../../Markers/RoadStart")
+
+[node name="Balance_Tour" type="Node" parent="TutorialCircle/TutorialEvent/Mission2_Stunting101" unique_id=1030187986]
+script = ExtResource("showtour")
+
+[node name="Tour" type="Node" parent="TutorialCircle/TutorialEvent/Mission2_Stunting101/Balance_Tour" unique_id=1461141148]
+script = ExtResource("tour")
+tour_id = &"tut_balance"
+summary_key = "TOUR_TUT_BALANCE_SUMMARY"
+
+[node name="Step" type="Node" parent="TutorialCircle/TutorialEvent/Mission2_Stunting101/Balance_Tour/Tour" unique_id=1829155502]
+script = ExtResource("step")
+title_key = "TOUR_TUT_BALANCE_TITLE"
+body_key = "TOUR_TUT_BALANCE_BODY"
+highlight_key = "TOUR_TUT_BALANCE_HIGHLIGHT"
+
+[node name="WheelieDuration_Balance" type="Node" parent="TutorialCircle/TutorialEvent/Mission2_Stunting101" unique_id=262892223]
+script = ExtResource("wheelie")
+balance_point = true
 must_land = true
 
 [node name="Teleport_Mods" type="Node" parent="TutorialCircle/TutorialEvent/Mission2_Stunting101" unique_id=1285432827 node_paths=PackedStringArray("marker")]
