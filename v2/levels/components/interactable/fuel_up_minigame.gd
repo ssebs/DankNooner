@@ -89,6 +89,8 @@ var _cursor: Texture2D
 var _highlighted: GrayBoxStaticBody
 ## The glug plays once per fill-up; later fills resume it rather than restart it.
 var _glug_started: bool = false
+## Set on the fill-up that plays the tour: %EndBtn stays off until some gas goes in the tank.
+var _end_locked: bool = false
 
 
 func _ready():
@@ -151,6 +153,7 @@ func _on_session_start():
 	# Settles the ring at rest size (a cancel mid-hover leaves it grown); pauses the circle's loop.
 	_anim.play_backwards(&"gas_cap_hover")
 	_glug_started = false
+	_end_locked = false
 	set_process(true)
 
 	# Local only — the rider sits between the pump camera and the pump.
@@ -160,7 +163,7 @@ func _on_session_start():
 	_hud_manager.go_to_fuel_up_hud(self)
 	_gauge_step.target = _hud_manager.fuel_up_hud_state.get_gauge()
 	# Deferred past _start_session switching to IN_MINIGAME, which would replace IN_TOUR.
-	_tour_manager.play_once.call_deferred(_tour)
+	(func(): _end_locked = _tour_manager.play_once(_tour)).call_deferred()
 
 
 #override
@@ -214,10 +217,10 @@ func _process(delta: float):
 		Step.GRAB:
 			var hovered := _hovered_area()
 			_set_highlight(_handle if hovered == _handle_area else null)
-			_end_btn_mesh.set_surface_override_material(
-				0, HOVER_GLOW if hovered == _end_btn else null
-			)
-			if hovered == _end_btn and _click_pressed():
+			# Broke riders can't pump, so the lock would never lift.
+			var end_hovered := hovered == _end_btn and (!_end_locked or _is_broke())
+			_end_btn_mesh.set_surface_override_material(0, HOVER_GLOW if end_hovered else null)
+			if end_hovered and _click_pressed():
 				end()
 				finished.emit()
 				return
@@ -270,6 +273,7 @@ func _spray(delta: float):
 	var pumped := delta / fill_secs
 	if _over_cap:
 		fill = minf(fill + pumped, 1.0)
+		_end_locked = false
 	bill = minf(bill + pumped * price, _save_manager.get_player_definition().money)
 
 
