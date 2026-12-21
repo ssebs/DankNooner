@@ -239,6 +239,8 @@ board leaves them off to stay on standings). `hint_tricks()` reach the riding HU
 
 ### Time attack
 
+- No drive to the start: the event has no `DriveToStartRunner` or `start_zone`, so `GridSpawnTask`
+  puts riders straight on the grid.
 - `RaceTask.endless` never completes: circuits lap forever; point-to-point parks the rider at the
   finish. The host ends the session via pause → Cancel Event.
 - A full respawn (hold-R / pause Respawn) after the race body started restarts the run

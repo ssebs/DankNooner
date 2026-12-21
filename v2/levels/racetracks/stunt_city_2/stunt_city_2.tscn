@@ -8640,17 +8640,13 @@ script = ExtResource("49_qvutl")
 total_laps = 1
 objective_key = "STUNT_RACE_OBJECTIVE"
 
-[node name="TimeAttack" type="Node3D" parent="Layout/Races/HeightsDescent" unique_id=1418624578 node_paths=PackedStringArray("props", "spawn", "checkpoints", "start_zone")]
+[node name="TimeAttack" type="Node3D" parent="Layout/Races/HeightsDescent" unique_id=1418624578 node_paths=PackedStringArray("props", "spawn", "checkpoints")]
 script = ExtResource("30_wiynk")
 definition = SubResource("Resource_rn5fp")
 props = [NodePath("../Props/EventProps")]
 spawn = NodePath("../Spawns/EventSpawns")
 checkpoints = NodePath("../Checkpoints/RaceCheckpoints")
-start_zone = NodePath("../StartZone")
 road_navmesh = ExtResource("66_pmbmv")
-
-[node name="DriveToStartRunner" type="Node" parent="Layout/Races/HeightsDescent/TimeAttack" unique_id=783040377]
-script = ExtResource("42_v3d8a")
 
 [node name="SequentialTaskRunner" type="Node" parent="Layout/Races/HeightsDescent/TimeAttack" unique_id=633119982]
 script = ExtResource("44_leng6")
@@ -8819,17 +8815,13 @@ script = ExtResource("49_qvutl")
 total_laps = 1
 objective_key = "STUNT_RACE_OBJECTIVE"
 
-[node name="TimeAttack" type="Node3D" parent="Layout/Races/Spillway" unique_id=703595194 node_paths=PackedStringArray("props", "spawn", "checkpoints", "start_zone")]
+[node name="TimeAttack" type="Node3D" parent="Layout/Races/Spillway" unique_id=703595194 node_paths=PackedStringArray("props", "spawn", "checkpoints")]
 script = ExtResource("30_wiynk")
 definition = SubResource("Resource_eapj2")
 props = [NodePath("../Props/EventProps")]
 spawn = NodePath("../Spawns/EventSpawns")
 checkpoints = NodePath("../Checkpoints/RaceCheckpoints")
-start_zone = NodePath("../StartZone")
 road_navmesh = ExtResource("68_v3d8a")
-
-[node name="DriveToStartRunner" type="Node" parent="Layout/Races/Spillway/TimeAttack" unique_id=108615656]
-script = ExtResource("42_v3d8a")
 
 [node name="SequentialTaskRunner" type="Node" parent="Layout/Races/Spillway/TimeAttack" unique_id=2036644193]
 script = ExtResource("44_leng6")
@@ -9038,17 +9030,13 @@ script = ExtResource("49_qvutl")
 total_laps = 1
 objective_key = "STUNT_RACE_OBJECTIVE"
 
-[node name="TimeAttack" type="Node3D" parent="Layout/Races/BayBridge" unique_id=1074743633 node_paths=PackedStringArray("props", "spawn", "checkpoints", "start_zone")]
+[node name="TimeAttack" type="Node3D" parent="Layout/Races/BayBridge" unique_id=1074743633 node_paths=PackedStringArray("props", "spawn", "checkpoints")]
 script = ExtResource("30_wiynk")
 definition = SubResource("Resource_xmfcv")
 props = [NodePath("../Props/EventProps")]
 spawn = NodePath("../Spawns/EventSpawns")
 checkpoints = NodePath("../Checkpoints/RaceCheckpoints")
-start_zone = NodePath("../StartZone")
 road_navmesh = ExtResource("70_leng6")
-
-[node name="DriveToStartRunner" type="Node" parent="Layout/Races/BayBridge/TimeAttack" unique_id=784514487]
-script = ExtResource("42_v3d8a")
 
 [node name="SequentialTaskRunner" type="Node" parent="Layout/Races/BayBridge/TimeAttack" unique_id=681663044]
 script = ExtResource("44_leng6")
@@ -9264,17 +9252,13 @@ script = ExtResource("49_qvutl")
 total_laps = 1
 objective_key = "STUNT_RACE_OBJECTIVE"
 
-[node name="TimeAttack" type="Node3D" parent="Layout/Races/CliffRoad" unique_id=1748749222 node_paths=PackedStringArray("props", "spawn", "checkpoints", "start_zone")]
+[node name="TimeAttack" type="Node3D" parent="Layout/Races/CliffRoad" unique_id=1748749222 node_paths=PackedStringArray("props", "spawn", "checkpoints")]
 script = ExtResource("30_wiynk")
 definition = SubResource("Resource_m7i43")
 props = [NodePath("../Props/EventProps")]
 spawn = NodePath("../Spawns/EventSpawns")
 checkpoints = NodePath("../Checkpoints/RaceCheckpoints")
-start_zone = NodePath("../StartZone")
 road_navmesh = ExtResource("72_ibd6t")
-
-[node name="DriveToStartRunner" type="Node" parent="Layout/Races/CliffRoad/TimeAttack" unique_id=1020460144]
-script = ExtResource("42_v3d8a")
 
 [node name="SequentialTaskRunner" type="Node" parent="Layout/Races/CliffRoad/TimeAttack" unique_id=224338287]
 script = ExtResource("44_leng6")
@@ -9377,20 +9361,13 @@ width = 36.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, -1.1399999, 83)
 width = 36.0
 
-[node name="StartZone" parent="Layout/Races/CanalLoop" unique_id=921007696 instance=ExtResource("28_nkpin")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, -0.34000015, -13)
-
-[node name="TimeAttack" type="Node3D" parent="Layout/Races/CanalLoop" unique_id=2087231703 node_paths=PackedStringArray("props", "spawn", "checkpoints", "start_zone")]
+[node name="TimeAttack" type="Node3D" parent="Layout/Races/CanalLoop" unique_id=2087231703 node_paths=PackedStringArray("props", "spawn", "checkpoints")]
 script = ExtResource("30_wiynk")
 definition = SubResource("Resource_w5opi")
 props = [NodePath("../Props/EventProps")]
 spawn = NodePath("../Spawns/EventSpawns")
 checkpoints = NodePath("../Checkpoints/RaceCheckpoints")
-start_zone = NodePath("../StartZone")
 road_navmesh = ExtResource("73_df0dk")
-
-[node name="DriveToStartRunner" type="Node" parent="Layout/Races/CanalLoop/TimeAttack" unique_id=1226007680]
-script = ExtResource("42_v3d8a")
 
 [node name="SequentialTaskRunner" type="Node" parent="Layout/Races/CanalLoop/TimeAttack" unique_id=222585423]
 script = ExtResource("44_leng6")
@@ -9501,17 +9478,13 @@ duration_sec = 3.0
 script = ExtResource("49_qvutl")
 total_laps = 2
 
-[node name="TimeAttack" type="Node3D" parent="Layout/Races/IslandTrack" unique_id=952145036 node_paths=PackedStringArray("props", "spawn", "checkpoints", "start_zone")]
+[node name="TimeAttack" type="Node3D" parent="Layout/Races/IslandTrack" unique_id=952145036 node_paths=PackedStringArray("props", "spawn", "checkpoints")]
 script = ExtResource("30_wiynk")
 definition = SubResource("Resource_vicqw")
 props = [NodePath("../Props/EventProps")]
 spawn = NodePath("../Spawns/EventSpawns")
 checkpoints = NodePath("../Checkpoints/RaceCheckpoints")
-start_zone = NodePath("../StartZone")
 road_navmesh = ExtResource("75_qvutl")
-
-[node name="DriveToStartRunner" type="Node" parent="Layout/Races/IslandTrack/TimeAttack" unique_id=75416718]
-script = ExtResource("42_v3d8a")
 
 [node name="SequentialTaskRunner" type="Node" parent="Layout/Races/IslandTrack/TimeAttack" unique_id=1645147156]
 script = ExtResource("44_leng6")

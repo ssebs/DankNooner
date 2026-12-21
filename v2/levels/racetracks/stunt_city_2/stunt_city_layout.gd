@@ -208,7 +208,8 @@ func _build_race(races: Node3D, gas_stations: Node3D, race: Dictionary):
 					circle,
 					"TimeAttack",
 					_definition(name_key, "EVENT_TIME_ATTACK_RUN_DESC", GameModeType.Kind.TIME_ATTACK),
-					links
+					# No drive to the start: the grid spawn puts riders on the line
+					[event_props, grid, route, null]
 				)
 				_add_race_runners(time_attack, false, true, 1, "TIME_ATTACK_RUN_OBJECTIVE")
 			"trick_battle":
@@ -252,10 +253,10 @@ func _add_pickups(event: GameModeEvent, entries: Array, origin: Vector3):
 
 
 ## Same runner tree as the hand-authored race / time attack events in stunt_city.tscn.
-func _add_race_runners(event: GameModeEvent, fuel_up: bool, endless: bool, laps: int, objective_key: String):
-	var drive_to_start := _add_node(event, DriveToStartRunner.new(), "DriveToStartRunner")
-	if fuel_up:
-		_add_node(drive_to_start, FuelUpTask.new(), "FuelUpTask")
+func _add_race_runners(event: GameModeEvent, drive_to_start: bool, endless: bool, laps: int, objective_key: String):
+	if drive_to_start:
+		var runner := _add_node(event, DriveToStartRunner.new(), "DriveToStartRunner")
+		_add_node(runner, FuelUpTask.new(), "FuelUpTask")
 	var race_task := RaceTask.new()
 	race_task.total_laps = laps
 	race_task.endless = endless

@@ -2147,17 +2147,13 @@ total_laps = 1
 objective_key = "STUNT_RACE_OBJECTIVE"
 respawn_in_place = true
 
-[node name="TimeAttack" type="Node3D" parent="EventStartCircle1" unique_id=1860006243 node_paths=PackedStringArray("props", "spawn", "checkpoints", "start_zone")]
+[node name="TimeAttack" type="Node3D" parent="EventStartCircle1" unique_id=1860006243 node_paths=PackedStringArray("props", "spawn", "checkpoints")]
 script = ExtResource("mig_event")
 definition = SubResource("Resource_timeattack")
 props = [NodePath("../Props/RaceProps")]
 spawn = NodePath("../Spawns/RaceSpawns")
 checkpoints = NodePath("../Checkpoints/RaceCheckpoints")
-start_zone = NodePath("../StartZone")
 road_navmesh = ExtResource("35_tyo5y")
-
-[node name="DriveToStartRunner" type="Node" parent="EventStartCircle1/TimeAttack" unique_id=910911953]
-script = ExtResource("drive_to_start_runner")
 
 [node name="SequentialTaskRunner" type="Node" parent="EventStartCircle1/TimeAttack" unique_id=518598388]
 script = ExtResource("20_grj8g")

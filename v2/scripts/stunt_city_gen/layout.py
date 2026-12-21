@@ -965,6 +965,8 @@ def export_race(rc):
                grid=xform(line[0], at(0)[1], yaw_z((-d0[0], -d0[1]))),
                start_zone=xform(line[2], at(2)[1], 0),
                checkpoints=[], ramps=[], rails=[], pickups=[])
+    if out["events"] == ["time_attack"]:
+        del out["start_zone"]  # time attacks start on the grid, so nothing drives to it
     for k in gates:
         d = dir_at(line, k)
         out["checkpoints"].append(dict(xform(line[k], at(k)[1], yaw_z((-d[0], -d[1]))), width=GATE_WIDTH))
