@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.1.9 - 2026-12-20
+
+- fix tutorial "now land it" pink text not obvious enough  #53
+- fix time attack race 1 shouldnt make you drive there first #46
+- allow peeps to try again to refuel during prerace
+- fix Disable button when doing fuel up tutorial #176
+- Tutorial red wall should make you crash #173
+- fix tutorial shouldnt do progression #54
+- fix Tutorial: move clutch-up step before hold balance point #174
+- fix Leaning while locking in a clutch up cancels it #177
+- fix hovering locked item in customize menu #625
+- fix selecting horn while scrolled down in the list moves it and its hard to tell you clicked #14
+- new tasks
+
 ## v0.1.8 - 2026-12-10
 
 - stunt city new looking better
