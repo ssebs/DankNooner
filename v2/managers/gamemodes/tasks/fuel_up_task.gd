@@ -4,6 +4,7 @@
 ## second. Ending it sets their boost to the fill and moves them on, without waiting for the others.
 ##
 ## Place first in the DriveToStartRunner, so each rider heads to the start as soon as they're done.
+## Driving back into their pump's circle before reaching the start runs it again.
 ## Needs gas_station set on the parent EventStartCircle, with a pump per rider.
 class_name FuelUpTask extends GameModeTask
 
@@ -17,6 +18,8 @@ var tour_manager: TourManager
 var _minigame: FuelUpMinigame
 ## Shown station, kept so reset() can hide it once the runner has let go of this task.
 var _station: Node3D
+## Server: pumps whose circle sends their rider back here, kept so reset() can disconnect them.
+var _watched_pumps: Array[FuelUpMinigame] = []
 
 
 func on_enter(player: PlayerEntity, state: Dictionary) -> void:
@@ -27,7 +30,11 @@ func on_enter(player: PlayerEntity, state: Dictionary) -> void:
 	_rpc_set_station_active.rpc(true)
 	# Before the teleport: the pump starts its session on the rider's respawn.
 	_rpc_begin.rpc_id(peer_id, pump_idx)
-	var spot := _get_pumps()[pump_idx].bike_spot
+	var pump := _get_pumps()[pump_idx]
+	if pump not in _watched_pumps:
+		pump.entered_activity.connect(_on_pump_entered)
+		_watched_pumps.append(pump)
+	var spot := pump.bike_spot
 	runner.spawn_manager.respawn_player_in_place.rpc(
 		peer_id, spot.global_position, spot.global_basis
 	)
@@ -48,12 +55,32 @@ func on_exit(player: PlayerEntity, _state: Dictionary) -> void:
 
 ## Every peer, when the event ends: drops a pump still running (host cancelled mid-fill).
 func reset():
+	for pump in _watched_pumps:
+		pump.entered_activity.disconnect(_on_pump_entered)
+	_watched_pumps.clear()
 	if _minigame != null:
 		_minigame.finished.disconnect(_on_minigame_finished)
 		_minigame.end()
 		_minigame = null
 	if _station != null:
 		_set_station_active(false)
+
+
+## Server: a rider who ended early (or wants more) drives back into their pump's circle.
+func _on_pump_entered(peer_id: int, pump: FreeRoamActivity):
+	# The drive runner stopped once the race began; late joiners aren't in it — skip is intentional.
+	if runner == null or !runner.player_states.has(peer_id):
+		return
+	var current: GameModeTask = runner.get_current_task(peer_id)
+	# Still fueling, or already waiting at the start.
+	if current == self or current == null:
+		return
+	# A sliding wreck isn't driving back; its crash respawn would also pull it off the pump.
+	if runner.spawn_manager.get_player_by_peer_id(peer_id).is_crashed:
+		return
+	if _get_pumps().find(pump) != runner.player_states.keys().find(peer_id):
+		return
+	runner.rewind_to(peer_id, self)
 
 
 func _get_pumps() -> Array[FuelUpMinigame]:

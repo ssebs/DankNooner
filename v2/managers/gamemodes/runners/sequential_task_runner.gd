@@ -114,6 +114,16 @@ func skip_to_next_tour(peer_id: int) -> void:
 			return
 
 
+## Sends the peer back to an earlier step, e.g. FuelUpTask when they drive back to their pump.
+func rewind_to(peer_id: int, task: GameModeTask) -> void:
+	var state := player_states[peer_id]
+	var player := spawn_manager.get_player_by_peer_id(peer_id)
+	tasks[state.current_index].on_exit(player, state.lesson_state)
+	# _advance_player steps onto `task`, clearing the scratchpad like any other advance.
+	state.current_index = tasks.find(task) - 1
+	_advance_player(peer_id, state)
+
+
 #endregion
 
 #region Per-peer walk
