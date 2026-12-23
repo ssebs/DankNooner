@@ -631,6 +631,11 @@ Shared by both NPC managers, implemented on `NPCRiderEntity`. NPCs use a plain `
 - Have an in-world garage like LS Customs
 - Pause menu btn teleports you to the garage
 
+### Trailer Shots
+
+Dev tool for staging marketing stunts in real levels, outside the game loop. See
+[TrailerShots.md](./TrailerShots.md)
+
 ## Multiplayer Networking Architecture
 
 ### Authority Model: Client-Predicted, Server-Authoritative

@@ -1,0 +1,22 @@
+[gd_resource type="AnimationLibrary" format=3]
+
+[sub_resource type="Animation" id="Animation_fist_pump"]
+resource_name = "fist_pump"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("IKTargets/LeftHandTarget:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.5, 0.7, 0.9, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0.15, 0.75, -0.15), Vector3(0.15, 0.5, -0.15), Vector3(0.15, 0.75, -0.15), Vector3(0.15, 0.5, -0.15), Vector3(0, 0, 0)]
+}
+
+[resource]
+_data = {
+&"fist_pump": SubResource("Animation_fist_pump")
+}

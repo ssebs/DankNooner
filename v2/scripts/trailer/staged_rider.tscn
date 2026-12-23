@@ -7,6 +7,12 @@
 [ext_resource type="Resource" path="res://resources/bikes/skins/sport_default_skin_definition.tres" id="5_bike"]
 [ext_resource type="Resource" path="res://resources/bikes/mods/color_mods/black_blue_color.tres" id="6_colors"]
 [ext_resource type="Resource" path="res://resources/player/skins/squid_default_skin_definition.tres" id="7_char"]
+[ext_resource type="PackedScene" path="res://levels/assets/props/shotgun_sawed_offglb.glb" id="8_gun"]
+[ext_resource type="PackedScene" path="res://entities/vfx/exhaust_flame_particles.tscn" id="9_flame"]
+[ext_resource type="Script" path="res://entities/vfx/shotgun_tracers.gd" id="10_tracers"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gun"]
+size = Vector3(3, 14, 2)
 
 [node name="StagedRider" type="Node3D"]
 script = ExtResource("1_staged")
@@ -24,3 +30,22 @@ cast_shadow = 0
 material_override = ExtResource("4_neon")
 script = ExtResource("3_trail")
 bike_skin = NodePath("../RiderVisual/BikeSkin")
+
+[node name="Shotgun" parent="RiderVisual/IKTargets" instance=ExtResource("8_gun")]
+transform = Transform3D(-5.463923e-09, 0, -0.21539763, 0, 0.14319643, 0, 0.12499999, 0, -9.415329e-09, 0.43661237, 1.1000001, 6.5926656e-08)
+visible = false
+
+[node name="ShotgunFlameParticle" parent="RiderVisual/IKTargets/Shotgun" instance=ExtResource("9_flame")]
+transform = Transform3D(9, 7.5730604e-28, -3.4106053e-14, 0, 1.5, 2.131627e-14, 2.5579538e-13, -2.6645337e-14, 1.2, 3.8689702, 0.41110802, 0.13644364)
+
+[node name="ShotgunSpread" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 1.056441, 8)
+visible = false
+shape = SubResource("BoxShape3D_gun")
+disabled = true
+
+[node name="ShotgunTracers" type="Node3D" parent="RiderVisual/IKTargets/Shotgun" node_paths=PackedStringArray("hitbox")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8689702, 0.41110802, 0.13644364)
+script = ExtResource("10_tracers")
+hitbox = NodePath("../../../../ShotgunSpread")

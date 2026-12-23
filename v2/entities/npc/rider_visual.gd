@@ -188,6 +188,12 @@ func end_trick(trick: TrickController.Trick) -> void:
 	_tricks.end(trick)
 
 
+## Any anim by itself, e.g. a trailer-only trick that TrickController doesn't know. Tracks add onto
+## the rest pose as deltas from their t=0 key.
+func play_anim(anim: Animation) -> void:
+	_anim_runner.play(anim, 1.0, false)
+
+
 ## Advance trick anims. The owner calls it per frame while tricks can play.
 func update_tricks(delta: float) -> void:
 	_update_shotgun_anim()

@@ -15,7 +15,8 @@ over adding.
   - [PlayerController](./docs/systems/PlayerController.md), [AnimationController](./docs/systems/AnimationController.md),
     [ComboAndBoost](./docs/systems/ComboAndBoost.md), [Economy](./docs/systems/Economy.md),
     [GamemodeSystem](./docs/systems/GamemodeSystem.md), [LobbyGameFlowMP](./docs/systems/LobbyGameFlowMP.md),
-    [Skins](./docs/systems/Skins.md), [AudioMiddleware](./docs/systems/AudioMiddleware.md)
+    [Skins](./docs/systems/Skins.md), [AudioMiddleware](./docs/systems/AudioMiddleware.md),
+    [TrailerShots](./docs/systems/TrailerShots.md)
 - Docs and issues are often stale: verify claims against the code before acting on them.
 - `road_demos/` is third-party addon code. Exclude it from audits, refactors and docs.
 - Layout: `main_game.tscn` (root, composes managers), `managers/` (`network/`, `gamemodes/`),

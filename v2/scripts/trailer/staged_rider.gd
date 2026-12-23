@@ -1,6 +1,6 @@
 extends Node3D
-## A bike and rider for staged trailer shots: no physics, netcode or AI. An AnimationPlayer keys
-## position / rotation (+Z is forward) and `boosting`; start_trick / end_trick are method keys.
+## A bike and rider for staged trailer shots: no physics (bar crash()), netcode or AI. An AnimationPlayer keys
+## position / rotation (+Z is forward) and `boosting`; the public funcs below are method keys.
 ## Skins and rider poses only show when the shot runs.
 ##
 ## Edit a shot in shot_stunt_city.tscn: Stunt/AnimationPlayer, "shot". Keys save to
@@ -13,8 +13,12 @@ extends Node3D
 @export var character_definition: CharacterSkinDefinition
 @export var boosting: bool = false
 
+## Trailer-only rider anims, for tricks the game doesn't have.
+const TRAILER_ANIMS: AnimationLibrary = preload("res://scripts/trailer/trailer_rider_anims.tres")
+
 @onready var _rider: RiderVisual = %RiderVisual
 @onready var _boost_trail: BoostTrail = %BoostTrail
+@onready var _shotgun_tracers: ShotgunTracers = %ShotgunTracers
 @onready var _prev_pos: Vector3 = global_position
 
 
@@ -46,3 +50,33 @@ func start_trick(trick: String) -> void:
 ## Only tricks that hold their pose (HIGH_CHAIR, T_POSE, ...) need ending.
 func end_trick(trick: String) -> void:
 	_rider.end_trick(TrickController.str_to_trick(trick))
+
+
+## Plays a rider anim once by name, from TRAILER_ANIMS or else the game's library (TrickAnimator).
+func play_anim(anim_name: String) -> void:
+	if TRAILER_ANIMS.has_animation(anim_name):
+		_rider.play_anim(TRAILER_ANIMS.get_animation(anim_name))
+	else:
+		_rider.play_anim(TrickAnimator.load_anim(anim_name))
+
+
+## Key it at least 0.3s before fire_shotgun, which puts the gun away again.
+func draw_shotgun() -> void:
+	_rider.shotgun_held = true
+
+
+## Cosmetic: key crash() on the target just after, once the tracers reach it. `target` is relative to
+## this rider, e.g. "../Pack2".
+func fire_shotgun(target: NodePath) -> void:
+	_rider.play_shotgun_fire()
+	_shotgun_tracers.fire(true, (get_node(target) as Node3D).global_position)
+
+
+## Ragdolls the rider at `launch_velocity` (m/s, world space). Key the riderless bike's fall yourself.
+## Lasts until the shot ends.
+func crash(launch_velocity: Vector3) -> void:
+	set_process(false)
+	_boost_trail.emitting = false
+	_rider.stop_tricks()
+	_rider.character_skin.disable_ik()
+	_rider.character_skin.start_ragdoll(launch_velocity)
