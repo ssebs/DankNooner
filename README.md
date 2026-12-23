@@ -95,6 +95,9 @@ Planning ([v2/docs/planning/](./v2/docs/planning/)):
 
 ## Media
 
+V2 stuff:
+![flip_to_smith.gif](img/flip_to_smith.gif)
+
 V1 player controller demo:
 
 [![Gameplay Demo (moto-player-controller)](https://img.youtube.com/vi/zCvxL6z0aGQ/hqdefault.jpg)](https://youtu.be/zCvxL6z0aGQ)
