@@ -3,15 +3,11 @@
 
 [![.github/workflows/build.yml](https://github.com/ssebs/DankNooner/actions/workflows/build.yml/badge.svg)](https://github.com/ssebs/DankNooner/actions/workflows/build.yml) [![GitHub Release](https://img.shields.io/github/v/release/ssebs/DankNooner?sort=semver&display_name=release)](https://github.com/ssebs/DankNooner/releases)
 
-**An open-world motorcycle game about doing every stupid thing you'd never try in real life.**
+**Free-to-play motorcycle stunt racing that rides like a real bike**
 
-Realistic controls meet arcade tricks: progressive braking, balance point wheelies, ragdoll crashes, and more. Weave through traffic doing 12'oclock wheelies, do FMX tricks off ramps, race friends online, and upgrade your bikes to show them off.
+Clutch, balance, brakes and all. Then backflip past your friends, bat them off their bikes, and spend your winnings on new rides across an open-world island. Your mom would hate it.
 
-![gameplay gif from v2.0.66](img/dank-nooner-v66.webp)
-
-## Play
-
-> Best played with a controller! But Keyboard + Mouse works too
+![gameplay gif](img/wheelie_crash_demo.webp)
 
 - **Steam:** [Dank Nooner on Steam](https://store.steampowered.com/app/5416370/Dank_Nooner/)
 - **Discord:** [discord.gg/HCe4XcCFw3](https://discord.gg/HCe4XcCFw3)
@@ -57,7 +53,7 @@ V1 was a single-mechanic POC: hold a wheelie as long as you can without flipping
 | Phase | Status      | Notes                                                                                                                                        |
 | ----- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | V1    | Complete    | Wheelie balance POC on itch + standalone player controller ([v1.0](https://github.com/ssebs/moto-player-controller-godot/releases/tag/v1.0)) |
-| V2    | In progress | Multiplayer open-world rewrite. Track work on the [GitHub project](https://github.com/users/ssebs/projects/1/views/6) |
+| V2    | In progress | Multiplayer open-world rewrite. Track work on the [GitHub project](https://github.com/users/ssebs/projects/1/views/6)                        |
 | V3    | Planned     | Story mode, quests, full polish                                                                                                              |
 
 Source for each version lives in [v1/](./v1/) and [v2/](./v2/).
