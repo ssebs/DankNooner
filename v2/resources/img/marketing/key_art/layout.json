@@ -1,0 +1,2295 @@
+{
+	"formats": [
+		{
+			"h": 430,
+			"layers": [
+				{
+					"file": "background.png",
+					"group": "",
+					"h": 644,
+					"name": "background",
+					"visible": true,
+					"w": 1288,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "background_simple.png",
+					"group": "",
+					"h": 644,
+					"name": "background_simple",
+					"visible": false,
+					"w": 1288,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "vignette.png",
+					"group": "",
+					"h": 430,
+					"name": "vignette",
+					"visible": true,
+					"w": 920,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "halo.png",
+					"group": "",
+					"h": 490,
+					"name": "halo",
+					"visible": true,
+					"w": 490,
+					"x": 436,
+					"y": -22
+				},
+				{
+					"file": "glow_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 409,
+					"name": "glow_high_chair_front_left",
+					"visible": true,
+					"w": 409,
+					"x": 477,
+					"y": 19
+				},
+				{
+					"file": "rider_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 409,
+					"name": "rider_high_chair_front_left",
+					"visible": true,
+					"w": 409,
+					"x": 477,
+					"y": 19
+				},
+				{
+					"file": "glow_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 409,
+					"name": "glow_high_chair_front_right",
+					"visible": false,
+					"w": 409,
+					"x": 477,
+					"y": 19
+				},
+				{
+					"file": "rider_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 409,
+					"name": "rider_high_chair_front_right",
+					"visible": false,
+					"w": 409,
+					"x": 477,
+					"y": 19
+				},
+				{
+					"file": "glow_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 409,
+					"name": "glow_high_chair_side",
+					"visible": false,
+					"w": 409,
+					"x": 477,
+					"y": 19
+				},
+				{
+					"file": "rider_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 409,
+					"name": "rider_high_chair_side",
+					"visible": false,
+					"w": 409,
+					"x": 477,
+					"y": 19
+				},
+				{
+					"file": "glow_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 409,
+					"name": "glow_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 409,
+					"x": 477,
+					"y": 19
+				},
+				{
+					"file": "rider_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 409,
+					"name": "rider_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 409,
+					"x": 477,
+					"y": 19
+				},
+				{
+					"file": "glow_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 409,
+					"name": "glow_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 409,
+					"x": 477,
+					"y": 19
+				},
+				{
+					"file": "rider_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 409,
+					"name": "rider_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 409,
+					"x": 477,
+					"y": 19
+				},
+				{
+					"file": "glow_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 409,
+					"name": "glow_wheelie_sitting_side",
+					"visible": false,
+					"w": 409,
+					"x": 477,
+					"y": 19
+				},
+				{
+					"file": "rider_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 409,
+					"name": "rider_wheelie_sitting_side",
+					"visible": false,
+					"w": 409,
+					"x": 477,
+					"y": 19
+				},
+				{
+					"file": "logo.png",
+					"group": "",
+					"h": 119,
+					"name": "logo",
+					"visible": true,
+					"w": 478,
+					"x": 37,
+					"y": 48
+				}
+			],
+			"name": "store_capsule_header",
+			"w": 920
+		},
+		{
+			"h": 174,
+			"layers": [
+				{
+					"file": "background.png",
+					"group": "",
+					"h": 323,
+					"name": "background",
+					"visible": true,
+					"w": 647,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "background_simple.png",
+					"group": "",
+					"h": 323,
+					"name": "background_simple",
+					"visible": false,
+					"w": 647,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "vignette.png",
+					"group": "",
+					"h": 174,
+					"name": "vignette",
+					"visible": true,
+					"w": 462,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "halo.png",
+					"group": "",
+					"h": 230,
+					"name": "halo",
+					"visible": true,
+					"w": 230,
+					"x": 278,
+					"y": -28
+				},
+				{
+					"file": "glow_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 191,
+					"name": "glow_high_chair_front_left",
+					"visible": true,
+					"w": 191,
+					"x": 297,
+					"y": -9
+				},
+				{
+					"file": "rider_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 191,
+					"name": "rider_high_chair_front_left",
+					"visible": true,
+					"w": 191,
+					"x": 297,
+					"y": -9
+				},
+				{
+					"file": "glow_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 191,
+					"name": "glow_high_chair_front_right",
+					"visible": false,
+					"w": 191,
+					"x": 297,
+					"y": -9
+				},
+				{
+					"file": "rider_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 191,
+					"name": "rider_high_chair_front_right",
+					"visible": false,
+					"w": 191,
+					"x": 297,
+					"y": -9
+				},
+				{
+					"file": "glow_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 191,
+					"name": "glow_high_chair_side",
+					"visible": false,
+					"w": 191,
+					"x": 297,
+					"y": -9
+				},
+				{
+					"file": "rider_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 191,
+					"name": "rider_high_chair_side",
+					"visible": false,
+					"w": 191,
+					"x": 297,
+					"y": -9
+				},
+				{
+					"file": "glow_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 191,
+					"name": "glow_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 191,
+					"x": 297,
+					"y": -9
+				},
+				{
+					"file": "rider_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 191,
+					"name": "rider_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 191,
+					"x": 297,
+					"y": -9
+				},
+				{
+					"file": "glow_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 191,
+					"name": "glow_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 191,
+					"x": 297,
+					"y": -9
+				},
+				{
+					"file": "rider_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 191,
+					"name": "rider_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 191,
+					"x": 297,
+					"y": -9
+				},
+				{
+					"file": "glow_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 191,
+					"name": "glow_wheelie_sitting_side",
+					"visible": false,
+					"w": 191,
+					"x": 297,
+					"y": -9
+				},
+				{
+					"file": "rider_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 191,
+					"name": "rider_wheelie_sitting_side",
+					"visible": false,
+					"w": 191,
+					"x": 297,
+					"y": -9
+				},
+				{
+					"file": "logo.png",
+					"group": "",
+					"h": 78,
+					"name": "logo",
+					"visible": true,
+					"w": 314,
+					"x": 9,
+					"y": 48
+				}
+			],
+			"name": "store_capsule_small",
+			"w": 462
+		},
+		{
+			"h": 706,
+			"layers": [
+				{
+					"file": "background.png",
+					"group": "",
+					"h": 988,
+					"name": "background",
+					"visible": true,
+					"w": 1977,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "background_simple.png",
+					"group": "",
+					"h": 988,
+					"name": "background_simple",
+					"visible": false,
+					"w": 1977,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "vignette.png",
+					"group": "",
+					"h": 706,
+					"name": "vignette",
+					"visible": true,
+					"w": 1232,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "halo.png",
+					"group": "",
+					"h": 805,
+					"name": "halo",
+					"visible": true,
+					"w": 805,
+					"x": 509,
+					"y": -35
+				},
+				{
+					"file": "glow_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 671,
+					"name": "glow_high_chair_front_left",
+					"visible": true,
+					"w": 671,
+					"x": 576,
+					"y": 32
+				},
+				{
+					"file": "rider_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 671,
+					"name": "rider_high_chair_front_left",
+					"visible": true,
+					"w": 671,
+					"x": 576,
+					"y": 32
+				},
+				{
+					"file": "glow_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 671,
+					"name": "glow_high_chair_front_right",
+					"visible": false,
+					"w": 671,
+					"x": 576,
+					"y": 32
+				},
+				{
+					"file": "rider_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 671,
+					"name": "rider_high_chair_front_right",
+					"visible": false,
+					"w": 671,
+					"x": 576,
+					"y": 32
+				},
+				{
+					"file": "glow_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 671,
+					"name": "glow_high_chair_side",
+					"visible": false,
+					"w": 671,
+					"x": 576,
+					"y": 32
+				},
+				{
+					"file": "rider_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 671,
+					"name": "rider_high_chair_side",
+					"visible": false,
+					"w": 671,
+					"x": 576,
+					"y": 32
+				},
+				{
+					"file": "glow_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 671,
+					"name": "glow_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 671,
+					"x": 576,
+					"y": 32
+				},
+				{
+					"file": "rider_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 671,
+					"name": "rider_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 671,
+					"x": 576,
+					"y": 32
+				},
+				{
+					"file": "glow_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 671,
+					"name": "glow_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 671,
+					"x": 576,
+					"y": 32
+				},
+				{
+					"file": "rider_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 671,
+					"name": "rider_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 671,
+					"x": 576,
+					"y": 32
+				},
+				{
+					"file": "glow_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 671,
+					"name": "glow_wheelie_sitting_side",
+					"visible": false,
+					"w": 671,
+					"x": 576,
+					"y": 32
+				},
+				{
+					"file": "rider_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 671,
+					"name": "rider_wheelie_sitting_side",
+					"visible": false,
+					"w": 671,
+					"x": 576,
+					"y": 32
+				},
+				{
+					"file": "logo.png",
+					"group": "",
+					"h": 160,
+					"name": "logo",
+					"visible": true,
+					"w": 641,
+					"x": 49,
+					"y": 97
+				}
+			],
+			"name": "store_capsule_main",
+			"w": 1232
+		},
+		{
+			"h": 896,
+			"layers": [
+				{
+					"file": "background.png",
+					"group": "",
+					"h": 1254,
+					"name": "background",
+					"visible": true,
+					"w": 2509,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "background_simple.png",
+					"group": "",
+					"h": 1254,
+					"name": "background_simple",
+					"visible": false,
+					"w": 2509,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "vignette.png",
+					"group": "",
+					"h": 896,
+					"name": "vignette",
+					"visible": true,
+					"w": 748,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "halo.png",
+					"group": "",
+					"h": 731,
+					"name": "halo",
+					"visible": true,
+					"w": 731,
+					"x": 8,
+					"y": 199
+				},
+				{
+					"file": "glow_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 609,
+					"name": "glow_high_chair_front_left",
+					"visible": true,
+					"w": 609,
+					"x": 69,
+					"y": 260
+				},
+				{
+					"file": "rider_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 609,
+					"name": "rider_high_chair_front_left",
+					"visible": true,
+					"w": 609,
+					"x": 69,
+					"y": 260
+				},
+				{
+					"file": "glow_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 609,
+					"name": "glow_high_chair_front_right",
+					"visible": false,
+					"w": 609,
+					"x": 69,
+					"y": 260
+				},
+				{
+					"file": "rider_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 609,
+					"name": "rider_high_chair_front_right",
+					"visible": false,
+					"w": 609,
+					"x": 69,
+					"y": 260
+				},
+				{
+					"file": "glow_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 609,
+					"name": "glow_high_chair_side",
+					"visible": false,
+					"w": 609,
+					"x": 69,
+					"y": 260
+				},
+				{
+					"file": "rider_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 609,
+					"name": "rider_high_chair_side",
+					"visible": false,
+					"w": 609,
+					"x": 69,
+					"y": 260
+				},
+				{
+					"file": "glow_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 609,
+					"name": "glow_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 609,
+					"x": 69,
+					"y": 260
+				},
+				{
+					"file": "rider_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 609,
+					"name": "rider_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 609,
+					"x": 69,
+					"y": 260
+				},
+				{
+					"file": "glow_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 609,
+					"name": "glow_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 609,
+					"x": 69,
+					"y": 260
+				},
+				{
+					"file": "rider_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 609,
+					"name": "rider_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 609,
+					"x": 69,
+					"y": 260
+				},
+				{
+					"file": "glow_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 609,
+					"name": "glow_wheelie_sitting_side",
+					"visible": false,
+					"w": 609,
+					"x": 69,
+					"y": 260
+				},
+				{
+					"file": "rider_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 609,
+					"name": "rider_wheelie_sitting_side",
+					"visible": false,
+					"w": 609,
+					"x": 69,
+					"y": 260
+				},
+				{
+					"file": "logo.png",
+					"group": "",
+					"h": 168,
+					"name": "logo",
+					"visible": true,
+					"w": 673,
+					"x": 37,
+					"y": 60
+				}
+			],
+			"name": "store_capsule_vertical",
+			"w": 748
+		},
+		{
+			"h": 900,
+			"layers": [
+				{
+					"file": "background.png",
+					"group": "",
+					"h": 1260,
+					"name": "background",
+					"visible": true,
+					"w": 2520,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "background_simple.png",
+					"group": "",
+					"h": 1260,
+					"name": "background_simple",
+					"visible": false,
+					"w": 2520,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "vignette.png",
+					"group": "",
+					"h": 900,
+					"name": "vignette",
+					"visible": true,
+					"w": 600,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "halo.png",
+					"group": "",
+					"h": 684,
+					"name": "halo",
+					"visible": true,
+					"w": 684,
+					"x": -42,
+					"y": 225
+				},
+				{
+					"file": "glow_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 570,
+					"name": "glow_high_chair_front_left",
+					"visible": true,
+					"w": 570,
+					"x": 15,
+					"y": 282
+				},
+				{
+					"file": "rider_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 570,
+					"name": "rider_high_chair_front_left",
+					"visible": true,
+					"w": 570,
+					"x": 15,
+					"y": 282
+				},
+				{
+					"file": "glow_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 570,
+					"name": "glow_high_chair_front_right",
+					"visible": false,
+					"w": 570,
+					"x": 15,
+					"y": 282
+				},
+				{
+					"file": "rider_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 570,
+					"name": "rider_high_chair_front_right",
+					"visible": false,
+					"w": 570,
+					"x": 15,
+					"y": 282
+				},
+				{
+					"file": "glow_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 570,
+					"name": "glow_high_chair_side",
+					"visible": false,
+					"w": 570,
+					"x": 15,
+					"y": 282
+				},
+				{
+					"file": "rider_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 570,
+					"name": "rider_high_chair_side",
+					"visible": false,
+					"w": 570,
+					"x": 15,
+					"y": 282
+				},
+				{
+					"file": "glow_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 570,
+					"name": "glow_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 570,
+					"x": 15,
+					"y": 282
+				},
+				{
+					"file": "rider_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 570,
+					"name": "rider_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 570,
+					"x": 15,
+					"y": 282
+				},
+				{
+					"file": "glow_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 570,
+					"name": "glow_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 570,
+					"x": 15,
+					"y": 282
+				},
+				{
+					"file": "rider_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 570,
+					"name": "rider_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 570,
+					"x": 15,
+					"y": 282
+				},
+				{
+					"file": "glow_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 570,
+					"name": "glow_wheelie_sitting_side",
+					"visible": false,
+					"w": 570,
+					"x": 15,
+					"y": 282
+				},
+				{
+					"file": "rider_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 570,
+					"name": "rider_wheelie_sitting_side",
+					"visible": false,
+					"w": 570,
+					"x": 15,
+					"y": 282
+				},
+				{
+					"file": "logo.png",
+					"group": "",
+					"h": 134,
+					"name": "logo",
+					"visible": true,
+					"w": 540,
+					"x": 30,
+					"y": 77
+				}
+			],
+			"name": "library_capsule",
+			"w": 600
+		},
+		{
+			"h": 1240,
+			"layers": [
+				{
+					"file": "background.png",
+					"group": "",
+					"h": 2688,
+					"name": "background",
+					"visible": true,
+					"w": 5376,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "background_simple.png",
+					"group": "",
+					"h": 2688,
+					"name": "background_simple",
+					"visible": false,
+					"w": 5376,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "vignette.png",
+					"group": "",
+					"h": 1240,
+					"name": "vignette",
+					"visible": true,
+					"w": 3840,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "halo.png",
+					"group": "",
+					"h": 1414,
+					"name": "halo",
+					"visible": true,
+					"w": 1414,
+					"x": 1213,
+					"y": -87
+				},
+				{
+					"file": "glow_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 1178,
+					"name": "glow_high_chair_front_left",
+					"visible": true,
+					"w": 1178,
+					"x": 1331,
+					"y": 31
+				},
+				{
+					"file": "rider_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 1178,
+					"name": "rider_high_chair_front_left",
+					"visible": true,
+					"w": 1178,
+					"x": 1331,
+					"y": 31
+				},
+				{
+					"file": "glow_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 1178,
+					"name": "glow_high_chair_front_right",
+					"visible": false,
+					"w": 1178,
+					"x": 1331,
+					"y": 31
+				},
+				{
+					"file": "rider_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 1178,
+					"name": "rider_high_chair_front_right",
+					"visible": false,
+					"w": 1178,
+					"x": 1331,
+					"y": 31
+				},
+				{
+					"file": "glow_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 1178,
+					"name": "glow_high_chair_side",
+					"visible": false,
+					"w": 1178,
+					"x": 1331,
+					"y": 31
+				},
+				{
+					"file": "rider_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 1178,
+					"name": "rider_high_chair_side",
+					"visible": false,
+					"w": 1178,
+					"x": 1331,
+					"y": 31
+				},
+				{
+					"file": "glow_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 1178,
+					"name": "glow_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 1178,
+					"x": 1331,
+					"y": 31
+				},
+				{
+					"file": "rider_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 1178,
+					"name": "rider_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 1178,
+					"x": 1331,
+					"y": 31
+				},
+				{
+					"file": "glow_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 1178,
+					"name": "glow_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 1178,
+					"x": 1331,
+					"y": 31
+				},
+				{
+					"file": "rider_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 1178,
+					"name": "rider_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 1178,
+					"x": 1331,
+					"y": 31
+				},
+				{
+					"file": "glow_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 1178,
+					"name": "glow_wheelie_sitting_side",
+					"visible": false,
+					"w": 1178,
+					"x": 1331,
+					"y": 31
+				},
+				{
+					"file": "rider_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 1178,
+					"name": "rider_wheelie_sitting_side",
+					"visible": false,
+					"w": 1178,
+					"x": 1331,
+					"y": 31
+				}
+			],
+			"name": "library_hero",
+			"w": 3840
+		},
+		{
+			"h": 450,
+			"layers": [
+				{
+					"file": "background.png",
+					"group": "",
+					"h": 630,
+					"name": "background",
+					"visible": true,
+					"w": 1260,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "background_simple.png",
+					"group": "",
+					"h": 630,
+					"name": "background_simple",
+					"visible": false,
+					"w": 1260,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "vignette.png",
+					"group": "",
+					"h": 450,
+					"name": "vignette",
+					"visible": true,
+					"w": 800,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "halo.png",
+					"group": "",
+					"h": 513,
+					"name": "halo",
+					"visible": true,
+					"w": 513,
+					"x": 336,
+					"y": -23
+				},
+				{
+					"file": "glow_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 428,
+					"name": "glow_high_chair_front_left",
+					"visible": true,
+					"w": 428,
+					"x": 378,
+					"y": 20
+				},
+				{
+					"file": "rider_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 428,
+					"name": "rider_high_chair_front_left",
+					"visible": true,
+					"w": 428,
+					"x": 378,
+					"y": 20
+				},
+				{
+					"file": "glow_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 428,
+					"name": "glow_high_chair_front_right",
+					"visible": false,
+					"w": 428,
+					"x": 378,
+					"y": 20
+				},
+				{
+					"file": "rider_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 428,
+					"name": "rider_high_chair_front_right",
+					"visible": false,
+					"w": 428,
+					"x": 378,
+					"y": 20
+				},
+				{
+					"file": "glow_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 428,
+					"name": "glow_high_chair_side",
+					"visible": false,
+					"w": 428,
+					"x": 378,
+					"y": 20
+				},
+				{
+					"file": "rider_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 428,
+					"name": "rider_high_chair_side",
+					"visible": false,
+					"w": 428,
+					"x": 378,
+					"y": 20
+				},
+				{
+					"file": "glow_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 428,
+					"name": "glow_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 428,
+					"x": 378,
+					"y": 20
+				},
+				{
+					"file": "rider_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 428,
+					"name": "rider_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 428,
+					"x": 378,
+					"y": 20
+				},
+				{
+					"file": "glow_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 428,
+					"name": "glow_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 428,
+					"x": 378,
+					"y": 20
+				},
+				{
+					"file": "rider_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 428,
+					"name": "rider_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 428,
+					"x": 378,
+					"y": 20
+				},
+				{
+					"file": "glow_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 428,
+					"name": "glow_wheelie_sitting_side",
+					"visible": false,
+					"w": 428,
+					"x": 378,
+					"y": 20
+				},
+				{
+					"file": "rider_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 428,
+					"name": "rider_wheelie_sitting_side",
+					"visible": false,
+					"w": 428,
+					"x": 378,
+					"y": 20
+				},
+				{
+					"file": "logo.png",
+					"group": "",
+					"h": 104,
+					"name": "logo",
+					"visible": true,
+					"w": 416,
+					"x": 32,
+					"y": 61
+				}
+			],
+			"name": "event_cover",
+			"w": 800
+		},
+		{
+			"h": 622,
+			"layers": [
+				{
+					"file": "background.png",
+					"group": "",
+					"h": 1344,
+					"name": "background",
+					"visible": true,
+					"w": 2688,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "background_simple.png",
+					"group": "",
+					"h": 1344,
+					"name": "background_simple",
+					"visible": false,
+					"w": 2688,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "vignette.png",
+					"group": "",
+					"h": 622,
+					"name": "vignette",
+					"visible": true,
+					"w": 1920,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "halo.png",
+					"group": "",
+					"h": 709,
+					"name": "halo",
+					"visible": true,
+					"w": 709,
+					"x": 1066,
+					"y": -31
+				},
+				{
+					"file": "glow_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 591,
+					"name": "glow_high_chair_front_left",
+					"visible": true,
+					"w": 591,
+					"x": 1125,
+					"y": 28
+				},
+				{
+					"file": "rider_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 591,
+					"name": "rider_high_chair_front_left",
+					"visible": true,
+					"w": 591,
+					"x": 1125,
+					"y": 28
+				},
+				{
+					"file": "glow_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 591,
+					"name": "glow_high_chair_front_right",
+					"visible": false,
+					"w": 591,
+					"x": 1125,
+					"y": 28
+				},
+				{
+					"file": "rider_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 591,
+					"name": "rider_high_chair_front_right",
+					"visible": false,
+					"w": 591,
+					"x": 1125,
+					"y": 28
+				},
+				{
+					"file": "glow_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 591,
+					"name": "glow_high_chair_side",
+					"visible": false,
+					"w": 591,
+					"x": 1125,
+					"y": 28
+				},
+				{
+					"file": "rider_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 591,
+					"name": "rider_high_chair_side",
+					"visible": false,
+					"w": 591,
+					"x": 1125,
+					"y": 28
+				},
+				{
+					"file": "glow_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 591,
+					"name": "glow_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 591,
+					"x": 1125,
+					"y": 28
+				},
+				{
+					"file": "rider_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 591,
+					"name": "rider_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 591,
+					"x": 1125,
+					"y": 28
+				},
+				{
+					"file": "glow_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 591,
+					"name": "glow_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 591,
+					"x": 1125,
+					"y": 28
+				},
+				{
+					"file": "rider_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 591,
+					"name": "rider_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 591,
+					"x": 1125,
+					"y": 28
+				},
+				{
+					"file": "glow_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 591,
+					"name": "glow_wheelie_sitting_side",
+					"visible": false,
+					"w": 591,
+					"x": 1125,
+					"y": 28
+				},
+				{
+					"file": "rider_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 591,
+					"name": "rider_wheelie_sitting_side",
+					"visible": false,
+					"w": 591,
+					"x": 1125,
+					"y": 28
+				},
+				{
+					"file": "logo.png",
+					"group": "",
+					"h": 187,
+					"name": "logo",
+					"visible": true,
+					"w": 749,
+					"x": 201,
+					"y": 62
+				}
+			],
+			"name": "event_header",
+			"w": 1920
+		},
+		{
+			"h": 1080,
+			"layers": [
+				{
+					"file": "background.png",
+					"group": "",
+					"h": 1512,
+					"name": "background",
+					"visible": true,
+					"w": 3024,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "background_simple.png",
+					"group": "",
+					"h": 1512,
+					"name": "background_simple",
+					"visible": false,
+					"w": 3024,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "vignette.png",
+					"group": "",
+					"h": 1080,
+					"name": "vignette",
+					"visible": true,
+					"w": 1920,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "halo.png",
+					"group": "",
+					"h": 1231,
+					"name": "halo",
+					"visible": true,
+					"w": 1231,
+					"x": 805,
+					"y": -54
+				},
+				{
+					"file": "glow_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 1026,
+					"name": "glow_high_chair_front_left",
+					"visible": true,
+					"w": 1026,
+					"x": 908,
+					"y": 49
+				},
+				{
+					"file": "rider_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 1026,
+					"name": "rider_high_chair_front_left",
+					"visible": true,
+					"w": 1026,
+					"x": 908,
+					"y": 49
+				},
+				{
+					"file": "glow_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 1026,
+					"name": "glow_high_chair_front_right",
+					"visible": false,
+					"w": 1026,
+					"x": 908,
+					"y": 49
+				},
+				{
+					"file": "rider_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 1026,
+					"name": "rider_high_chair_front_right",
+					"visible": false,
+					"w": 1026,
+					"x": 908,
+					"y": 49
+				},
+				{
+					"file": "glow_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 1026,
+					"name": "glow_high_chair_side",
+					"visible": false,
+					"w": 1026,
+					"x": 908,
+					"y": 49
+				},
+				{
+					"file": "rider_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 1026,
+					"name": "rider_high_chair_side",
+					"visible": false,
+					"w": 1026,
+					"x": 908,
+					"y": 49
+				},
+				{
+					"file": "glow_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 1026,
+					"name": "glow_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 1026,
+					"x": 908,
+					"y": 49
+				},
+				{
+					"file": "rider_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 1026,
+					"name": "rider_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 1026,
+					"x": 908,
+					"y": 49
+				},
+				{
+					"file": "glow_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 1026,
+					"name": "glow_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 1026,
+					"x": 908,
+					"y": 49
+				},
+				{
+					"file": "rider_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 1026,
+					"name": "rider_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 1026,
+					"x": 908,
+					"y": 49
+				},
+				{
+					"file": "glow_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 1026,
+					"name": "glow_wheelie_sitting_side",
+					"visible": false,
+					"w": 1026,
+					"x": 908,
+					"y": 49
+				},
+				{
+					"file": "rider_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 1026,
+					"name": "rider_wheelie_sitting_side",
+					"visible": false,
+					"w": 1026,
+					"x": 908,
+					"y": 49
+				},
+				{
+					"file": "logo.png",
+					"group": "",
+					"h": 249,
+					"name": "logo",
+					"visible": true,
+					"w": 998,
+					"x": 77,
+					"y": 146
+				}
+			],
+			"name": "social_16x9",
+			"w": 1920
+		},
+		{
+			"h": 1080,
+			"layers": [
+				{
+					"file": "background.png",
+					"group": "",
+					"h": 1512,
+					"name": "background",
+					"visible": true,
+					"w": 3024,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "background_simple.png",
+					"group": "",
+					"h": 1512,
+					"name": "background_simple",
+					"visible": false,
+					"w": 3024,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "vignette.png",
+					"group": "",
+					"h": 1080,
+					"name": "vignette",
+					"visible": true,
+					"w": 1080,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "halo.png",
+					"group": "",
+					"h": 881,
+					"name": "halo",
+					"visible": true,
+					"w": 881,
+					"x": 99,
+					"y": 240
+				},
+				{
+					"file": "glow_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 734,
+					"name": "glow_high_chair_front_left",
+					"visible": true,
+					"w": 734,
+					"x": 173,
+					"y": 313
+				},
+				{
+					"file": "rider_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 734,
+					"name": "rider_high_chair_front_left",
+					"visible": true,
+					"w": 734,
+					"x": 173,
+					"y": 313
+				},
+				{
+					"file": "glow_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 734,
+					"name": "glow_high_chair_front_right",
+					"visible": false,
+					"w": 734,
+					"x": 173,
+					"y": 313
+				},
+				{
+					"file": "rider_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 734,
+					"name": "rider_high_chair_front_right",
+					"visible": false,
+					"w": 734,
+					"x": 173,
+					"y": 313
+				},
+				{
+					"file": "glow_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 734,
+					"name": "glow_high_chair_side",
+					"visible": false,
+					"w": 734,
+					"x": 173,
+					"y": 313
+				},
+				{
+					"file": "rider_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 734,
+					"name": "rider_high_chair_side",
+					"visible": false,
+					"w": 734,
+					"x": 173,
+					"y": 313
+				},
+				{
+					"file": "glow_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 734,
+					"name": "glow_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 734,
+					"x": 173,
+					"y": 313
+				},
+				{
+					"file": "rider_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 734,
+					"name": "rider_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 734,
+					"x": 173,
+					"y": 313
+				},
+				{
+					"file": "glow_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 734,
+					"name": "glow_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 734,
+					"x": 173,
+					"y": 313
+				},
+				{
+					"file": "rider_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 734,
+					"name": "rider_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 734,
+					"x": 173,
+					"y": 313
+				},
+				{
+					"file": "glow_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 734,
+					"name": "glow_wheelie_sitting_side",
+					"visible": false,
+					"w": 734,
+					"x": 173,
+					"y": 313
+				},
+				{
+					"file": "rider_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 734,
+					"name": "rider_wheelie_sitting_side",
+					"visible": false,
+					"w": 734,
+					"x": 173,
+					"y": 313
+				},
+				{
+					"file": "logo.png",
+					"group": "",
+					"h": 242,
+					"name": "logo",
+					"visible": true,
+					"w": 972,
+					"x": 54,
+					"y": 52
+				}
+			],
+			"name": "social_1x1",
+			"w": 1080
+		},
+		{
+			"h": 1350,
+			"layers": [
+				{
+					"file": "background.png",
+					"group": "",
+					"h": 1890,
+					"name": "background",
+					"visible": true,
+					"w": 3780,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "background_simple.png",
+					"group": "",
+					"h": 1890,
+					"name": "background_simple",
+					"visible": false,
+					"w": 3780,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "vignette.png",
+					"group": "",
+					"h": 1350,
+					"name": "vignette",
+					"visible": true,
+					"w": 1080,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "halo.png",
+					"group": "",
+					"h": 1102,
+					"name": "halo",
+					"visible": true,
+					"w": 1102,
+					"x": -11,
+					"y": 300
+				},
+				{
+					"file": "glow_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 918,
+					"name": "glow_high_chair_front_left",
+					"visible": true,
+					"w": 918,
+					"x": 81,
+					"y": 392
+				},
+				{
+					"file": "rider_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 918,
+					"name": "rider_high_chair_front_left",
+					"visible": true,
+					"w": 918,
+					"x": 81,
+					"y": 392
+				},
+				{
+					"file": "glow_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 918,
+					"name": "glow_high_chair_front_right",
+					"visible": false,
+					"w": 918,
+					"x": 81,
+					"y": 392
+				},
+				{
+					"file": "rider_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 918,
+					"name": "rider_high_chair_front_right",
+					"visible": false,
+					"w": 918,
+					"x": 81,
+					"y": 392
+				},
+				{
+					"file": "glow_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 918,
+					"name": "glow_high_chair_side",
+					"visible": false,
+					"w": 918,
+					"x": 81,
+					"y": 392
+				},
+				{
+					"file": "rider_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 918,
+					"name": "rider_high_chair_side",
+					"visible": false,
+					"w": 918,
+					"x": 81,
+					"y": 392
+				},
+				{
+					"file": "glow_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 918,
+					"name": "glow_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 918,
+					"x": 81,
+					"y": 392
+				},
+				{
+					"file": "rider_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 918,
+					"name": "rider_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 918,
+					"x": 81,
+					"y": 392
+				},
+				{
+					"file": "glow_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 918,
+					"name": "glow_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 918,
+					"x": 81,
+					"y": 392
+				},
+				{
+					"file": "rider_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 918,
+					"name": "rider_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 918,
+					"x": 81,
+					"y": 392
+				},
+				{
+					"file": "glow_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 918,
+					"name": "glow_wheelie_sitting_side",
+					"visible": false,
+					"w": 918,
+					"x": 81,
+					"y": 392
+				},
+				{
+					"file": "rider_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 918,
+					"name": "rider_wheelie_sitting_side",
+					"visible": false,
+					"w": 918,
+					"x": 81,
+					"y": 392
+				},
+				{
+					"file": "logo.png",
+					"group": "",
+					"h": 242,
+					"name": "logo",
+					"visible": true,
+					"w": 972,
+					"x": 54,
+					"y": 95
+				}
+			],
+			"name": "social_4x5",
+			"w": 1080
+		},
+		{
+			"h": 1920,
+			"layers": [
+				{
+					"file": "background.png",
+					"group": "",
+					"h": 2688,
+					"name": "background",
+					"visible": true,
+					"w": 5376,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "background_simple.png",
+					"group": "",
+					"h": 2688,
+					"name": "background_simple",
+					"visible": false,
+					"w": 5376,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "vignette.png",
+					"group": "",
+					"h": 1920,
+					"name": "vignette",
+					"visible": true,
+					"w": 1080,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "halo.png",
+					"group": "",
+					"h": 1231,
+					"name": "halo",
+					"visible": true,
+					"w": 1231,
+					"x": -76,
+					"y": 594
+				},
+				{
+					"file": "glow_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 1026,
+					"name": "glow_high_chair_front_left",
+					"visible": true,
+					"w": 1026,
+					"x": 27,
+					"y": 697
+				},
+				{
+					"file": "rider_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 1026,
+					"name": "rider_high_chair_front_left",
+					"visible": true,
+					"w": 1026,
+					"x": 27,
+					"y": 697
+				},
+				{
+					"file": "glow_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 1026,
+					"name": "glow_high_chair_front_right",
+					"visible": false,
+					"w": 1026,
+					"x": 27,
+					"y": 697
+				},
+				{
+					"file": "rider_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 1026,
+					"name": "rider_high_chair_front_right",
+					"visible": false,
+					"w": 1026,
+					"x": 27,
+					"y": 697
+				},
+				{
+					"file": "glow_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 1026,
+					"name": "glow_high_chair_side",
+					"visible": false,
+					"w": 1026,
+					"x": 27,
+					"y": 697
+				},
+				{
+					"file": "rider_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 1026,
+					"name": "rider_high_chair_side",
+					"visible": false,
+					"w": 1026,
+					"x": 27,
+					"y": 697
+				},
+				{
+					"file": "glow_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 1026,
+					"name": "glow_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 1026,
+					"x": 27,
+					"y": 697
+				},
+				{
+					"file": "rider_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 1026,
+					"name": "rider_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 1026,
+					"x": 27,
+					"y": 697
+				},
+				{
+					"file": "glow_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 1026,
+					"name": "glow_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 1026,
+					"x": 27,
+					"y": 697
+				},
+				{
+					"file": "rider_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 1026,
+					"name": "rider_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 1026,
+					"x": 27,
+					"y": 697
+				},
+				{
+					"file": "glow_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 1026,
+					"name": "glow_wheelie_sitting_side",
+					"visible": false,
+					"w": 1026,
+					"x": 27,
+					"y": 697
+				},
+				{
+					"file": "rider_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 1026,
+					"name": "rider_wheelie_sitting_side",
+					"visible": false,
+					"w": 1026,
+					"x": 27,
+					"y": 697
+				},
+				{
+					"file": "logo.png",
+					"group": "",
+					"h": 242,
+					"name": "logo",
+					"visible": true,
+					"w": 972,
+					"x": 54,
+					"y": 186
+				}
+			],
+			"name": "social_9x16",
+			"w": 1080
+		},
+		{
+			"h": 500,
+			"layers": [
+				{
+					"file": "background.png",
+					"group": "",
+					"h": 700,
+					"name": "background",
+					"visible": true,
+					"w": 1400,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "background_simple.png",
+					"group": "",
+					"h": 700,
+					"name": "background_simple",
+					"visible": false,
+					"w": 1400,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "vignette.png",
+					"group": "",
+					"h": 500,
+					"name": "vignette",
+					"visible": true,
+					"w": 630,
+					"x": 0,
+					"y": 0
+				},
+				{
+					"file": "halo.png",
+					"group": "",
+					"h": 408,
+					"name": "halo",
+					"visible": true,
+					"w": 408,
+					"x": 111,
+					"y": 111
+				},
+				{
+					"file": "glow_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 340,
+					"name": "glow_high_chair_front_left",
+					"visible": true,
+					"w": 340,
+					"x": 145,
+					"y": 145
+				},
+				{
+					"file": "rider_high_chair_front_left.png",
+					"group": "high_chair_front_left",
+					"h": 340,
+					"name": "rider_high_chair_front_left",
+					"visible": true,
+					"w": 340,
+					"x": 145,
+					"y": 145
+				},
+				{
+					"file": "glow_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 340,
+					"name": "glow_high_chair_front_right",
+					"visible": false,
+					"w": 340,
+					"x": 145,
+					"y": 145
+				},
+				{
+					"file": "rider_high_chair_front_right.png",
+					"group": "high_chair_front_right",
+					"h": 340,
+					"name": "rider_high_chair_front_right",
+					"visible": false,
+					"w": 340,
+					"x": 145,
+					"y": 145
+				},
+				{
+					"file": "glow_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 340,
+					"name": "glow_high_chair_side",
+					"visible": false,
+					"w": 340,
+					"x": 145,
+					"y": 145
+				},
+				{
+					"file": "rider_high_chair_side.png",
+					"group": "high_chair_side",
+					"h": 340,
+					"name": "rider_high_chair_side",
+					"visible": false,
+					"w": 340,
+					"x": 145,
+					"y": 145
+				},
+				{
+					"file": "glow_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 340,
+					"name": "glow_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 340,
+					"x": 145,
+					"y": 145
+				},
+				{
+					"file": "rider_wheelie_sitting_front_left.png",
+					"group": "wheelie_sitting_front_left",
+					"h": 340,
+					"name": "rider_wheelie_sitting_front_left",
+					"visible": false,
+					"w": 340,
+					"x": 145,
+					"y": 145
+				},
+				{
+					"file": "glow_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 340,
+					"name": "glow_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 340,
+					"x": 145,
+					"y": 145
+				},
+				{
+					"file": "rider_wheelie_sitting_front_right.png",
+					"group": "wheelie_sitting_front_right",
+					"h": 340,
+					"name": "rider_wheelie_sitting_front_right",
+					"visible": false,
+					"w": 340,
+					"x": 145,
+					"y": 145
+				},
+				{
+					"file": "glow_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 340,
+					"name": "glow_wheelie_sitting_side",
+					"visible": false,
+					"w": 340,
+					"x": 145,
+					"y": 145
+				},
+				{
+					"file": "rider_wheelie_sitting_side.png",
+					"group": "wheelie_sitting_side",
+					"h": 340,
+					"name": "rider_wheelie_sitting_side",
+					"visible": false,
+					"w": 340,
+					"x": 145,
+					"y": 145
+				},
+				{
+					"file": "logo.png",
+					"group": "",
+					"h": 120,
+					"name": "logo",
+					"visible": true,
+					"w": 482,
+					"x": 74,
+					"y": 20
+				}
+			],
+			"name": "itch_cover",
+			"w": 630
+		}
+	]
+}

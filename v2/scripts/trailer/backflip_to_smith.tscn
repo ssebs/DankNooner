@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scripts/trailer/staged_rider.tscn" id="rider"]
+[ext_resource type="Script" path="res://scripts/trailer/shot_camera.gd" id="camera"]
+[ext_resource type="PackedScene" path="res://levels/components/pickups/deployable_ramp.tscn" id="ramp"]
+[ext_resource type="PackedScene" path="res://levels/assets/props/grind_rail.tscn" id="rail"]
+[ext_resource type="Resource" path="res://resources/bikes/skins/naked_default_skin_definition.tres" id="bike_naked_default"]
+[ext_resource type="Resource" path="res://resources/bikes/mods/color_mods/black_red_color.tres" id="color_black_red"]
+[ext_resource type="Resource" path="res://resources/player/skins/biker_default_skin_definition.tres" id="char_biker_default"]
+[ext_resource type="Resource" path="res://resources/bikes/skins/sport_default_skin_definition.tres" id="bike_sport_default"]
+[ext_resource type="Resource" path="res://resources/bikes/mods/color_mods/teal_color.tres" id="color_teal"]
+[ext_resource type="Resource" path="res://resources/player/skins/punk_lady_default_skin_definition.tres" id="char_punk_lady_default"]
+[ext_resource type="Resource" path="res://resources/bikes/skins/cruiser_skin_definition.tres" id="bike_cruiser"]
+[ext_resource type="Resource" path="res://resources/bikes/mods/color_mods/purple_color.tres" id="color_purple"]
+[ext_resource type="Resource" path="res://resources/player/skins/trash_panda_default_skin_definition.tres" id="char_trash_panda_default"]
+[ext_resource type="Resource" path="res://resources/bikes/mods/color_mods/white_pink_color.tres" id="color_white_pink"]
+[ext_resource type="Resource" path="res://resources/player/skins/swat_default_skin_definition.tres" id="char_swat_default"]
+[ext_resource type="AnimationLibrary" path="res://scripts/trailer/backflip_to_smith_anims.tres" id="anims"]
+
+[node name="BackflipToSmith" type="Node3D"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = ExtResource("anims")
+autoplay = "shot"
+movie_quit_on_finish = true
+
+[node name="Ramp" parent="." instance=ExtResource("ramp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, 38.58)
+
+[node name="GrindRail" parent="." instance=ExtResource("rail")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 86)
+length = 28.0
+
+[node name="Hero" parent="." instance=ExtResource("rider")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="Pack1" parent="." instance=ExtResource("rider")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -15)
+bike_definition = ExtResource("bike_naked_default")
+bike_colors = ExtResource("color_black_red")
+character_definition = ExtResource("char_biker_default")
+
+[node name="Pack2" parent="." instance=ExtResource("rider")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -3)
+bike_definition = ExtResource("bike_sport_default")
+bike_colors = ExtResource("color_teal")
+character_definition = ExtResource("char_punk_lady_default")
+
+[node name="Pack3" parent="." instance=ExtResource("rider")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 6)
+bike_definition = ExtResource("bike_cruiser")
+bike_colors = ExtResource("color_purple")
+character_definition = ExtResource("char_trash_panda_default")
+
+[node name="Pack4" parent="." instance=ExtResource("rider")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 9)
+bike_definition = ExtResource("bike_naked_default")
+bike_colors = ExtResource("color_white_pink")
+character_definition = ExtResource("char_swat_default")
+
+[node name="ShotCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+current = true
+fov = 60.0
+script = ExtResource("camera")
+target = NodePath("../Hero")

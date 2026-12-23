@@ -30,10 +30,9 @@ uv1_triplanar = true
 
 [sub_resource type="Environment" id="Environment_gvu3f"]
 background_mode = 2
-background_energy_multiplier = 0.6
 sky = ExtResource("1_ipvni")
 ambient_light_source = 2
-ambient_light_color = Color(0.22, 0.19, 0.4, 1)
+ambient_light_color = Color(0.35, 0.3, 0.6, 1)
 tonemap_mode = 2
 glow_enabled = true
 glow_strength = 1.25

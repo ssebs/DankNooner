@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/trailer/staged_rider.gd" id="1_staged"]
+[ext_resource type="PackedScene" path="res://entities/npc/rider_visual.tscn" id="2_rider"]
+[ext_resource type="Script" path="res://entities/vfx/boost_trail.gd" id="3_trail"]
+[ext_resource type="Material" path="res://levels/assets/props/neon_red.tres" id="4_neon"]
+[ext_resource type="Resource" path="res://resources/bikes/skins/sport_default_skin_definition.tres" id="5_bike"]
+[ext_resource type="Resource" path="res://resources/bikes/mods/color_mods/black_blue_color.tres" id="6_colors"]
+[ext_resource type="Resource" path="res://resources/player/skins/squid_default_skin_definition.tres" id="7_char"]
+
+[node name="StagedRider" type="Node3D"]
+script = ExtResource("1_staged")
+bike_definition = ExtResource("5_bike")
+bike_colors = ExtResource("6_colors")
+character_definition = ExtResource("7_char")
+
+[node name="RiderVisual" parent="." instance=ExtResource("2_rider")]
+unique_name_in_owner = true
+
+[node name="BoostTrail" type="MeshInstance3D" parent="." node_paths=PackedStringArray("bike_skin")]
+unique_name_in_owner = true
+top_level = true
+cast_shadow = 0
+material_override = ExtResource("4_neon")
+script = ExtResource("3_trail")
+bike_skin = NodePath("../RiderVisual/BikeSkin")
