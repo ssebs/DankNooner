@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" path="res://levels/assets/props/shotgun_sawed_offglb.glb" id="8_gun"]
 [ext_resource type="PackedScene" path="res://entities/vfx/exhaust_flame_particles.tscn" id="9_flame"]
 [ext_resource type="Script" path="res://entities/vfx/shotgun_tracers.gd" id="10_tracers"]
+[ext_resource type="PackedScene" path="res://levels/assets/props/BaseballBat.glb" id="11_bat"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_gun"]
 size = Vector3(3, 14, 2)
@@ -30,6 +31,10 @@ cast_shadow = 0
 material_override = ExtResource("4_neon")
 script = ExtResource("3_trail")
 bike_skin = NodePath("../RiderVisual/BikeSkin")
+
+[node name="BaseballBat" parent="RiderVisual/IKTargets" instance=ExtResource("11_bat")]
+transform = Transform3D(0.86602527, -0.5000001, 3.8941434e-07, -0.5, -0.8660255, 2.1242907e-10, 3.371365e-07, -1.9489121e-07, -0.99999994, -0.46865526, 0.8885468, 0.18646635)
+visible = false
 
 [node name="Shotgun" parent="RiderVisual/IKTargets" instance=ExtResource("8_gun")]
 transform = Transform3D(-5.463923e-09, 0, -0.21539763, 0, 0.14319643, 0, 0.12499999, 0, -9.415329e-09, 0.43661237, 1.1000001, 6.5926656e-08)

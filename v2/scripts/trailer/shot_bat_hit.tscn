@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/racetracks/stunt_city/stunt_city.tscn" id="1_level"]
+[ext_resource type="PackedScene" path="res://scripts/trailer/bat_hit.tscn" id="2_stunt"]
+[ext_resource type="Script" path="res://scripts/trailer/trailer_shot.gd" id="3_shot"]
+
+[node name="ShotBatHit" type="Node3D"]
+script = ExtResource("3_shot")
+
+[node name="Level" parent="." instance=ExtResource("1_level")]
+
+[node name="Stunt" parent="." instance=ExtResource("2_stunt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -177, 0.25, 38)
+
+[editable path="Stunt"]

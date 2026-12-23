@@ -73,10 +73,31 @@ func fire_shotgun(target: NodePath) -> void:
 
 
 ## Ragdolls the rider at `launch_velocity` (m/s, world space). Key the riderless bike's fall yourself.
-## Lasts until the shot ends.
-func crash(launch_velocity: Vector3) -> void:
+## Lasts until the shot ends. `spin` (rad/s, world axes) tumbles the body, else it flies stiffly.
+func crash(launch_velocity: Vector3, spin := Vector3.ZERO) -> void:
 	set_process(false)
 	_boost_trail.emitting = false
 	_rider.stop_tricks()
-	_rider.character_skin.disable_ik()
+	await _bake_ik_pose()
 	_rider.character_skin.start_ragdoll(launch_velocity)
+	var ragdoll := _rider.character_skin.ragdoll_controller
+	var hips := ragdoll.get_hips_global_position()
+	for bone: PhysicalBone3D in ragdoll.skel_root.get_children():
+		bone.linear_velocity += spin.cross(bone.global_position - hips)
+		bone.angular_velocity = spin
+
+
+## IK poses only exist inside the skeleton's update, so without this the ragdoll starts in a T-pose.
+func _bake_ik_pose() -> void:
+	var skeleton := _rider.character_skin.skel_3d
+	await skeleton.skeleton_updated
+	var poses: Array[Transform3D] = []
+	for i in skeleton.get_bone_count():
+		poses.append(skeleton.get_bone_pose(i))
+	# The skeleton rolls the IK back right after this signal
+	await get_tree().process_frame
+	_rider.character_skin.disable_ik()
+	for i in poses.size():
+		skeleton.set_bone_pose(i, poses[i])
+	# The physical bones pick the pose up on the next update
+	await skeleton.skeleton_updated

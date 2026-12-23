@@ -35,8 +35,10 @@ timeline, then key changes with the key icons in the inspector.
 - **Boost trail:** key `boosting`.
 - **Shotgun:** method keys `draw_shotgun`, then `fire_shotgun` with the target's path relative to the
   shooter (`../Pack2`). It's cosmetic: key `crash` on the target too.
+- **Bat:** method key `play_anim` with `bat_swing`, which swings from the rider's right to their left and
+  back. Key `crash` on the target when the bat reaches it (`bat_hit.tscn` is the example).
 - **Crash:** method key `crash` with a launch velocity ragdolls the rider until the shot ends. Key the
-  bike's fall and slide yourself.
+  bike's fall and slide yourself. An optional second argument, `spin`, makes the body tumble.
 
 ### Keying rules
 

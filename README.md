@@ -97,6 +97,7 @@ Planning ([v2/docs/planning/](./v2/docs/planning/)):
 
 V2 stuff:
 ![flip_to_smith.gif](img/flip_to_smith.gif)
+![bat_crash.gif](img/bat_crash.gif)
 
 V1 player controller demo:
 

@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scripts/trailer/staged_rider.tscn" id="rider"]
+[ext_resource type="Script" path="res://scripts/trailer/shot_camera.gd" id="camera"]
+[ext_resource type="Resource" path="res://resources/bikes/skins/naked_default_skin_definition.tres" id="bike_naked_default"]
+[ext_resource type="Resource" path="res://resources/bikes/mods/color_mods/black_red_color.tres" id="color_black_red"]
+[ext_resource type="Resource" path="res://resources/player/skins/biker_default_skin_definition.tres" id="char_biker_default"]
+[ext_resource type="Resource" path="res://resources/bikes/skins/sport_default_skin_definition.tres" id="bike_sport_default"]
+[ext_resource type="Resource" path="res://resources/bikes/mods/color_mods/teal_color.tres" id="color_teal"]
+[ext_resource type="Resource" path="res://resources/player/skins/punk_lady_default_skin_definition.tres" id="char_punk_lady_default"]
+[ext_resource type="AnimationLibrary" path="res://scripts/trailer/bat_hit_anims.tres" id="anims"]
+
+[node name="BatHit" type="Node3D"]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = ExtResource("anims")
+autoplay = "shot"
+movie_quit_on_finish = true
+
+[node name="Batter" parent="." instance=ExtResource("rider")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -8)
+bike_definition = ExtResource("bike_naked_default")
+bike_colors = ExtResource("color_black_red")
+character_definition = ExtResource("char_biker_default")
+
+[node name="Victim" parent="." instance=ExtResource("rider")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 0)
+bike_definition = ExtResource("bike_sport_default")
+bike_colors = ExtResource("color_teal")
+character_definition = ExtResource("char_punk_lady_default")
+
+[node name="Focus" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 0)
+
+[node name="ShotCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+current = true
+fov = 60.0
+script = ExtResource("camera")
+target = NodePath("../Focus")
