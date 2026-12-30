@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.1.10 - 2026-12-29
+
+- del addons unused
+- Bump Godot to 4.8 and GodotSteam to 4.24
+- gitignore
+- improved styling + gamepad ux
+- technically working #634
+- more gifs
+- new gif
+- add trailer gif skill, help with #34
+- new marketing scripts
+- readme
+
 ## v0.1.9 - 2026-12-20
 
 - fix tutorial "now land it" pink text not obvious enough  #53
