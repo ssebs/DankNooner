@@ -1,10 +1,24 @@
 [gd_scene format=3 uid="uid://cmnmap7blip01"]
 
 [ext_resource type="Script" uid="uid://dv5hbxyi6qcpk" path="res://player/controllers/minimap/minimap.gd" id="1_mnmap"]
+[ext_resource type="Script" path="res://player/controllers/minimap/map_drawing.gd" id="2_mdraw"]
+[ext_resource type="Script" path="res://player/controllers/minimap/gps_route.gd" id="3_gpsrt"]
+[ext_resource type="PackedScene" path="res://player/hud_elements/input_prompt.tscn" id="4_inpmt"]
+[ext_resource type="Shader" path="res://player/controllers/minimap/map_ground.gdshader" id="5_mgrnd"]
+[ext_resource type="Texture2D" path="res://resources/img/Icons/xbox_stick_r.svg" id="6_stckr"]
+[ext_resource type="Texture2D" path="res://resources/img/Icons/xbox_stick_l.svg" id="8_stckl"]
+[ext_resource type="Shader" path="res://resources/shaders/icon_outline.gdshader" id="7_outln"]
 
 [sub_resource type="Environment" id="Environment_mnmap"]
 background_mode = 1
 background_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mgrnd"]
+resource_local_to_scene = true
+shader = ExtResource("5_mgrnd")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
+shader = ExtResource("7_outln")
 
 [node name="Minimap" type="PanelContainer" unique_id=407372356]
 offset_right = 220.0
@@ -37,6 +51,33 @@ current = true
 size = 250.0
 far = 300.0
 
+[node name="MapDrawing" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_mdraw")
+
+[node name="World" type="Node2D" parent="MapDrawing"]
+unique_name_in_owner = true
+
+[node name="Ground" type="Sprite2D" parent="MapDrawing/World"]
+unique_name_in_owner = true
+texture_filter = 4
+texture_repeat = 1
+material = SubResource("ShaderMaterial_mgrnd")
+centered = false
+region_enabled = true
+
+[node name="GpsRoute" type="Line2D" parent="MapDrawing/World"]
+unique_name_in_owner = true
+width = 7.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+script = ExtResource("3_gpsrt")
+
 [node name="DotOverlay" type="Control" parent="." unique_id=1376306220]
 unique_name_in_owner = true
 layout_mode = 2
@@ -62,3 +103,100 @@ theme_type_variation = &"BarePanel"
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
+
+[node name="ControlHints" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="ControlsPanel" type="PanelContainer" parent="ControlHints"]
+layout_mode = 2
+mouse_filter = 2
+theme_type_variation = &"BarePanel"
+
+[node name="ControlsRow" type="HBoxContainer" parent="ControlHints/ControlsPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 40
+
+[node name="PanHint" type="HBoxContainer" parent="ControlHints/ControlsPanel/ControlsRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PanIcons" type="HBoxContainer" parent="ControlHints/ControlsPanel/ControlsRow/PanHint"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="LeftStick" type="TextureRect" parent="ControlHints/ControlsPanel/ControlsRow/PanHint/PanIcons"]
+material = SubResource("ShaderMaterial_outline")
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("8_stckl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightStick" type="TextureRect" parent="ControlHints/ControlsPanel/ControlsRow/PanHint/PanIcons"]
+material = SubResource("ShaderMaterial_outline")
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("6_stckr")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PanLabel" type="Label" parent="ControlHints/ControlsPanel/ControlsRow/PanHint"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="ZoomHint" type="HBoxContainer" parent="ControlHints/ControlsPanel/ControlsRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ZoomInPrompt" parent="ControlHints/ControlsPanel/ControlsRow/ZoomHint" instance=ExtResource("4_inpmt")]
+unique_name_in_owner = true
+layout_mode = 2
+action = "throttle_pct"
+
+[node name="ZoomOutPrompt" parent="ControlHints/ControlsPanel/ControlsRow/ZoomHint" instance=ExtResource("4_inpmt")]
+unique_name_in_owner = true
+layout_mode = 2
+action = "brake_front_pct"
+
+[node name="ZoomLabel" type="Label" parent="ControlHints/ControlsPanel/ControlsRow/ZoomHint"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="WaypointHint" type="HBoxContainer" parent="ControlHints/ControlsPanel/ControlsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="WaypointPrompt" parent="ControlHints/ControlsPanel/ControlsRow/WaypointHint" instance=ExtResource("4_inpmt")]
+unique_name_in_owner = true
+layout_mode = 2
+action = "ui_accept"
+
+[node name="WaypointLabel" type="Label" parent="ControlHints/ControlsPanel/ControlsRow/WaypointHint"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="CloseHint" type="HBoxContainer" parent="ControlHints/ControlsPanel/ControlsRow"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ClosePrompt" parent="ControlHints/ControlsPanel/ControlsRow/CloseHint" instance=ExtResource("4_inpmt")]
+unique_name_in_owner = true
+layout_mode = 2
+action = "open_map"
+
+[node name="Label" type="Label" parent="ControlHints/ControlsPanel/ControlsRow/CloseHint"]
+layout_mode = 2
+text = "MAP_CLOSE"

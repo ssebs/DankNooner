@@ -1,8 +1,8 @@
-[gd_resource type="AnimationLibrary" format=3]
+[gd_resource type="AnimationLibrary" format=3 uid="uid://bsyr2nkatl2s7"]
 
 [sub_resource type="Animation" id="Animation_shot"]
 resource_name = "shot"
-length = 5
+length = 5.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true

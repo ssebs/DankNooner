@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bifnksj4nmsqp" path="res://levels/components/traffic/traffic_junction_data.gd" id="1_yirn4"]
 [ext_resource type="Script" uid="uid://ctm4fdu473lnc" path="res://levels/components/traffic/traffic_lane_data.gd" id="2_026gi"]
+[ext_resource type="Texture2D" uid="uid://2rdlkln6gdoq" path="res://levels/racetracks/racetrack_level_01/racetrack_level_01_map.res" id="3_026gi"]
 [ext_resource type="Script" uid="uid://cl42hmboi85ka" path="res://levels/components/traffic/traffic_network_data.gd" id="3_d4up2"]
 
 [sub_resource type="Resource" id="Resource_yirn4"]
@@ -71,3 +72,5 @@ script = ExtResource("3_d4up2")
 lanes = Array[ExtResource("2_026gi")]([SubResource("Resource_026gi"), SubResource("Resource_d4up2"), SubResource("Resource_r40pb"), SubResource("Resource_fvrrt"), SubResource("Resource_tyr7f"), SubResource("Resource_52sss"), SubResource("Resource_i83y1"), SubResource("Resource_4egxd")])
 junctions = Array[ExtResource("1_yirn4")]([SubResource("Resource_yirn4")])
 source_hash = 2825479602
+map_texture = ExtResource("3_026gi")
+map_origin = Vector2(-68.75, -390)

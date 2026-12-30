@@ -1,4 +1,4 @@
-[gd_resource type="AnimationLibrary" format=3]
+[gd_resource type="AnimationLibrary" format=3 uid="uid://86d5qiixc8s7"]
 
 [sub_resource type="Animation" id="Animation_fist_pump"]
 resource_name = "fist_pump"

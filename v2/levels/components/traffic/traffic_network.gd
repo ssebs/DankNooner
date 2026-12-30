@@ -1,7 +1,7 @@
 @tool
 ## One per level. Parent of every TrafficRoad and TrafficIntersection. Bake saves them as
-## TrafficNetworkData next to the level scene; the editor previews the same build, redrawing only
-## when one of them changes.
+## TrafficNetworkData next to the level scene, along with the minimap's texture (MapBaker); the
+## editor previews the same build, redrawing only when one of them changes.
 class_name TrafficNetwork extends Node3D
 
 @export_tool_button("Bake") var bake_btn = bake
@@ -115,8 +115,16 @@ func bake():
 		push_error("TrafficNetwork: bake failed:\n" + "\n".join(problems))
 		return
 
+	MapBaker.new().bake(owner, data)
+	var map_path := owner.scene_file_path.get_basename() + "_map.res"
+	var err := ResourceSaver.save(data.map_texture, map_path, ResourceSaver.FLAG_COMPRESS)
+	if err != OK:
+		push_error("TrafficNetwork: failed to save %s, error: %d" % [map_path, err])
+		return
+	data.map_texture.take_over_path(map_path)
+
 	var path := owner.scene_file_path.get_basename() + "_traffic.tres"
-	var err := ResourceSaver.save(data, path)
+	err = ResourceSaver.save(data, path)
 	if err != OK:
 		push_error("TrafficNetwork: failed to save %s, error: %d" % [path, err])
 		return

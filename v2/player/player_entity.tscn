@@ -9,7 +9,7 @@
 [ext_resource type="Resource" path="res://resources/bikes/mods/arrow_blue_mod.tres" id="7_8e6id"]
 [ext_resource type="PackedScene" uid="uid://bmyba87m3xuaa" path="res://player/bikes/bike_skin.tscn" id="7_lfjd4"]
 [ext_resource type="Script" uid="uid://d37r06yj5krm" path="res://player/controllers/input_controller.gd" id="7_mrv5j"]
-[ext_resource type="AnimationLibrary" path="res://resources/player/ik_anim_lib.res" id="8_8tb5v"]
+[ext_resource type="AnimationLibrary" uid="uid://dl7nnm6hi2wxk" path="res://resources/player/ik_anim_lib.res" id="8_8tb5v"]
 [ext_resource type="Script" uid="uid://b37it1dg63lir" path="res://player/controllers/animation_controller.gd" id="9_anim"]
 [ext_resource type="Script" uid="uid://c2c38w5opks8m" path="res://player/controllers/gearing_controller.gd" id="10_gear"]
 [ext_resource type="Script" uid="uid://bi0gffmw6lupt" path="res://player/controllers/movement_controller.gd" id="11_tivla"]

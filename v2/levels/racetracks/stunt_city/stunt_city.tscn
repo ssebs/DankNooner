@@ -1023,7 +1023,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -175.95, 0.4999962, 657.5)
 script = ExtResource("6_udx41")
 north = NodePath("../TrafficRoad3")
 east = NodePath("../TrafficRoad19")
-west = NodePath("../TrafficRoad18")
+west = NodePath("../TrafficRoad23")
 control = 2
 metadata/_custom_type_script = "uid://bdb83jm5t82md"
 
@@ -1541,9 +1541,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -959.33997, 0.5, 625.5999)
 script = ExtResource("5_whdav")
 metadata/_custom_type_script = "uid://d2kjca82lmnch"
 
-[node name="TrafficIntersection10" type="Marker3D" parent="TrafficNetwork" unique_id=125656180 node_paths=PackedStringArray("east", "south")]
+[node name="TrafficIntersection10" type="Marker3D" parent="TrafficNetwork" unique_id=125656180 node_paths=PackedStringArray("north", "east", "south")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -943.76996, 0.24987602, 462.61)
 script = ExtResource("6_udx41")
+north = NodePath("../TrafficRoad30")
 east = NodePath("../TrafficRoad15")
 south = NodePath("../TrafficRoad13")
 control = 2
@@ -1552,7 +1553,6 @@ metadata/_custom_type_script = "uid://bdb83jm5t82md"
 [node name="TrafficLight" parent="TrafficNetwork/TrafficIntersection10" unique_id=1723843781 node_paths=PackedStringArray("intersection") instance=ExtResource("8_6lq47")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.513245, 0, 13.579559)
 intersection = NodePath("..")
-slot = 2
 
 [node name="TrafficLight2" parent="TrafficNetwork/TrafficIntersection10" unique_id=1643499103 node_paths=PackedStringArray("intersection") instance=ExtResource("8_6lq47")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 12.38678, 0, -14.020416)
@@ -1698,11 +1698,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -784.62, 0.41280746, 480.5099
 script = ExtResource("5_whdav")
 metadata/_custom_type_script = "uid://d2kjca82lmnch"
 
-[node name="TrafficIntersection12" type="Marker3D" parent="TrafficNetwork" unique_id=339527064 node_paths=PackedStringArray("north", "east", "west")]
+[node name="TrafficIntersection12" type="Marker3D" parent="TrafficNetwork" unique_id=339527064 node_paths=PackedStringArray("north", "east", "south", "west")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -528.7, 0.25, 656.38)
 script = ExtResource("6_udx41")
 north = NodePath("../TrafficRoad17")
 east = NodePath("../TrafficRoad18")
+south = NodePath("../TrafficRoad24")
 west = NodePath("../TrafficRoad16")
 control = 2
 metadata/_custom_type_script = "uid://bdb83jm5t82md"
@@ -1747,7 +1748,7 @@ traffic_weight = 2.0
 metadata/_custom_type_script = "uid://b4lvnheib00i8"
 
 [node name="TrafficRoadPoint" type="Marker3D" parent="TrafficNetwork/TrafficRoad18" unique_id=1428022444]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -197.67, 0.48542023, 658.17)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -480.5, 0.5, 656)
 script = ExtResource("5_whdav")
 metadata/_custom_type_script = "uid://d2kjca82lmnch"
 
@@ -1755,6 +1756,276 @@ metadata/_custom_type_script = "uid://d2kjca82lmnch"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -508.97003, 0.26189804, 655.97)
 script = ExtResource("5_whdav")
 metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoad20" type="Node3D" parent="TrafficNetwork" unique_id=1207870326]
+script = ExtResource("4_whdav")
+traffic_weight = 2.0
+metadata/_custom_type_script = "uid://b4lvnheib00i8"
+
+[node name="TrafficRoadPoint" type="Marker3D" parent="TrafficNetwork/TrafficRoad20" unique_id=341275738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -444.5, 0.5, 656)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint2" type="Marker3D" parent="TrafficNetwork/TrafficRoad20" unique_id=939641624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -418, 0.5, 656)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoad21" type="Node3D" parent="TrafficNetwork" unique_id=1314720585]
+script = ExtResource("4_whdav")
+traffic_weight = 2.0
+metadata/_custom_type_script = "uid://b4lvnheib00i8"
+
+[node name="TrafficRoadPoint" type="Marker3D" parent="TrafficNetwork/TrafficRoad21" unique_id=757916742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -382, 0.5, 656)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint2" type="Marker3D" parent="TrafficNetwork/TrafficRoad21" unique_id=1606815917]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -354, 0.5, 656)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoad22" type="Node3D" parent="TrafficNetwork" unique_id=1619851910]
+script = ExtResource("4_whdav")
+traffic_weight = 2.0
+metadata/_custom_type_script = "uid://b4lvnheib00i8"
+
+[node name="TrafficRoadPoint" type="Marker3D" parent="TrafficNetwork/TrafficRoad22" unique_id=1714382895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -318, 0.5, 656)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint2" type="Marker3D" parent="TrafficNetwork/TrafficRoad22" unique_id=358468874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -289.2, 0.25, 656.5)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoad23" type="Node3D" parent="TrafficNetwork" unique_id=862400363]
+script = ExtResource("4_whdav")
+traffic_weight = 2.0
+metadata/_custom_type_script = "uid://b4lvnheib00i8"
+
+[node name="TrafficRoadPoint" type="Marker3D" parent="TrafficNetwork/TrafficRoad23" unique_id=783748471]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -253.2, 0.25, 656.5)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint2" type="Marker3D" parent="TrafficNetwork/TrafficRoad23" unique_id=426199721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -197.67, 0.48542, 658.17)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoad24" type="Node3D" parent="TrafficNetwork" unique_id=1403400795]
+script = ExtResource("4_whdav")
+traffic_weight = 0.1
+metadata/_custom_type_script = "uid://b4lvnheib00i8"
+
+[node name="TrafficRoadPoint" type="Marker3D" parent="TrafficNetwork/TrafficRoad24" unique_id=206753351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -528.2, 0.25, 675)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint2" type="Marker3D" parent="TrafficNetwork/TrafficRoad24" unique_id=871555374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -528.4, 0.25, 722)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficIntersectionfor24" type="Marker3D" parent="TrafficNetwork" unique_id=561765063 node_paths=PackedStringArray("north")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -528.4, 0.25, 726)
+script = ExtResource("6_udx41")
+north = NodePath("../TrafficRoad24")
+metadata/_custom_type_script = "uid://bdb83jm5t82md"
+
+[node name="TrafficIntersection14" type="Marker3D" parent="TrafficNetwork" unique_id=2080280705 node_paths=PackedStringArray("east", "south", "west")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -462.5, 0.5, 656)
+script = ExtResource("6_udx41")
+east = NodePath("../TrafficRoad20")
+south = NodePath("../TrafficRoad25")
+west = NodePath("../TrafficRoad18")
+metadata/_custom_type_script = "uid://bdb83jm5t82md"
+
+[node name="TrafficRoad25" type="Node3D" parent="TrafficNetwork" unique_id=1051556940]
+script = ExtResource("4_whdav")
+traffic_weight = 0.1
+metadata/_custom_type_script = "uid://b4lvnheib00i8"
+
+[node name="TrafficRoadPoint" type="Marker3D" parent="TrafficNetwork/TrafficRoad25" unique_id=249863333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -462.5, 0.5, 675)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint2" type="Marker3D" parent="TrafficNetwork/TrafficRoad25" unique_id=1064781298]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -462.5, 0.25, 722)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficIntersectionfor25" type="Marker3D" parent="TrafficNetwork" unique_id=663786448 node_paths=PackedStringArray("north")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -462.5, 0.25, 726)
+script = ExtResource("6_udx41")
+north = NodePath("../TrafficRoad25")
+metadata/_custom_type_script = "uid://bdb83jm5t82md"
+
+[node name="TrafficIntersection15" type="Marker3D" parent="TrafficNetwork" unique_id=1297944719 node_paths=PackedStringArray("east", "south", "west")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -400, 0.5, 656)
+script = ExtResource("6_udx41")
+east = NodePath("../TrafficRoad21")
+south = NodePath("../TrafficRoad26")
+west = NodePath("../TrafficRoad20")
+metadata/_custom_type_script = "uid://bdb83jm5t82md"
+
+[node name="TrafficRoad26" type="Node3D" parent="TrafficNetwork" unique_id=32741181]
+script = ExtResource("4_whdav")
+traffic_weight = 0.1
+metadata/_custom_type_script = "uid://b4lvnheib00i8"
+
+[node name="TrafficRoadPoint" type="Marker3D" parent="TrafficNetwork/TrafficRoad26" unique_id=713546236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -400, 0.5, 675)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint2" type="Marker3D" parent="TrafficNetwork/TrafficRoad26" unique_id=543274958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -399.8, 0.25, 722)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficIntersectionfor26" type="Marker3D" parent="TrafficNetwork" unique_id=1028421186 node_paths=PackedStringArray("north")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -399.8, 0.25, 726)
+script = ExtResource("6_udx41")
+north = NodePath("../TrafficRoad26")
+metadata/_custom_type_script = "uid://bdb83jm5t82md"
+
+[node name="TrafficIntersection16" type="Marker3D" parent="TrafficNetwork" unique_id=367855121 node_paths=PackedStringArray("east", "south", "west")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -336, 0.5, 656)
+script = ExtResource("6_udx41")
+east = NodePath("../TrafficRoad22")
+south = NodePath("../TrafficRoad27")
+west = NodePath("../TrafficRoad21")
+metadata/_custom_type_script = "uid://bdb83jm5t82md"
+
+[node name="TrafficRoad27" type="Node3D" parent="TrafficNetwork" unique_id=1116319260]
+script = ExtResource("4_whdav")
+traffic_weight = 0.1
+metadata/_custom_type_script = "uid://b4lvnheib00i8"
+
+[node name="TrafficRoadPoint" type="Marker3D" parent="TrafficNetwork/TrafficRoad27" unique_id=1130548850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -336, 0.5, 675)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint2" type="Marker3D" parent="TrafficNetwork/TrafficRoad27" unique_id=1928833504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -335.4, 0.25, 722)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficIntersectionfor27" type="Marker3D" parent="TrafficNetwork" unique_id=170063276 node_paths=PackedStringArray("north")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -335.4, 0.25, 726)
+script = ExtResource("6_udx41")
+north = NodePath("../TrafficRoad27")
+metadata/_custom_type_script = "uid://bdb83jm5t82md"
+
+[node name="TrafficIntersection17" type="Marker3D" parent="TrafficNetwork" unique_id=2042195476 node_paths=PackedStringArray("north", "east", "south", "west")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -271.2, 0.25, 656.5)
+script = ExtResource("6_udx41")
+north = NodePath("../TrafficRoad29")
+east = NodePath("../TrafficRoad23")
+south = NodePath("../TrafficRoad28")
+west = NodePath("../TrafficRoad22")
+metadata/_custom_type_script = "uid://bdb83jm5t82md"
+
+[node name="TrafficRoad28" type="Node3D" parent="TrafficNetwork" unique_id=970915595]
+script = ExtResource("4_whdav")
+traffic_weight = 0.1
+metadata/_custom_type_script = "uid://b4lvnheib00i8"
+
+[node name="TrafficRoadPoint" type="Marker3D" parent="TrafficNetwork/TrafficRoad28" unique_id=521083832]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -271.2, 0.25, 675)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint2" type="Marker3D" parent="TrafficNetwork/TrafficRoad28" unique_id=1966646177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -270.8, 0.25, 722)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficIntersectionfor28" type="Marker3D" parent="TrafficNetwork" unique_id=991539676 node_paths=PackedStringArray("north")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -270.8, 0.25, 726)
+script = ExtResource("6_udx41")
+north = NodePath("../TrafficRoad28")
+metadata/_custom_type_script = "uid://bdb83jm5t82md"
+
+[node name="TrafficRoad29" type="Node3D" parent="TrafficNetwork" unique_id=17656495]
+script = ExtResource("4_whdav")
+traffic_weight = 0.1
+metadata/_custom_type_script = "uid://b4lvnheib00i8"
+
+[node name="TrafficRoadPoint" type="Marker3D" parent="TrafficNetwork/TrafficRoad29" unique_id=571834675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -271.2, 0.25, 638)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint2" type="Marker3D" parent="TrafficNetwork/TrafficRoad29" unique_id=2126976316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -272.6, 0.25, 594)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficIntersectionfor29" type="Marker3D" parent="TrafficNetwork" unique_id=93297314 node_paths=PackedStringArray("south")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -272.7, 0.25, 590)
+script = ExtResource("6_udx41")
+south = NodePath("../TrafficRoad29")
+metadata/_custom_type_script = "uid://bdb83jm5t82md"
+
+[node name="TrafficRoad30" type="Node3D" parent="TrafficNetwork" unique_id=466158070]
+script = ExtResource("4_whdav")
+traffic_weight = 0.1
+metadata/_custom_type_script = "uid://b4lvnheib00i8"
+
+[node name="TrafficRoadPoint" type="Marker3D" parent="TrafficNetwork/TrafficRoad30" unique_id=431704536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -945, 0.25, 442)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint2" type="Marker3D" parent="TrafficNetwork/TrafficRoad30" unique_id=1026503273]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -945.5, 0.25, 278)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint3" type="Marker3D" parent="TrafficNetwork/TrafficRoad30" unique_id=77874105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -938, 0.25, 261)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint4" type="Marker3D" parent="TrafficNetwork/TrafficRoad30" unique_id=2096248098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -920, 0.25, 255.5)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint5" type="Marker3D" parent="TrafficNetwork/TrafficRoad30" unique_id=1769985435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -889, 0.25, 256)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint6" type="Marker3D" parent="TrafficNetwork/TrafficRoad30" unique_id=798327465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -857, 0.25, 261)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint7" type="Marker3D" parent="TrafficNetwork/TrafficRoad30" unique_id=155865797]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -825, 0.25, 268)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficRoadPoint8" type="Marker3D" parent="TrafficNetwork/TrafficRoad30" unique_id=1342775507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -792, 0.25, 272)
+script = ExtResource("5_whdav")
+metadata/_custom_type_script = "uid://d2kjca82lmnch"
+
+[node name="TrafficIntersectionfor30" type="Marker3D" parent="TrafficNetwork" unique_id=447593277 node_paths=PackedStringArray("west")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -788, 0.25, 272)
+script = ExtResource("6_udx41")
+west = NodePath("../TrafficRoad30")
+metadata/_custom_type_script = "uid://bdb83jm5t82md"
 
 [node name="TrafficIntersection13" type="Marker3D" parent="TrafficNetwork" unique_id=555175210 node_paths=PackedStringArray("south")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78.33, -1.9073486e-06, 672.89)
@@ -3552,7 +3823,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -127
 size = 128
 density = 1
 has_collision = true
-snapped_heights = PackedFloat32Array(nan, nan, nan, nan, nan, nan, nan, -244.97699, -244.87009, -245.5545, -246.20702, nan, nan, nan, nan, nan, nan, -245.1813, -245.05452, -246.40927, -249.75037, -249.47252, -255.72926, -255.68454, -255.67267, nan, -253.10924, -250.79964, -247.35005, -247.95871, -248.40407, -251.2203, -252.3357, nan, -255.67075, -255.60126, -255.73625, -255.36073, -250.34305, -247.60773, -248.9956, -252.70528, -253.33974, -252.99687, nan, -255.74954, -255.59695, nan, nan, -255.6166, nan, -254.78227, -254.89978, -254.94252, -254.83002, nan, nan, nan, nan, nan, nan, nan, nan, -255.749, -255.4386, -255.09831, nan, nan, nan, nan, nan, nan, nan, -255.61864, -255.62961, -255.6735, -255.68425, nan, nan, nan, nan, nan, nan, nan, -255.65372, -255.58894, -255.66252, -255.69904, nan, nan, nan, nan, nan, nan, -255.68416, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan)
+snapped_heights = PackedFloat32Array(nan, nan, nan, nan, nan, nan, nan, -244.97699, -244.87009, -245.5545, -246.20702, nan, nan, nan, nan, nan, nan, -245.1813, -245.05452, -246.40927, -249.75037, -249.47252, nan, nan, -255.67267, nan, nan, nan, -247.35005, -247.95871, -248.40407, -251.2203, -252.3357, nan, -255.67075, -255.60126, -255.73625, -255.36073, -250.34305, -247.60773, -248.9956, -252.70528, -253.33974, -252.99687, nan, -255.74954, -255.59695, nan, nan, -255.6166, nan, -254.78227, -254.89978, -254.94252, -254.83002, nan, nan, nan, nan, nan, nan, nan, nan, -255.749, -255.4386, -255.09831, nan, nan, nan, nan, nan, nan, nan, -255.61864, -255.62961, -255.6735, -255.68425, nan, nan, nan, nan, nan, nan, nan, -255.65372, -255.58894, -255.66252, -255.69904, nan, nan, nan, nan, nan, nan, -255.68416, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan)
 
 [node name="TreeBundle10" parent="_Trees_/Treesoutskirtsandintown" unique_id=876477841 instance=ExtResource("25_x6w3k")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -57.5, 256, 479)

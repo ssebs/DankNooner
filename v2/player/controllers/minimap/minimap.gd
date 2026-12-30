@@ -1,7 +1,7 @@
 @tool
-## Client-side HUD minimap: a real orthographic top-down Camera3D in a
-## SubViewport (sharing the live World3D) that follows the local player
-## camera-up, with racer blips drawn as a 2D overlay on top.
+## Client-side HUD minimap: follows the local player camera-up, with racer blips drawn as a 2D
+## overlay on top. Levels with traffic get MapDrawing's simplified map and the GPS (GpsRoute);
+## the rest render the live World3D through an orthographic top-down Camera3D in a SubViewport.
 ##
 ## Dormant until activate() — only the local player's HUD turns it on
 ## (see HUDController.show_hud), so remote player instances never render it.
@@ -26,8 +26,12 @@ class_name Minimap extends PanelContainer
 @export var full_zoom_max: float = 1500.0
 ## Gamepad pan rate, as a fraction of the current view height per second (scales with zoom).
 @export var map_pan_rate: float = 0.6
+## Gamepad zoom rate at full trigger; higher is faster.
+@export var map_zoom_rate: float = 1.2
 ## icon_size on the full map (and its legend).
 @export var full_icon_size: float = 40.0
+## Mouse travel in pixels that makes a left click a pan instead of a waypoint.
+@export var click_slop: float = 6.0
 
 const COLOR_SELF := Color.WHITE
 ## Each blip matches its thing's colour in the world or the HUD.
@@ -40,6 +44,7 @@ const COLOR_EVENT := UtilsConstants.UI_GREEN
 const COLOR_GARAGE := Color(1.0, 0.55, 0.1)
 const COLOR_GAS_STATION := UtilsConstants.UI_GOLD
 const COLOR_BONUS_RAMP := UtilsConstants.UI_GOLD
+const COLOR_WAYPOINT := UtilsConstants.UI_MAGENTA
 const ICON_SELF := preload("res://resources/img/Icons/arrowUp.png")
 const ICON_CHECKPOINT := preload("res://resources/img/Icons/target.png")
 const ICON_EVENT := preload("res://resources/img/Icons/star.png")
@@ -58,6 +63,7 @@ const LEGEND := {
 	"MAP_LEGEND_GARAGE": [COLOR_GARAGE, ICON_GARAGE],
 	"MAP_LEGEND_GAS_STATION": [COLOR_GAS_STATION, ICON_GAS_STATION],
 	"MAP_LEGEND_BONUS_RAMP": [COLOR_BONUS_RAMP, ICON_EVENT],
+	"MAP_LEGEND_WAYPOINT": [COLOR_WAYPOINT, ICON_CHECKPOINT],
 }
 
 @onready var _sub_viewport: SubViewport = %MinimapSubViewport
@@ -65,6 +71,18 @@ const LEGEND := {
 @onready var _dot_overlay: Control = %DotOverlay
 @onready var _legend: Control = %Legend
 @onready var _legend_rows: VBoxContainer = %LegendRows
+@onready var _map_drawing: MapDrawing = %MapDrawing
+@onready var _gps_route: GpsRoute = %GpsRoute
+@onready var _control_hints: Control = %ControlHints
+@onready var _pan_icons: Control = %PanIcons
+@onready var _pan_label: Label = %PanLabel
+@onready var _zoom_in_prompt: InputPrompt = %ZoomInPrompt
+@onready var _zoom_out_prompt: InputPrompt = %ZoomOutPrompt
+@onready var _zoom_label: Label = %ZoomLabel
+@onready var _close_prompt: InputPrompt = %ClosePrompt
+@onready var _waypoint_hint: Control = %WaypointHint
+@onready var _waypoint_prompt: InputPrompt = %WaypointPrompt
+@onready var _waypoint_label: Label = %WaypointLabel
 
 ## Next-checkpoint marker for the local racer — server-fed via rpc_set_checkpoint
 ## (checkpoint progress is server-only), null while not racing.
@@ -82,6 +100,12 @@ var _active: bool = false
 ## Full-map state: expanded to fullscreen + free-pan (north-up) instead of camera-up follow.
 var _expanded: bool = false
 var _pan_center: Vector3
+## Mouse travel since the left button went down on the full map.
+var _drag_px: float = 0.0
+## The throttle is usually held as the map opens; the triggers only zoom once let go.
+var _zoom_armed: bool = false
+## The level the map was last built for.
+var _level_id: int = 0
 ## Layout snapshot restored on collapse (the minimap lives at a fixed corner offset).
 var _saved_anchors: Array
 var _saved_offsets: Array
@@ -96,6 +120,7 @@ func _ready():
 	set_process(false)
 	if !Engine.is_editor_hint():
 		_legend.visible = false
+		_control_hints.visible = false
 		_build_legend()
 
 
@@ -120,9 +145,25 @@ func _build_legend() -> void:
 ## which only runs on the local client.
 func activate(local_player: PlayerEntity) -> void:
 	_local_player = local_player
-	_sub_viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+	_setup_level(local_player.gamemode_manager.level_manager.current_level)
+	_sub_viewport.render_target_update_mode = (
+		SubViewport.UPDATE_DISABLED if _map_drawing.visible else SubViewport.UPDATE_WHEN_VISIBLE
+	)
 	_active = true
 	set_process(true)
+
+
+## activate() also runs on unpause, so only a new level rebuilds the map.
+func _setup_level(level: LevelDefinition) -> void:
+	if level.get_instance_id() == _level_id:
+		return
+	_level_id = level.get_instance_id()
+	var network_node := level.find_traffic_network()
+	var network: TrafficNetworkData = null if network_node == null else network_node.baked
+	_gps_route.setup(network)
+	_map_drawing.visible = network != null
+	if network != null:
+		_map_drawing.build(network)
 
 
 ## Stop following. Called from RidingHUDState.hide_ui — the local player is freed when
@@ -134,6 +175,7 @@ func deactivate() -> void:
 	# A race left mid-way never sends the clear; races resend it every frame anyway.
 	has_checkpoint = false
 	has_bonus_ramp = false
+	_gps_route.clear_waypoint()
 	_sub_viewport.render_target_update_mode = SubViewport.UPDATE_DISABLED
 
 
@@ -144,7 +186,9 @@ func set_expanded(on: bool) -> void:
 		return
 	_expanded = on
 	_legend.visible = on
+	_control_hints.visible = on
 	if on:
+		_zoom_armed = false
 		_pan_center = _local_player.global_position
 		_camera.size = clampf(full_zoom, full_zoom_min, full_zoom_max)
 		_saved_anchors = [anchor_left, anchor_top, anchor_right, anchor_bottom]
@@ -182,21 +226,76 @@ func _unhandled_input(event: InputEvent) -> void:
 		var world_per_px := _camera.size / _sub_viewport.size.y
 		_pan_center.x -= event.relative.x * world_per_px
 		_pan_center.z -= event.relative.y * world_per_px
+		_drag_px += event.relative.length()
+	elif event.is_action_pressed("ui_accept"):
+		_toggle_waypoint(_dot_overlay.size * 0.5)
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed:
+			_drag_px = 0.0
+		elif _drag_px <= click_slop:
+			_toggle_waypoint(_dot_overlay.get_local_mouse_position())
 	elif event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			_camera.size = clampf(_camera.size * 0.9, full_zoom_min, full_zoom_max)
+			_zoom_full_map(0.9)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			_camera.size = clampf(_camera.size * 1.1, full_zoom_min, full_zoom_max)
+			_zoom_full_map(1.1)
+
+
+func _zoom_full_map(factor: float) -> void:
+	_camera.size = clampf(_camera.size * factor, full_zoom_min, full_zoom_max)
+
+
+## Set the waypoint at a spot on the full map, or clear it when that's where it already is.
+func _toggle_waypoint(map_pos: Vector2) -> void:
+	if !_can_set_waypoint():
+		return
+	if (
+		_gps_route.has_waypoint
+		and map_pos.distance_to(_camera.unproject_position(_gps_route.waypoint)) < full_icon_size
+	):
+		_gps_route.clear_waypoint()
+		return
+	_gps_route.set_waypoint(_camera.project_position(map_pos, height), _local_player)
+
+
+func _can_set_waypoint() -> bool:
+	return _gps_route.can_route() and _is_free_roam()
+
+
+func _is_free_roam() -> bool:
+	return _local_player.gamemode_manager.current_game_mode == GameModeType.Kind.FREE_ROAM
+
+
+func _update_control_hints() -> void:
+	_waypoint_hint.visible = _can_set_waypoint()
+	var gamepad := _local_player.input_controller.is_gamepad or DebugUtils.gamepad_prompts
+	# The mouse drags, scrolls and clicks, so its labels say so instead of showing a key.
+	for prompt: InputPrompt in [_zoom_in_prompt, _zoom_out_prompt, _waypoint_prompt]:
+		prompt.refresh(gamepad)
+		prompt.visible = prompt.visible and gamepad
+		prompt.set_held(Input.is_action_pressed(prompt.action))
+	_close_prompt.refresh(gamepad)
+	_pan_icons.visible = gamepad
+	_pan_label.text = tr("MAP_PAN" if gamepad else "MAP_PAN_DRAG")
+	_zoom_label.text = tr("MAP_ZOOM" if gamepad else "MAP_ZOOM_SCROLL")
+	_waypoint_label.text = tr("MAP_WAYPOINT_SET" if gamepad else "MAP_WAYPOINT_CLICK")
 
 
 func _process(delta: float):
 	if !_active:
 		return
 
+	# Events bring their own checkpoints.
+	if _gps_route.has_waypoint and !_is_free_roam():
+		_gps_route.clear_waypoint()
+	_gps_route.track(_local_player, delta)
+
 	if _expanded:
 		_update_full_map_camera(delta)
+		_update_control_hints()
 	else:
 		_update_follow_camera()
+	_map_drawing.follow(_camera)
 
 	_dot_overlay.queue_redraw()
 
@@ -212,11 +311,22 @@ func _update_follow_camera() -> void:
 
 
 ## North-up free-pan: look straight down at the pan target, world -Z as screen-up.
-## Gamepad pans via the camera stick (reused); mouse drag/scroll is in _unhandled_input.
+## Gamepad pans via either stick and zooms via gas / front brake (reused); mouse drag/scroll is in _unhandled_input.
 func _update_full_map_camera(delta: float) -> void:
 	var stick := Vector2(
 		Input.get_axis("cam_left", "cam_right"), Input.get_axis("cam_up", "cam_down")
 	)
+	# Gamepad only: the keyboard keeps riding the bike (see InputController._gather).
+	if _local_player.input_controller.is_gamepad:
+		var trigger := Input.get_axis("throttle_pct", "brake_front_pct")
+		if _zoom_armed:
+			_zoom_full_map(exp(trigger * map_zoom_rate * delta))
+		elif is_zero_approx(trigger):
+			_zoom_armed = true
+		stick += Vector2(
+			Input.get_axis("steer_left", "steer_right"), Input.get_axis("lean_forward", "lean_back")
+		)
+		stick = stick.limit_length(1.0)
 	_pan_center += Vector3(stick.x, 0.0, stick.y) * map_pan_rate * _camera.size * delta
 	var target := Vector3(_pan_center.x, 0.0, _pan_center.z)
 	_camera.look_at_from_position(target + Vector3.UP * height, target, Vector3.FORWARD)
@@ -233,6 +343,8 @@ func _draw_dots() -> void:
 		var pos := _draw_marker(m.pos, m.color, m.icon, 0.0, m.pin)
 		if _expanded and m.name != "":
 			draw_name_tag(_dot_overlay, m.name, pos)
+	if _expanded and _waypoint_prompt.visible and _can_set_waypoint():
+		_draw_crosshair()
 
 	# Last so it sits on top. Heading taken in screen space, so it reads right both camera-up
 	# and north-up.
@@ -242,6 +354,14 @@ func _draw_dots() -> void:
 		- _camera.unproject_position(self_pos)
 	)
 	_draw_marker(self_pos, COLOR_SELF, ICON_SELF, Vector2.UP.angle_to(screen_fwd))
+
+
+## Where a gamepad drops the waypoint.
+func _draw_crosshair() -> void:
+	var center := _dot_overlay.size * 0.5
+	for arm: Vector2 in [Vector2.RIGHT * dot_radius * 2.0, Vector2.DOWN * dot_radius * 2.0]:
+		_dot_overlay.draw_line(center - arm, center + arm, Color.BLACK, border_width * 3.0)
+		_dot_overlay.draw_line(center - arm, center + arm, Color.WHITE, border_width)
 
 
 ## Everything worth navigating to, besides yourself: {pos, color, icon, pin, name}. Shared with
@@ -269,7 +389,7 @@ func get_markers(expanded: bool) -> Array[Dictionary]:
 
 	# Event start circles (local level nodes), garages and gas stations.
 	# Only in free roam; a race hides them so its checkpoint marker stands alone.
-	if _local_player.gamemode_manager.current_game_mode == GameModeType.Kind.FREE_ROAM:
+	if _is_free_roam():
 		for circle in get_tree().get_nodes_in_group(UtilsConstants.GROUPS["EventCircles"]):
 			markers.append(marker(circle.global_position, COLOR_EVENT, ICON_EVENT, expanded))
 		_append_nearest_pinned(
@@ -289,6 +409,8 @@ func get_markers(expanded: bool) -> Array[Dictionary]:
 			expanded
 		)
 
+	if _gps_route.has_waypoint:
+		markers.append(marker(_gps_route.waypoint, COLOR_WAYPOINT, ICON_CHECKPOINT))
 	if has_checkpoint:
 		markers.append(marker(checkpoint_pos, COLOR_CHECKPOINT, ICON_CHECKPOINT))
 	if has_bonus_ramp:

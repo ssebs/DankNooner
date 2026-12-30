@@ -123,6 +123,10 @@ const NAME_PLAYER_COLOR: Color = UI_BLUE
 const NAME_BOT_COLOR: Color = UI_GREY
 ## Panel fills, darkest first; UI_GLASS also outlines HUD text.
 const UI_GLASS: Color = Color(0.02, 0.027, 0.06)
+## Drawn map: near-greys on UI_GLASS's hue, so only the roads, routes and blips have colour.
+const MAP_LAND: Color = Color(0.05, 0.055, 0.08)
+const MAP_WATER: Color = Color(0.08, 0.12, 0.18)
+const MAP_BUILDING: Color = Color(0.13, 0.145, 0.19)
 
 ## Set from MainGame.debug_demo_mode
 static var debug_demo_mode := false
