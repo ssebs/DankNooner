@@ -1,6 +1,6 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dahlhuw51785s"]
 
-[ext_resource type="Texture2D" path="res://resources/img/arrow_texture_mine/ArrowTexClear.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://fvef6ow02s34" path="res://resources/img/arrow_texture_mine/ArrowTexClear.png" id="1_tex"]
 
 [resource]
 transparency = 1

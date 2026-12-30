@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://d4msfqi2aivla"]
 
 [ext_resource type="Script" uid="uid://dvlipp7cnj3cb" path="res://levels/components/road_pieces/straight_road.gd" id="1_jxc6o"]
-[ext_resource type="ArrayMesh" uid="uid://bhec5h1u887rd" path="res://levels/assets/racetrack_collection_for_assetforge/no-walls.obj" id="2_nowll"]
-[ext_resource type="ArrayMesh" uid="uid://dq5ou4t2o6s5l" path="res://levels/assets/racetrack_collection_for_assetforge/wall-only.obj" id="3_wall"]
+[ext_resource type="ArrayMesh" uid="uid://bhec5h1u887rd" path="res://assets_excluded_from_export/racetrack_collection_for_assetforge/no-walls.obj" id="2_nowll"]
+[ext_resource type="ArrayMesh" uid="uid://dq5ou4t2o6s5l" path="res://assets_excluded_from_export/racetrack_collection_for_assetforge/wall-only.obj" id="3_wall"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wall"]
 resource_local_to_scene = true

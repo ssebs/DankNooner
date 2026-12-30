@@ -11,7 +11,7 @@
 [ext_resource type="Resource" uid="uid://cvkjasqlccy3m" path="res://resources/bikes/skins/mini_default_skin_definition.tres" id="5_mustt"]
 [ext_resource type="ArrayOccluder3D" uid="uid://dk2t8l5qa64dr" path="res://levels/racetracks/stunt_city_2/stunt_city_2.occ" id="6_fogay"]
 [ext_resource type="Script" uid="uid://p2mjdn2eyh12" path="res://resources/cars/car_skin_definition.gd" id="6_npoxx"]
-[ext_resource type="PackedScene" path="res://managers/gamemodes/gamemodeobjects/spawn_grid.tscn" id="6_spawn"]
+[ext_resource type="PackedScene" uid="uid://smq3i2ynkllq" path="res://managers/gamemodes/gamemodeobjects/spawn_grid.tscn" id="6_spawn"]
 [ext_resource type="Resource" uid="uid://b6b3rpheo44ce" path="res://resources/cars/skins/sedan_car_skin_definition.tres" id="7_6inqs"]
 [ext_resource type="PackedScene" uid="uid://d3s14g4hwge81" path="res://levels/components/props/business_2.tscn" id="7_f70nu"]
 [ext_resource type="PackedScene" uid="uid://i5gn7vx2atly" path="res://levels/components/props/gas_station.tscn" id="8_0oief"]
@@ -39,7 +39,7 @@
 [ext_resource type="PackedScene" uid="uid://mxwmcd3vtr5w" path="res://managers/gamemodes/gamemodeobjects/checkpoint_marker.tscn" id="26_rbjtq"]
 [ext_resource type="Script" uid="uid://bdb83jm5t82md" path="res://levels/components/traffic/traffic_intersection.gd" id="26_xe7c1"]
 [ext_resource type="PackedScene" uid="uid://d073032v4aawd" path="res://levels/components/props/traffic_light.tscn" id="27_rbjtq"]
-[ext_resource type="PackedScene" path="res://managers/gamemodes/gamemodeobjects/start_zone.tscn" id="28_nkpin"]
+[ext_resource type="PackedScene" uid="uid://bddn2vw4prkrl" path="res://managers/gamemodes/gamemodeobjects/start_zone.tscn" id="28_nkpin"]
 [ext_resource type="Script" uid="uid://pulnqxx1eaja" path="res://managers/gamemodes/gamemodeobjects/gamemode_event.gd" id="30_wiynk"]
 [ext_resource type="Script" uid="uid://bjt7k3nrl24c8" path="res://managers/gamemodes/challenges/race_challenge.gd" id="31_mustt"]
 [ext_resource type="Script" uid="uid://dr7rsj2xcl6ga" path="res://managers/gamemodes/resources/gamemode_event_definition.gd" id="32_npoxx"]
@@ -266,37 +266,37 @@ script = ExtResource("58_dbgtp")
 
 [node name="StuntCity2Terrain" parent="." unique_id=949869011 groups=["navigation_mesh_source_group"] instance=ExtResource("2_terrain")]
 
-[node name="barrier" parent="StuntCity2Terrain" index="0" unique_id=24629462]
+[node name="barrier" parent="StuntCity2Terrain" index="0" unique_id=2076285354]
 layers = 3
 
-[node name="bridge" parent="StuntCity2Terrain" index="1" unique_id=2028274263]
+[node name="bridge" parent="StuntCity2Terrain" index="1" unique_id=120712497]
 layers = 3
 
-[node name="concrete" parent="StuntCity2Terrain" index="2" unique_id=1992693767]
+[node name="concrete" parent="StuntCity2Terrain" index="2" unique_id=1815346078]
 layers = 3
 
-[node name="road" parent="StuntCity2Terrain" index="4" unique_id=1606202295]
+[node name="road" parent="StuntCity2Terrain" index="4" unique_id=1373367838]
 layers = 3
 
-[node name="StaticBody3D" parent="StuntCity2Terrain/road" index="0" unique_id=799785995]
+[node name="StaticBody3D" parent="StuntCity2Terrain/road" index="0" unique_id=341084520]
 collision_layer = 65
 
-[node name="sand" parent="StuntCity2Terrain" index="6" unique_id=620263755]
+[node name="sand" parent="StuntCity2Terrain" index="6" unique_id=1605921423]
 layers = 3
 
-[node name="StaticBody3D" parent="StuntCity2Terrain/sand" index="0" unique_id=306004035]
+[node name="StaticBody3D" parent="StuntCity2Terrain/sand" index="0" unique_id=15692262]
 collision_layer = 17
 
-[node name="terrain" parent="StuntCity2Terrain" index="8" unique_id=1339827236]
+[node name="terrain" parent="StuntCity2Terrain" index="8" unique_id=315126914]
 layers = 3
 
-[node name="StaticBody3D" parent="StuntCity2Terrain/terrain" index="0" unique_id=1426559517]
+[node name="StaticBody3D" parent="StuntCity2Terrain/terrain" index="0" unique_id=1681157079]
 collision_layer = 17
 
-[node name="water-deep" parent="StuntCity2Terrain" index="9" unique_id=1943027770]
+[node name="water-deep" parent="StuntCity2Terrain" index="9" unique_id=43645130]
 layers = 3
 
-[node name="water-shallow" parent="StuntCity2Terrain" index="10" unique_id=878696174]
+[node name="water-shallow" parent="StuntCity2Terrain" index="10" unique_id=1579685915]
 layers = 3
 
 [node name="Layout" type="Node3D" parent="." unique_id=886255338]
@@ -2274,97 +2274,97 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -89.
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1040, 80, 656)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514, -72.71826, -73.59028, -73.395355)
+snapped_heights = PackedFloat32Array(-72.73513, -72.718254, -73.59028, -73.51969)
 
 [node name="trees_-1040_1040" parent="Layout/Dressing/Trees" unique_id=960393546 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1040, 80, 1040)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-71.73514, -72.673515, -72.161255, -72.65606)
+snapped_heights = PackedFloat32Array(-71.73514, -72.67351, -72.16125, -72.65605)
 
 [node name="trees_-1040_1072" parent="Layout/Dressing/Trees" unique_id=483937415 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1040, 80, 1072)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514, -72.673515, -72.59027, -73.65607)
+snapped_heights = PackedFloat32Array(-72.73513, -72.67351, -72.59026, -73.65607)
 
 [node name="trees_-1008_-80" parent="Layout/Dressing/Trees" unique_id=276567211 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1008, 80, -80)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514, -72.673515, -72.59027, -72.9168)
+snapped_heights = PackedFloat32Array(-72.73513, -72.67351, -72.59026, -72.916794)
 
 [node name="trees_-1008_304" parent="Layout/Dressing/Trees" unique_id=921505174 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1008, 80, 304)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-73.735146, -72.673515, -73.59028, -72.87547)
+snapped_heights = PackedFloat32Array(-73.735146, -72.67351, -73.59028, -72.65605)
 
 [node name="trees_-1008_1072" parent="Layout/Dressing/Trees" unique_id=1807458389 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1008, 80, 1072)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514, -73.67352, -73.262634, -73.65607)
+snapped_heights = PackedFloat32Array(-72.73513, -73.67352, -73.262634, -73.65607)
 
 [node name="trees_-912_80" parent="Layout/Dressing/Trees" unique_id=926579437 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -912, 80, 80)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-76.13573, -75.67352, -75.262665, -75.436676)
+snapped_heights = PackedFloat32Array(-76.13573, -75.67352, -75.59028, -75.43668)
 
 [node name="trees_-912_112" parent="Layout/Dressing/Trees" unique_id=878738690 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -912, 80, 112)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-76.21151, -75.67352, -75.59028, -75.436676)
+snapped_heights = PackedFloat32Array(-76.2115, -75.67352, -75.59028, -75.43668)
 
 [node name="trees_-880_16" parent="Layout/Dressing/Trees" unique_id=1742517104 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -880, 80, 16)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.735146, -74.67352, -74.59028, -74.65607)
+snapped_heights = PackedFloat32Array(-75.13573, -74.673515, -74.59027, -74.65606)
 
 [node name="trees_-880_48" parent="Layout/Dressing/Trees" unique_id=2093194650 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -880, 80, 48)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.735146, -74.673515, -74.59028, -74.43666)
+snapped_heights = PackedFloat32Array(-75.211494, -74.67351, -74.59027, -74.43665)
 
 [node name="trees_-880_80" parent="Layout/Dressing/Trees" unique_id=1595833104 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -880, 80, 80)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.735146, -74.673515, -74.59028, -73.65607)
+snapped_heights = PackedFloat32Array(-74.8109, -74.67351, -74.59027, -73.65607)
 
 [node name="trees_-880_112" parent="Layout/Dressing/Trees" unique_id=1496248385 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -880, 80, 112)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.735146, -74.673515, -74.26265, -73.65607)
+snapped_heights = PackedFloat32Array(-74.73514, -74.67351, -74.26264, -73.65607)
 
 [node name="trees_-848_16" parent="Layout/Dressing/Trees" unique_id=1866375384 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -848, 80, 16)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.735146, -74.14339, -74.59028, -73.65607)
+snapped_heights = PackedFloat32Array(-74.73514, -74.14338, -74.59027, -73.65607)
 
 [node name="trees_-848_48" parent="Layout/Dressing/Trees" unique_id=395268481 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -848, 80, 48)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.21147, -73.673515, -73.59028, -73.65607)
+snapped_heights = PackedFloat32Array(-74.211464, -73.673515, -73.59028, -73.65607)
 
 [node name="trees_-848_80" parent="Layout/Dressing/Trees" unique_id=54048224 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -848, 80, 80)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-73.735146, -73.673515, -73.59028, -72.65606)
+snapped_heights = PackedFloat32Array(-73.735146, -73.673515, -73.59028, -72.65605)
 
 [node name="trees_-848_112" parent="Layout/Dressing/Trees" unique_id=1875518349 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -848, 80, 112)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-73.735146, -73.673515, -73.26272, -72.65606)
+snapped_heights = PackedFloat32Array(-73.735146, -73.673515, -73.26272, -72.65605)
 
 [node name="trees_-848_144" parent="Layout/Dressing/Trees" unique_id=1594692503 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -848, 80, 144)
@@ -2382,67 +2382,67 @@ snapped_heights = PackedFloat32Array(-73.735146, -73.67352, -73.59028, -73.65607
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -848, 80, 208)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.135735, -74.09868, -73.59028, -73.916824)
+snapped_heights = PackedFloat32Array(-74.13573, -74.09867, -73.59028, -73.91682)
 
 [node name="trees_-848_240" parent="Layout/Dressing/Trees" unique_id=1697977969 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -848, 80, 240)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.735146, -74.67352, -74.59028, -74.65607)
+snapped_heights = PackedFloat32Array(-74.73514, -74.673515, -74.59027, -74.65606)
 
 [node name="trees_-816_16" parent="Layout/Dressing/Trees" unique_id=1210677216 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -816, 80, 16)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.735146, -73.67352, -74.59028, -73.65607)
+snapped_heights = PackedFloat32Array(-74.73514, -73.67352, -74.59027, -73.65607)
 
 [node name="trees_-816_48" parent="Layout/Dressing/Trees" unique_id=724296938 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -816, 80, 48)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-73.735146, -73.1434, -73.59028, -72.65606)
+snapped_heights = PackedFloat32Array(-73.735146, -73.1434, -73.59028, -72.65605)
 
 [node name="trees_-816_80" parent="Layout/Dressing/Trees" unique_id=803104357 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -816, 80, 80)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-72.81095, -72.673515, -72.59027, -72.65606)
+snapped_heights = PackedFloat32Array(-72.81094, -72.67351, -72.59026, -72.65605)
 
 [node name="trees_-816_112" parent="Layout/Dressing/Trees" unique_id=1074286 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -816, 80, 112)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514, -72.673515, -72.59027, -72.65606)
+snapped_heights = PackedFloat32Array(-72.73513, -72.67351, -72.59026, -72.65605)
 
 [node name="trees_-816_144" parent="Layout/Dressing/Trees" unique_id=845306389 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -816, 80, 144)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514, -72.673515, -72.59027, -72.65606)
+snapped_heights = PackedFloat32Array(-72.73513, -72.67351, -72.59026, -72.65605)
 
 [node name="trees_-816_176" parent="Layout/Dressing/Trees" unique_id=1807852993 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -816, 80, 176)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514, -73.09869, -72.59027, -72.91682)
+snapped_heights = PackedFloat32Array(-72.73513, -73.09869, -72.59026, -72.91681)
 
 [node name="trees_-784_16" parent="Layout/Dressing/Trees" unique_id=1884415998 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -784, 80, 16)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.735146, -73.67352, -74.59028, -73.65607)
+snapped_heights = PackedFloat32Array(-74.73514, -73.67352, -74.59027, -73.65607)
 
 [node name="trees_-784_176" parent="Layout/Dressing/Trees" unique_id=470224856 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -784, 80, 176)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514, -72.673515, -72.59027, -72.91682)
+snapped_heights = PackedFloat32Array(-72.73513, -72.67351, -72.59026, -72.91682)
 
 [node name="trees_-400_176" parent="Layout/Dressing/Trees" unique_id=1789547185 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -400, 80, 176)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514, -72.673515, -72.59027, -72.65606)
+snapped_heights = PackedFloat32Array(-72.73513, -72.67351, -72.59026, -72.87541)
 
 [node name="trees_-400_208" parent="Layout/Dressing/Trees" unique_id=1398577951 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -400, 80, 208)
@@ -2454,115 +2454,115 @@ snapped_heights = PackedFloat32Array(-73.735146, -73.67352, -73.161285, -73.6560
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -400, 80, 240)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.135735, -74.67352, -74.1613, -74.916824)
+snapped_heights = PackedFloat32Array(-74.135735, -74.673515, -74.16129, -74.91682)
 
 [node name="trees_-368_16" parent="Layout/Dressing/Trees" unique_id=1410668565 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -368, 80, 16)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.735146, -73.67352, -74.59028, -73.65607)
+snapped_heights = PackedFloat32Array(-74.73514, -73.67352, -74.59027, -73.87546)
 
 [node name="trees_-368_144" parent="Layout/Dressing/Trees" unique_id=636885169 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -368, 80, 144)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514, -72.673515, -72.59027, -72.65606)
+snapped_heights = PackedFloat32Array(-72.73513, -72.67351, -72.59026, -72.91682)
 
 [node name="trees_-368_240" parent="Layout/Dressing/Trees" unique_id=1398624668 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -368, 80, 240)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.135735, -74.67352, -74.1613, -74.916824)
+snapped_heights = PackedFloat32Array(-74.135735, -74.673515, -74.16129, -74.91682)
 
 [node name="trees_-304_720" parent="Layout/Dressing/Trees" unique_id=1805482117 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -304, 80, 720)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-75.18302, -76.67353, -76.161255, -76.656075)
+snapped_heights = PackedFloat32Array(-75.183014, -76.673515, -76.16125, -76.65606)
 
 [node name="trees_-272_-80" parent="Layout/Dressing/Trees" unique_id=1499083987 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -272, 80, -80)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-75.211555, -74.67352, -74.262726, -73.91681)
+snapped_heights = PackedFloat32Array(-75.211555, -74.673515, -74.26272, -73.9168)
 
 [node name="trees_-272_720" parent="Layout/Dressing/Trees" unique_id=534804630 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -272, 80, 720)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-76.6593, -76.67353, -76.59029, -76.87541)
+snapped_heights = PackedFloat32Array(-76.65929, -76.673515, -76.59027, -76.875404)
 
 [node name="trees_-272_976" parent="Layout/Dressing/Trees" unique_id=1540615090 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -272, 80, 976)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-76.73515, -76.67353, -76.59029, nan)
+snapped_heights = PackedFloat32Array(-76.81098, -76.673515, -76.59027, -76.65606)
 
 [node name="trees_-144_496" parent="Layout/Dressing/Trees" unique_id=590680719 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144, 80, 496)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-76.13569, -76.67353, -76.4888, -76.656075)
+snapped_heights = PackedFloat32Array(-76.13568, -76.673515, -76.48879, -76.65606)
 
 [node name="trees_-144_528" parent="Layout/Dressing/Trees" unique_id=1590711656 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144, 80, 528)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-77.2115, -77.6735, -77.16124, -77.656044)
+snapped_heights = PackedFloat32Array(-77.211494, -77.6735, -77.16123, -77.656044)
 
 [node name="trees_-144_560" parent="Layout/Dressing/Trees" unique_id=52064090 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144, 80, 560)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-78.13566, -78.62876, -77.590256, -77.91675)
+snapped_heights = PackedFloat32Array(-78.13566, -78.62877, -77.590256, -77.91675)
 
 [node name="trees_-144_592" parent="Layout/Dressing/Trees" unique_id=798480386 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144, 80, 592)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-78.73513, -78.67351, -78.59026, -78.65605)
+snapped_heights = PackedFloat32Array(-78.73514, -78.673515, -78.59027, -78.65606)
 
 [node name="trees_-144_848" parent="Layout/Dressing/Trees" unique_id=1056821498 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144, 80, 848)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-75.25877, -74.67352, -75.019295, -74.65607)
+snapped_heights = PackedFloat32Array(-75.258766, -74.673515, -75.01929, -74.65606)
 
 [node name="trees_-144_880" parent="Layout/Dressing/Trees" unique_id=1644118755 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144, 80, 880)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.735146, -77.00925, -74.59028, -77.698944)
+snapped_heights = PackedFloat32Array(-74.73514, -77.00924, -74.59027, -77.69894)
 
 [node name="trees_-144_976" parent="Layout/Dressing/Trees" unique_id=305261064 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -144, 80, 976)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-75.65934, nan, -75.59028, -76.656075)
+snapped_heights = PackedFloat32Array(-75.65933, -76.628784, -75.59028, -76.65606)
 
 [node name="trees_-112_464" parent="Layout/Dressing/Trees" unique_id=906144132 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112, 80, 464)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-75.735146, -76.2036, -75.59028, -76.68759)
+snapped_heights = PackedFloat32Array(-75.735146, -76.20359, -75.59028, -76.65606)
 
 [node name="trees_-112_496" parent="Layout/Dressing/Trees" unique_id=458751556 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112, 80, 496)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-76.73515, -76.67353, -76.59029, -76.656075)
+snapped_heights = PackedFloat32Array(-76.73514, -76.673515, -76.59027, -76.65606)
 
 [node name="trees_-112_528" parent="Layout/Dressing/Trees" unique_id=271677349 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112, 80, 528)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-76.73515, -77.09869, -76.59029, -76.656075)
+snapped_heights = PackedFloat32Array(-76.73514, -77.09868, -76.59027, -76.65606)
 
 [node name="trees_-112_560" parent="Layout/Dressing/Trees" unique_id=2070044900 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112, 80, 560)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-77.73512, -77.6735, -77.262695, -77.43669)
+snapped_heights = PackedFloat32Array(-77.73512, -77.6735, -77.26269, -77.43669)
 
 [node name="trees_-112_592" parent="Layout/Dressing/Trees" unique_id=281780454 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112, 80, 592)
@@ -2574,13 +2574,13 @@ snapped_heights = PackedFloat32Array(-77.73512, -77.6735, -77.590256, -77.43669)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112, 80, 848)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-75.735146, -75.67352, -75.59028, -75.875435)
+snapped_heights = PackedFloat32Array(-75.735146, -75.67352, -75.59028, -75.87543)
 
 [node name="trees_-112_976" parent="Layout/Dressing/Trees" unique_id=308264732 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -112, 80, 976)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-75.735146, nan, -76.488846, -76.656075)
+snapped_heights = PackedFloat32Array(-75.735146, -76.673515, -76.48884, -76.65606)
 
 [node name="trees_-16_-80" parent="Layout/Dressing/Trees" unique_id=1864940846 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 80, -80)
@@ -2592,25 +2592,25 @@ snapped_heights = PackedFloat32Array(-78.2588, -77.6735, -78.59027, -77.656044)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 80, 48)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-75.6441, -74.14333, -74.59028, -73.39532)
+snapped_heights = PackedFloat32Array(-75.33456, -74.143326, -75.019264, -73.39532)
 
 [node name="trees_-16_176" parent="Layout/Dressing/Trees" unique_id=1640732631 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 80, 176)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.733055, -72.673515, -73.01926, -72.43673)
+snapped_heights = PackedFloat32Array(-74.135735, -72.67351, -73.01925, -72.43672)
 
 [node name="trees_-16_208" parent="Layout/Dressing/Trees" unique_id=95028206 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 80, 208)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.921745, -73.098625, -72.59027, -72.43673)
+snapped_heights = PackedFloat32Array(-74.21147, -73.09862, -72.59026, -72.43672)
 
 [node name="trees_-16_240" parent="Layout/Dressing/Trees" unique_id=31435942 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 80, 240)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.92459, -73.67352, -73.262665, -73.43673)
+snapped_heights = PackedFloat32Array(-74.21147, -73.67352, -73.262665, -73.43673)
 
 [node name="trees_16_-80" parent="Layout/Dressing/Trees" unique_id=1466501563 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, -80)
@@ -2622,67 +2622,67 @@ snapped_heights = PackedFloat32Array(-78.73514, -77.6735, -78.59027, -77.656044)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, 48)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.334564, -73.14341, -74.01927, -72.65606)
+snapped_heights = PackedFloat32Array(-74.41038, -73.143394, -74.01927, -72.43671)
 
 [node name="trees_16_176" parent="Layout/Dressing/Trees" unique_id=61756932 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, 176)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-70.83957, -71.098694, -70.161285, -70.217354)
+snapped_heights = PackedFloat32Array(-70.83957, -71.09868, -70.16128, -70.21735)
 
 [node name="trees_16_208" parent="Layout/Dressing/Trees" unique_id=2121172157 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, 208)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-71.73514, -71.098694, -70.59027, -70.17595)
+snapped_heights = PackedFloat32Array(-71.73514, -71.09868, -70.590256, -70.17595)
 
 [node name="trees_16_336" parent="Layout/Dressing/Trees" unique_id=1091166858 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, 336)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.21154, -73.62883, -72.26271, -72.21736)
+snapped_heights = PackedFloat32Array(-74.21154, -73.62883, -72.262695, -72.21735)
 
 [node name="trees_16_368" parent="Layout/Dressing/Trees" unique_id=1585297206 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, 368)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-75.21155, -74.0987, -73.26271, -72.436714)
+snapped_heights = PackedFloat32Array(-75.21155, -74.098694, -73.26271, -72.43671)
 
 [node name="trees_16_400" parent="Layout/Dressing/Trees" unique_id=382218460 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, 400)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-75.61215, -74.62883, -73.26271, -73.43671)
+snapped_heights = PackedFloat32Array(-75.612144, -74.62883, -73.26271, -73.43671)
 
 [node name="trees_16_432" parent="Layout/Dressing/Trees" unique_id=253839468 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, 432)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-75.68796, -74.67352, -74.26272, -73.43671)
+snapped_heights = PackedFloat32Array(-75.68794, -74.673515, -74.2627, -73.43671)
 
 [node name="trees_16_464" parent="Layout/Dressing/Trees" unique_id=749313842 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, 464)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-75.28742, -74.67352, -74.26272, -73.65607)
+snapped_heights = PackedFloat32Array(-75.28741, -74.673515, -74.2627, -73.65607)
 
 [node name="trees_16_496" parent="Layout/Dressing/Trees" unique_id=248125029 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, 496)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-75.21155, -74.67352, -74.26272, -73.65607)
+snapped_heights = PackedFloat32Array(-75.21155, -74.673515, -74.2627, -73.65607)
 
 [node name="trees_16_528" parent="Layout/Dressing/Trees" unique_id=1139684316 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, 528)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.81101, -74.143456, -74.26272, -73.65607)
+snapped_heights = PackedFloat32Array(-74.811005, -74.14345, -74.2627, -73.65607)
 
 [node name="trees_16_560" parent="Layout/Dressing/Trees" unique_id=1719725241 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, 560)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-74.735146, -73.67352, -73.59028, -73.65607)
+snapped_heights = PackedFloat32Array(-74.73514, -73.67352, -73.59028, -73.65607)
 
 [node name="trees_16_592" parent="Layout/Dressing/Trees" unique_id=140830135 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, 592)
@@ -2694,13 +2694,13 @@ snapped_heights = PackedFloat32Array(-74.21154, -73.67352, -73.59028, -73.65607)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, 720)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-75.659294, -75.67352, -75.59028, -75.65607)
+snapped_heights = PackedFloat32Array(-75.13569, -75.67352, -75.161255, -75.91678)
 
 [node name="trees_16_848" parent="Layout/Dressing/Trees" unique_id=280145152 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, 848)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-78.73513, -78.67351, -78.59026, -78.65605)
+snapped_heights = PackedFloat32Array(-78.73514, -78.673515, -78.59027, -78.65606)
 
 [node name="trees_16_976" parent="Layout/Dressing/Trees" unique_id=337292970 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 80, 976)
@@ -2712,55 +2712,55 @@ snapped_heights = PackedFloat32Array(-77.73512, -77.6735, -77.590256, -77.395325
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 80, -80)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-77.73512, -77.143394, -77.590256, -76.17595)
+snapped_heights = PackedFloat32Array(-77.73512, -77.14339, -77.590256, -76.17595)
 
 [node name="trees_48_336" parent="Layout/Dressing/Trees" unique_id=2095372376 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 80, 336)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-70.21152, -69.09867, -67.26268, -66.21729)
+snapped_heights = PackedFloat32Array(-70.21151, -69.09867, -67.26268, -66.21731)
 
 [node name="trees_48_368" parent="Layout/Dressing/Trees" unique_id=1868747483 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 80, 368)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-70.687904, -69.52383, -67.9351, -66.69743)
+snapped_heights = PackedFloat32Array(-70.6879, -69.523834, -67.93511, -66.69745)
 
 [node name="trees_48_400" parent="Layout/Dressing/Trees" unique_id=217475902 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 80, 400)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-71.21152, -70.09868, -68.26268, -67.21729)
+snapped_heights = PackedFloat32Array(-71.21151, -70.09867, -68.262695, -67.2173)
 
 [node name="trees_48_432" parent="Layout/Dressing/Trees" unique_id=1965487970 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 80, 432)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-71.687904, -71.09868, -68.9351, -68.69743)
+snapped_heights = PackedFloat32Array(-71.68788, -71.09866, -68.935104, -68.69744)
 
 [node name="trees_48_464" parent="Layout/Dressing/Trees" unique_id=720703326 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 80, 464)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-72.21152, -72.09868, -70.262695, -70.43668)
+snapped_heights = PackedFloat32Array(-72.21151, -72.09867, -70.26268, -70.436676)
 
 [node name="trees_48_496" parent="Layout/Dressing/Trees" unique_id=1644768409 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 80, 496)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-73.21152, -72.62876, -71.26269, -71.43668)
+snapped_heights = PackedFloat32Array(-73.21152, -72.62875, -71.26268, -71.436676)
 
 [node name="trees_48_528" parent="Layout/Dressing/Trees" unique_id=500603876 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 80, 528)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-73.21152, -73.09868, -72.26269, -72.43668)
+snapped_heights = PackedFloat32Array(-73.21152, -73.09867, -72.26267, -72.436676)
 
 [node name="trees_48_560" parent="Layout/Dressing/Trees" unique_id=1390555889 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 80, 560)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-73.735146, -73.62878, -72.59027, -72.91676)
+snapped_heights = PackedFloat32Array(-73.735146, -73.62878, -72.59026, -72.91676)
 
 [node name="trees_48_592" parent="Layout/Dressing/Trees" unique_id=1773367663 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 80, 592)
@@ -2772,121 +2772,121 @@ snapped_heights = PackedFloat32Array(-73.735146, -73.67352, -73.59028, -73.65607
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 80, 720)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-75.735146, -75.67352, -75.59028, -75.65607)
+snapped_heights = PackedFloat32Array(-75.1357, -75.67352, -75.161255, -75.91678)
 
 [node name="trees_48_848" parent="Layout/Dressing/Trees" unique_id=233845759 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 80, 848)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-78.73513, -78.67351, -78.59026, -78.43667)
+snapped_heights = PackedFloat32Array(-78.73514, -78.673515, -78.59027, -78.436676)
 
 [node name="trees_48_880" parent="Layout/Dressing/Trees" unique_id=2097190214 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 80, 880)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-78.73513, -78.67351, -78.59026, -78.43667)
+snapped_heights = PackedFloat32Array(-78.73514, -78.673515, -78.59027, -78.436676)
 
 [node name="trees_48_976" parent="Layout/Dressing/Trees" unique_id=1666033603 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 80, 976)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-77.73512, -76.71826, -77.590256, -76.656075)
+snapped_heights = PackedFloat32Array(-77.73512, -76.71825, -77.590256, -76.65606)
 
 [node name="trees_80_-80" parent="Layout/Dressing/Trees" unique_id=1596311839 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 80, -80)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-76.73515, -75.14338, -75.59028, -74.436676)
+snapped_heights = PackedFloat32Array(-76.73514, -75.14337, -75.59028, -74.43667)
 
 [node name="trees_80_336" parent="Layout/Dressing/Trees" unique_id=590661461 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 80, 336)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-64.21151, -62.523796, -60.935055, -59.217278)
+snapped_heights = PackedFloat32Array(-64.2115, -62.52378, -60.93506, -59.217278)
 
 [node name="trees_80_368" parent="Layout/Dressing/Trees" unique_id=780787902 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 80, 368)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-64.21151, -62.523796, -60.935055, -59.217278)
+snapped_heights = PackedFloat32Array(-64.2115, -62.52379, -60.93506, -59.217278)
 
 [node name="trees_80_400" parent="Layout/Dressing/Trees" unique_id=1245604959 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 80, 400)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-64.687874, -63.523785, -60.935055, -60.217274)
+snapped_heights = PackedFloat32Array(-64.68786, -63.523792, -60.93506, -60.217266)
 
 [node name="trees_80_432" parent="Layout/Dressing/Trees" unique_id=572986273 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 80, 432)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-65.68785, -65.053955, -62.50609, -62.21729)
+snapped_heights = PackedFloat32Array(-65.68787, -65.05396, -62.506065, -62.217266)
 
 [node name="trees_80_464" parent="Layout/Dressing/Trees" unique_id=505128373 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 80, 464)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-67.61203, -67.053894, -64.506004, -65.21727)
+snapped_heights = PackedFloat32Array(-67.612045, -67.0539, -64.506004, -65.21726)
 
 [node name="trees_80_496" parent="Layout/Dressing/Trees" unique_id=636259742 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 80, 496)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-69.211494, -69.09864, -66.935036, -67.697365)
+snapped_heights = PackedFloat32Array(-69.2115, -69.09865, -66.93504, -67.69737)
 
 [node name="trees_80_528" parent="Layout/Dressing/Trees" unique_id=1124502407 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 80, 528)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-71.13567, -71.098656, -69.26266, -70.43667)
+snapped_heights = PackedFloat32Array(-71.135666, -71.09864, -69.26266, -70.43666)
 
 [node name="trees_80_560" parent="Layout/Dressing/Trees" unique_id=1131332898 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 80, 560)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-72.2115, -72.62877, -71.262665, -72.43667)
+snapped_heights = PackedFloat32Array(-72.211494, -72.62876, -71.26266, -72.43666)
 
 [node name="trees_80_592" parent="Layout/Dressing/Trees" unique_id=1622336840 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 80, 592)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-73.13568, -73.67352, -72.59027, -73.65607)
+snapped_heights = PackedFloat32Array(-73.13568, -73.67352, -72.59026, -73.65607)
 
 [node name="trees_112_336" parent="Layout/Dressing/Trees" unique_id=1105910582 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 80, 336)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-56.687817, -54.523735, -52.935005, -51.217266)
+snapped_heights = PackedFloat32Array(-56.687824, -54.523735, -52.935013, -51.21727)
 
 [node name="trees_112_368" parent="Layout/Dressing/Trees" unique_id=2059001821 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 80, 368)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-56.687817, -54.52374, -52.935005, -51.217266)
+snapped_heights = PackedFloat32Array(-56.687824, -54.52374, -52.935013, -51.21727)
 
 [node name="trees_112_400" parent="Layout/Dressing/Trees" unique_id=387621891 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 80, 400)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-56.687817, -55.52374, -52.935005, -52.47803)
+snapped_heights = PackedFloat32Array(-56.687824, -55.523743, -52.935013, -52.47804)
 
 [node name="trees_112_432" parent="Layout/Dressing/Trees" unique_id=2034324810 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 80, 432)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-58.687824, -58.053947, -54.935013, -55.478024)
+snapped_heights = PackedFloat32Array(-58.687824, -58.05394, -54.935013, -55.47802)
 
 [node name="trees_112_464" parent="Layout/Dressing/Trees" unique_id=545260136 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 80, 464)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-61.088367, -61.479, -57.833607, -59.47798)
+snapped_heights = PackedFloat32Array(-61.088364, -61.478985, -57.83359, -59.477978)
 
 [node name="trees_112_496" parent="Layout/Dressing/Trees" unique_id=1555977071 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 112, 80, 496)
 size = 32
 density = 2
-snapped_heights = PackedFloat32Array(-64.08835, -65.05386, -61.833614, -63.697365)
+snapped_heights = PackedFloat32Array(-64.08835, -65.05387, -61.8336, -63.47797)
 
 [node name="trees_-420_642" parent="Layout/Dressing/Trees" unique_id=1633479071 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -420, 80, 642)
@@ -2898,13 +2898,13 @@ snapped_heights = PackedFloat32Array(-69.73514)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -440, 80, 642)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-70.38568)
+snapped_heights = PackedFloat32Array(-70.38567)
 
 [node name="trees_-460_642" parent="Layout/Dressing/Trees" unique_id=51712195 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -460, 80, 642)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-70.73514)
+snapped_heights = PackedFloat32Array(-70.73512)
 
 [node name="trees_-580_642" parent="Layout/Dressing/Trees" unique_id=1916950700 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -580, 80, 642)
@@ -2922,7 +2922,7 @@ snapped_heights = PackedFloat32Array(-73.735146)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -660, 80, 642)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514)
+snapped_heights = PackedFloat32Array(-72.73513)
 
 [node name="trees_-680_642" parent="Layout/Dressing/Trees" unique_id=2053282016 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -680, 80, 642)
@@ -2934,19 +2934,19 @@ snapped_heights = PackedFloat32Array(-71.73514)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -720, 80, 642)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-70.73514)
+snapped_heights = PackedFloat32Array(-70.73512)
 
 [node name="trees_-840_642" parent="Layout/Dressing/Trees" unique_id=526082700 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -840, 80, 642)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-70.21154)
+snapped_heights = PackedFloat32Array(-70.21153)
 
 [node name="trees_-920_642" parent="Layout/Dressing/Trees" unique_id=1288334217 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -920, 80, 642)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514)
+snapped_heights = PackedFloat32Array(-72.73513)
 
 [node name="trees_-940_642" parent="Layout/Dressing/Trees" unique_id=119363299 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -940.27, 80, 642)
@@ -2982,7 +2982,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1015.37, 80, 1012.77)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-71.72937)
+snapped_heights = PackedFloat32Array(-71.72817)
 
 [node name="trees_-989_1003" parent="Layout/Dressing/Trees" unique_id=996270972 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -989.3, 80, 1002.57)
@@ -2994,19 +2994,19 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -996.34, 80, 1038.36)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-72.332436)
+snapped_heights = PackedFloat32Array(-72.33903)
 
 [node name="trees_-979_1017" parent="Layout/Dressing/Trees" unique_id=1894921059 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -978.66, 80, 1016.64)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-72.38631)
+snapped_heights = PackedFloat32Array(-72.62832)
 
 [node name="trees_-724_1026" parent="Layout/Dressing/Trees" unique_id=967096127 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -724, 80, 1026)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-70.758804)
+snapped_heights = PackedFloat32Array(-70.75879)
 
 [node name="trees_-704_1026" parent="Layout/Dressing/Trees" unique_id=1886971228 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -704, 80, 1026)
@@ -3030,19 +3030,19 @@ snapped_heights = PackedFloat32Array(-71.73514)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -584, 80, 1026)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514)
+snapped_heights = PackedFloat32Array(-72.73513)
 
 [node name="trees_-564_1026" parent="Layout/Dressing/Trees" unique_id=1191808278 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -564, 80, 1026)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514)
+snapped_heights = PackedFloat32Array(-72.73513)
 
 [node name="trees_-524_1026" parent="Layout/Dressing/Trees" unique_id=218995380 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -524, 80, 1026)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-72.3857)
+snapped_heights = PackedFloat32Array(-72.38569)
 
 [node name="trees_94_84" parent="Layout/Dressing/Trees" unique_id=374448017 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94, 80, 84)
@@ -3072,7 +3072,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.59, 80, 206.61)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-65.28589)
+snapped_heights = PackedFloat32Array(-65.2859)
 
 [node name="trees_81_226" parent="Layout/Dressing/Trees" unique_id=2066322932 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 81.39, 80, 226.41)
@@ -3084,7 +3084,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.24, 80, 234.96)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-69.05652)
+snapped_heights = PackedFloat32Array(-69.056526)
 
 [node name="trees_53_255" parent="Layout/Dressing/Trees" unique_id=616136307 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.04, 80, 254.76)
@@ -3096,7 +3096,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.06, 80, 249.14)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-70.82903)
+snapped_heights = PackedFloat32Array(-70.82902)
 
 [node name="trees_39_269" parent="Layout/Dressing/Trees" unique_id=1929460914 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.86, 80, 268.94)
@@ -3108,7 +3108,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.89, 80, 263.32)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-72.6003)
+snapped_heights = PackedFloat32Array(-72.60029)
 
 [node name="trees_25_283" parent="Layout/Dressing/Trees" unique_id=1502108739 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.68, 80, 283.11)
@@ -3132,7 +3132,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.47, 80, 291.67)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-75.34954)
+snapped_heights = PackedFloat32Array(-75.145226)
 
 [node name="trees_-4_311" parent="Layout/Dressing/Trees" unique_id=1354087342 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.67, 80, 311.47)
@@ -3150,7 +3150,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80.18, 80, 348.38)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(nan)
+snapped_heights = PackedFloat32Array(-76.236275)
 
 [node name="trees_-94_363" parent="Layout/Dressing/Trees" unique_id=816122934 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94.36, 80, 362.56)
@@ -3180,7 +3180,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -136.89, 80, 405.09)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-74.735146)
+snapped_heights = PackedFloat32Array(-74.73514)
 
 [node name="trees_-117_425" parent="Layout/Dressing/Trees" unique_id=1036990903 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -117.09, 80, 424.89)
@@ -3192,7 +3192,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -165.24, 80, 433.44)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-75.18441)
+snapped_heights = PackedFloat32Array(-75.1844)
 
 [node name="trees_-145_453" parent="Layout/Dressing/Trees" unique_id=1372631066 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -145.44, 80, 453.24)
@@ -3240,7 +3240,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -264.48, 80, 532.68)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-77.184265)
+snapped_heights = PackedFloat32Array(-77.18426)
 
 [node name="trees_-245_552" parent="Layout/Dressing/Trees" unique_id=761833927 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -244.68, 80, 552.48)
@@ -3252,7 +3252,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -278.66, 80, 546.86)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-76.73515)
+snapped_heights = PackedFloat32Array(-76.73514)
 
 [node name="trees_-259_567" parent="Layout/Dressing/Trees" unique_id=659554837 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -258.86, 80, 566.66)
@@ -3264,7 +3264,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -292.84, 80, 561.04)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-76.73515)
+snapped_heights = PackedFloat32Array(-76.73514)
 
 [node name="trees_-273_581" parent="Layout/Dressing/Trees" unique_id=938238448 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -273.04, 80, 580.84)
@@ -3276,7 +3276,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -307.01, 80, 575.21)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-75.88257)
+snapped_heights = PackedFloat32Array(-75.88256)
 
 [node name="trees_-287_595" parent="Layout/Dressing/Trees" unique_id=1748978092 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -287.21, 80, 595.01)
@@ -3288,7 +3288,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -321.19, 80, 589.39)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-75.18435)
+snapped_heights = PackedFloat32Array(-75.18434)
 
 [node name="trees_-301_609" parent="Layout/Dressing/Trees" unique_id=190910188 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -301.39, 80, 609.19)
@@ -3330,13 +3330,13 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -765, 80, 708)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-70.73514)
+snapped_heights = PackedFloat32Array(-70.73512)
 
 [node name="trees_-765_728" parent="Layout/Dressing/Trees" unique_id=1395395693 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -765, 80, 728)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-70.73514)
+snapped_heights = PackedFloat32Array(-70.73512)
 
 [node name="trees_-765_748" parent="Layout/Dressing/Trees" unique_id=1002770420 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -765, 80, 748)
@@ -3378,7 +3378,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -637, 80, 888)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-71.53347)
+snapped_heights = PackedFloat32Array(-71.533455)
 
 [node name="trees_-611_888" parent="Layout/Dressing/Trees" unique_id=1964205778 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -611, 80, 888)
@@ -3390,7 +3390,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -637, 80, 968)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-70.73514)
+snapped_heights = PackedFloat32Array(-71.33457)
 
 [node name="trees_-611_968" parent="Layout/Dressing/Trees" unique_id=7429764 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -611, 80, 968)
@@ -3426,7 +3426,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -509, 80, 888)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-72.23321)
+snapped_heights = PackedFloat32Array(-72.2332)
 
 [node name="trees_-483_888" parent="Layout/Dressing/Trees" unique_id=834816084 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -483, 80, 888)
@@ -3438,7 +3438,7 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -509, 80, 968)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-71.1357)
+snapped_heights = PackedFloat32Array(-71.13569)
 
 [node name="trees_-355_808" parent="Layout/Dressing/Trees" unique_id=822849232 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -355, 80, 808)
@@ -3492,7 +3492,7 @@ snapped_heights = PackedFloat32Array(-69.73514)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -916, 80, 899)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-70.73514)
+snapped_heights = PackedFloat32Array(-70.73512)
 
 [node name="trees_-856_899" parent="Layout/Dressing/Trees" unique_id=1261476155 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -856, 80, 899)
@@ -3528,19 +3528,19 @@ snapped_heights = PackedFloat32Array(-73.735146)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -716, 80, 899)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514)
+snapped_heights = PackedFloat32Array(-72.73513)
 
 [node name="trees_-696_899" parent="Layout/Dressing/Trees" unique_id=394956664 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -696, 80, 899)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-72.21154)
+snapped_heights = PackedFloat32Array(-72.21153)
 
 [node name="trees_-656_899" parent="Layout/Dressing/Trees" unique_id=712281154 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -656, 80, 899)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-70.73514)
+snapped_heights = PackedFloat32Array(-70.73512)
 
 [node name="trees_-596_899" parent="Layout/Dressing/Trees" unique_id=405725051 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -596, 80, 899)
@@ -3570,13 +3570,13 @@ snapped_heights = PackedFloat32Array(-69.73514)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -456, 80, 899)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-72.73514)
+snapped_heights = PackedFloat32Array(-72.73513)
 
 [node name="trees_-436_899" parent="Layout/Dressing/Trees" unique_id=828289130 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -436, 80, 899)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-72.95959)
+snapped_heights = PackedFloat32Array(-72.95958)
 
 [node name="trees_-396_899" parent="Layout/Dressing/Trees" unique_id=1400167886 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -396, 80, 899)
@@ -3588,7 +3588,7 @@ snapped_heights = PackedFloat32Array(-73.75875)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -221, 80, 848)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-74.83652)
+snapped_heights = PackedFloat32Array(-74.83651)
 
 [node name="trees_125_688" parent="Layout/Dressing/Trees" unique_id=494179198 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 125, 80, 688)
@@ -3666,13 +3666,13 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -316, 80, 643)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-73.758804)
+snapped_heights = PackedFloat32Array(-74.53434)
 
 [node name="trees_-296_643" parent="Layout/Dressing/Trees" unique_id=511885479 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -296, 80, 643)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-76.25883)
+snapped_heights = PackedFloat32Array(-76.25882)
 
 [node name="trees_-222_550" parent="Layout/Dressing/Trees" unique_id=1789339347 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -221.81, 80, 550.24)
@@ -3684,31 +3684,31 @@ snapped_heights = PackedFloat32Array(-77.73512)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61, 80, 388)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-76.58422)
+snapped_heights = PackedFloat32Array(-76.63378)
 
 [node name="trees_-61_408" parent="Layout/Dressing/Trees" unique_id=1409203111 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61, 80, 408)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-76.7306)
+snapped_heights = PackedFloat32Array(-76.73514)
 
 [node name="trees_-93_36" parent="Layout/Dressing/Trees" unique_id=918333234 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93, 80, 36.15)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-76.73515)
+snapped_heights = PackedFloat32Array(-76.73514)
 
 [node name="trees_-93_56" parent="Layout/Dressing/Trees" unique_id=211529998 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93, 80, 56.21)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-76.73515)
+snapped_heights = PackedFloat32Array(-76.73514)
 
 [node name="trees_-93_76" parent="Layout/Dressing/Trees" unique_id=1353435532 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93, 80, 76.27)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-76.73515)
+snapped_heights = PackedFloat32Array(-76.73514)
 
 [node name="trees_-93_157" parent="Layout/Dressing/Trees" unique_id=1889222972 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93, 80, 156.51)
@@ -3738,7 +3738,7 @@ snapped_heights = PackedFloat32Array(-75.836525)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -92.12, 80, 240.83)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-75.73517)
+snapped_heights = PackedFloat32Array(-75.73544)
 
 [node name="trees_-67_235" parent="Layout/Dressing/Trees" unique_id=1468249444 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.74, 80, 235.19)
@@ -3750,31 +3750,31 @@ snapped_heights = PackedFloat32Array(nan)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -79.6, 80, 264.03)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(nan)
+snapped_heights = PackedFloat32Array(-75.718315)
 
 [node name="trees_-58_250" parent="Layout/Dressing/Trees" unique_id=722468114 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.97, 80, 249.61)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-76.23336)
+snapped_heights = PackedFloat32Array(-75.69797)
 
 [node name="trees_-68_282" parent="Layout/Dressing/Trees" unique_id=657352844 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.64, 80, 281.98)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(nan)
+snapped_heights = PackedFloat32Array(-75.695885)
 
 [node name="trees_-46_268" parent="Layout/Dressing/Trees" unique_id=454651170 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46, 80, 267.56)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-76.23336)
+snapped_heights = PackedFloat32Array(-75.6545)
 
 [node name="trees_-93_-48" parent="Layout/Dressing/Trees" unique_id=1650106611 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93, 80, -48)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-76.73515)
+snapped_heights = PackedFloat32Array(-76.73514)
 
 [node name="trees_-93_-68" parent="Layout/Dressing/Trees" unique_id=749152684 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93, 80, -68)
@@ -3786,7 +3786,7 @@ snapped_heights = PackedFloat32Array(-76.70454)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -336, 80, 899)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-76.2588)
+snapped_heights = PackedFloat32Array(-76.25879)
 
 [node name="trees_-316_899" parent="Layout/Dressing/Trees" unique_id=179933727 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -316, 80, 899)
@@ -3798,247 +3798,247 @@ snapped_heights = PackedFloat32Array(-77.73512)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -296, 80, 899)
 size = 16
 density = 2
-snapped_heights = PackedFloat32Array(-77.211464)
+snapped_heights = PackedFloat32Array(-77.21146)
 
 [node name="trees_-928_32" parent="Layout/Dressing/Trees" unique_id=141761942 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -928, 80, 32)
 density = 1
-snapped_heights = PackedFloat32Array(-74.735146, -74.67352, -74.59028, -75.65607, -75.62454, -74.68465, -74.59984, -75.32804, -75.7272, -75.64311, -74.72392, -74.722946, -75.17903, -75.59564, -75.64338, -74.7089, -74.73108, -75.102844, -75.637726, -75.63935, -74.66645, -74.698235, -74.737724, -74.69301, -74.68113)
+snapped_heights = PackedFloat32Array(-75.05561, -75.56851, nan, -75.551056, nan, -75.44112, -75.49483, -75.60477, -75.62219, -75.5381, -75.28154, -75.617935, nan, nan, nan, -75.60389, -75.62607, nan, -75.532715, -75.53434, nan, nan, -75.63271, -75.588, nan)
 
 [node name="trees_-928_96" parent="Layout/Dressing/Trees" unique_id=564182635 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -928, 80, 96)
 density = 1
-snapped_heights = PackedFloat32Array(-76.05562, -76.67353, -76.59029, -76.656075, -76.62455, -76.441124, -76.599846, -76.709785, -76.72721, -76.64312, -76.28154, -76.25803, -76.75489, -76.59565, -76.4157, -75.7089, -75.73108, -75.67992, -75.637726, -75.63935, -74.96413, -75.19, -75.27036, -75.444244, -74.93581)
+snapped_heights = PackedFloat32Array(-76.05562, nan, nan, nan, nan, -76.44112, nan, nan, nan, nan, -76.28153, -76.258026, nan, nan, -76.415695, -75.7089, -75.73108, -75.67992, -75.637726, -75.63935, -75.10674, -75.19, -75.27036, -75.444244, -74.9358)
 
 [node name="trees_-864_32" parent="Layout/Dressing/Trees" unique_id=981284172 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -864, 80, 32)
 density = 1
-snapped_heights = PackedFloat32Array(-74.735146, -74.67352, -74.59028, -74.65607, -74.62454, -74.68465, -74.59984, -74.70978, -74.7272, -74.643105, -74.72392, -74.722946, -74.75488, -74.41293, -73.64338, -74.7089, -74.73108, -73.67992, -73.637726, -73.63934, -74.66645, -74.078125, -73.737724, -73.69301, -73.68113)
+snapped_heights = PackedFloat32Array(-75.05561, -74.673515, -75.328186, -74.680534, -75.206955, -74.68464, -74.59983, -74.70977, -74.727196, -74.6431, -74.723915, -74.72294, -74.754875, -74.412926, -73.64338, -74.70889, -74.73107, -73.67992, -73.637726, -73.63934, -74.66644, -74.07812, -73.737724, -73.69301, -73.68113)
 
 [node name="trees_-864_96" parent="Layout/Dressing/Trees" unique_id=1283101505 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -864, 80, 96)
 density = 1
-snapped_heights = PackedFloat32Array(-74.735146, -74.673515, -74.59028, -74.65607, -74.62454, -74.68465, -74.59984, -74.70978, -73.795876, -74.14492, -73.72392, -73.72294, -73.75488, -73.59564, -73.64338, -73.7089, -73.73108, -73.67992, -73.637726, -73.63934, -73.10679, -72.69823, -72.73772, -72.693, -72.68113)
+snapped_heights = PackedFloat32Array(-74.99575, -74.67351, -74.59027, -74.65606, -74.624535, -74.68464, -74.59983, -74.70977, -73.795876, -74.14491, -73.72392, -73.72294, -73.75488, -73.59564, -73.64338, -73.7089, -73.73108, -73.67992, -73.637726, -73.63934, -73.10679, -72.69822, -72.73771, -72.69299, -72.68112)
 
 [node name="trees_-864_160" parent="Layout/Dressing/Trees" unique_id=950414834 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -864, 80, 160)
 density = 1
-snapped_heights = PackedFloat32Array(-74.735146, -75.03777, nan, -74.87195, -74.93243, -74.68465, -74.59984, -74.84667, -74.7272, -74.64311, -73.72392, -73.722946, -73.943504, -73.89046, -73.64338, -73.7089, -73.73108, -73.67992, -73.637726, -73.63935, -72.66644, -72.69823, -73.27041, -73.44429, -73.68114)
+snapped_heights = PackedFloat32Array(-74.73514, -75.037766, nan, -74.87195, -74.932915, -74.68464, -74.59983, -74.84667, -74.727196, -74.643105, -73.72392, -73.722946, -73.943504, -73.89046, -73.64338, -73.7089, -73.73108, -73.67992, -73.637726, -73.63935, -72.666435, -72.69822, -73.27041, -73.44429, -73.68114)
 
 [node name="trees_-864_224" parent="Layout/Dressing/Trees" unique_id=799092356 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -864, 80, 224)
 density = 1
-snapped_heights = PackedFloat32Array(-74.92645, -74.67352, -74.67522, -74.65605, -74.40041, -74.68465, -74.59983, -74.70978, -74.7272, -74.64311, -74.28155, -74.6817, -74.75488, -74.59564, -74.64338, -73.7089, -73.73108, -74.67992, -74.637726, -74.63935, -73.66645, -73.698235, -74.27041, -74.69301, -74.68114)
+snapped_heights = PackedFloat32Array(-74.926865, -74.673515, -74.67522, -74.656044, -74.409294, -74.68464, -74.59982, -74.70977, -74.727196, -74.643105, -74.28154, -74.6817, -74.754875, -74.595634, -74.64337, -73.7089, -73.73108, -74.67991, -74.63772, -74.63934, -73.66645, -73.698235, -74.2704, -74.693, -74.68113)
 
 [node name="trees_-800_32" parent="Layout/Dressing/Trees" unique_id=1767191527 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -800, 80, 32)
 density = 1
-snapped_heights = PackedFloat32Array(-74.735146, -73.67352, -73.59028, -73.65607, -73.62454, -74.68465, -73.66923, -73.70978, -73.7272, -72.84486, -74.72392, -73.722946, -73.75488, -73.59564, -72.64337, -74.36197, -73.770035, -73.67992, -73.60882, -72.63934, -74.66645, -73.698235, -73.737724, -73.19813, nan)
+snapped_heights = PackedFloat32Array(-74.73514, -73.67352, -73.59028, -73.65607, -73.62454, -74.68464, -73.66923, -73.70978, -73.7272, -72.84485, -74.723915, -73.722946, -73.75488, -73.59564, -72.643364, -74.36197, -73.770035, -73.67992, -73.60882, -72.639336, -74.66644, -73.698235, -73.737724, -73.19812, nan)
 
 [node name="trees_-800_160" parent="Layout/Dressing/Trees" unique_id=15064834 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -800, 80, 160)
 density = 1
-snapped_heights = PackedFloat32Array(-72.73514, -72.673515, -72.59027, -72.68059, -73.62454, -72.68464, -72.59983, -72.70977, -72.727196, -72.643105, -72.723915, -72.72294, -72.754875, -72.595634, -72.69032, -72.70889, -72.73107, -72.67991, -72.63772, -72.63934, -72.66644, -72.69823, -72.73772, -72.693, -72.68113)
+snapped_heights = PackedFloat32Array(-72.73513, -72.67351, -72.59026, -72.68058, -73.62454, -72.68463, -72.59982, -72.70976, -72.72719, -72.6431, -72.72391, -72.72293, -72.75487, -72.59563, -72.643364, -72.708885, -72.731064, -72.6799, -72.63771, -72.639336, -72.666435, -72.69822, -72.73771, -72.69299, -72.68112)
 
 [node name="trees_-736_96" parent="Layout/Dressing/Trees" unique_id=1011052513 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -736, 80, 96)
 density = 1
-snapped_heights = PackedFloat32Array(nan, -72.57652, nan, nan, nan, -72.69021, -72.59983, -72.70977, -72.727196, -72.52369, -73.72392, -73.18788, -72.754875, -72.595634, -72.64337, -73.7089, -73.73108, -73.67992, -73.60882, -73.632385, -73.66645, -73.69823, -73.737724, -73.69301, -73.68113)
+snapped_heights = PackedFloat32Array(nan, -72.574684, nan, nan, nan, -72.689865, -72.59982, -72.70976, -72.72719, -72.522545, -73.72392, -73.187874, -72.75487, -72.59563, -72.643364, -73.7089, -73.73108, -73.67992, -73.60882, -73.632385, -73.66645, -73.69823, -73.737724, -73.69301, -73.68113)
 
 [node name="trees_-672_96" parent="Layout/Dressing/Trees" unique_id=569311625 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -672, 80, 96)
 density = 1
-snapped_heights = PackedFloat32Array(-74.15401, -74.673515, -73.85232, -74.63154, -74.04207, -74.68465, -74.59984, -74.70978, -74.7272, -74.643105, -74.83863, -75.18784, -75.5662, -75.30077, -75.64338, -75.7089, -75.73108, -75.67992, -75.637726, -75.63935, -75.66645, -75.82657, -76.20508, -75.941765, -76.42645)
+snapped_heights = PackedFloat32Array(-74.15401, -74.67351, -73.85232, -74.63153, -74.04207, -74.68464, -74.59983, -74.70977, -74.727196, -74.6431, -74.838615, -75.187836, -75.5662, -75.300766, -75.64338, -75.7089, -75.73108, -75.67992, -75.637726, -75.63935, -75.66645, -75.82656, -76.20507, -75.94176, -76.42644)
 
 [node name="trees_-672_160" parent="Layout/Dressing/Trees" unique_id=550466882 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -672, 80, 160)
 density = 1
-snapped_heights = PackedFloat32Array(-74.15401, -74.30928, -73.59028, nan, nan, -74.68465, -74.59984, -74.57287, -74.7272, -74.36735, -75.72392, -75.18784, -74.75488, -74.59564, -74.653465, -75.7089, -75.73108, -75.67992, -75.637726, -75.63233, -76.36877, -76.20645, -76.14092, -75.69301, -75.68114)
+snapped_heights = PackedFloat32Array(-74.15401, -74.30928, -73.59028, nan, nan, -74.68464, -74.59983, -74.70977, -74.727196, -74.36862, -75.72392, -75.187836, -74.754875, -74.595634, -74.655045, -75.7089, -75.73108, -75.67992, -75.637726, -75.63233, -76.36875, -76.20644, -76.140915, -75.69301, -75.68114)
 
 [node name="trees_-608_96" parent="Layout/Dressing/Trees" unique_id=976525869 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -608, 80, 96)
 density = 1
-snapped_heights = PackedFloat32Array(-75.735146, -76.67353, -76.59029, -76.656075, -76.62455, -76.684654, -76.599846, -76.709785, -76.72721, -76.64312, -76.72393, -76.72295, -76.75489, -76.59565, -76.64339, -76.70891, -76.73109, -76.679924, -76.63773, -76.63936, -76.13815, -76.69824, -76.73773, -76.693016, -76.681145)
+snapped_heights = PackedFloat32Array(-75.735146, -76.673515, -76.59027, -76.65606, -76.624535, -76.68464, -76.59983, -76.70977, -76.727196, -76.643105, -76.723915, -76.72294, -76.754875, -76.595634, -76.64337, -76.70889, -76.73107, -76.67991, -76.63772, -76.63934, -76.14055, -76.69823, -76.73772, -76.693, -76.68113)
 
 [node name="trees_-608_160" parent="Layout/Dressing/Trees" unique_id=1556474102 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -608, 80, 160)
 density = 1
-snapped_heights = PackedFloat32Array(-76.73515, -76.67353, -75.93347, -75.84747, -75.62454, -76.684654, -76.599846, -76.709785, -76.72721, -76.1413, -76.72393, -76.72295, -76.75489, -76.59565, -75.8241, -76.70891, -76.73109, -76.679924, -76.63773, -76.63936, -76.66646, -76.69824, -76.73773, -76.693016, -76.681145)
+snapped_heights = PackedFloat32Array(-76.73514, -76.673515, -75.933464, -75.847466, -75.62454, -76.68464, -76.59983, -76.70977, -76.727196, -76.14129, -76.723915, -76.72294, -76.754875, -76.595634, -75.8241, -76.70889, -76.73107, -76.67991, -76.63772, -76.63934, -76.66644, -76.69823, -76.73772, -76.693, -76.68113)
 
 [node name="trees_-544_96" parent="Layout/Dressing/Trees" unique_id=360577601 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -544, 80, 96)
 density = 1
-snapped_heights = PackedFloat32Array(nan, -76.67353, -76.59029, -76.656075, -76.62455, -75.946625, -76.55111, -76.709785, -76.72721, -76.64312, -75.95498, -76.72295, -76.75489, -76.59565, -76.64339, -76.05583, -76.35325, -76.10287, -76.63773, -76.63936, -75.66645, -75.698235, -75.737724, -75.69301, -75.68114)
+snapped_heights = PackedFloat32Array(nan, -76.673515, -76.59027, -76.65606, -76.624535, -75.94996, -76.551315, -76.70977, -76.727196, -76.643105, -75.95794, -76.72294, -76.754875, -76.595634, -76.64337, -76.05583, -76.35324, -76.10286, -76.63772, -76.63934, -75.66645, -75.698235, -75.737724, -75.69301, -75.68114)
 
 [node name="trees_-544_160" parent="Layout/Dressing/Trees" unique_id=2062186652 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -544, 80, 160)
 density = 1
-snapped_heights = PackedFloat32Array(-76.73515, -76.67353, -76.59029, -76.656075, -76.298805, -76.684654, -76.599846, -76.709785, -76.72721, -76.346725, -76.72393, -76.72295, -76.75489, -76.59565, -75.64338, -76.70891, -76.392204, -75.7465, -75.637726, -75.63935, -75.66645, -75.698235, -75.737724, -75.69301, -75.68114)
+snapped_heights = PackedFloat32Array(-76.73514, -76.673515, -76.59027, -76.65606, -76.29879, -76.68464, -76.59983, -76.70977, -76.727196, -76.34672, -76.723915, -76.72294, -76.754875, -76.595634, -75.64338, -76.70889, -76.3922, -75.7465, -75.637726, -75.63935, -75.66645, -75.698235, -75.737724, -75.69301, -75.68114)
 
 [node name="trees_-480_96" parent="Layout/Dressing/Trees" unique_id=2079567949 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -480, 80, 96)
 density = 1
-snapped_heights = PackedFloat32Array(-75.735146, -75.41364, -75.59028, -75.65607, -75.62454, -74.73049, -74.74336, -74.84668, -74.7272, -74.643105, -74.72392, -74.72294, -74.75488, -74.59564, -74.64338, -74.33576, -74.353226, -74.10284, -73.984535, -73.64632, -73.66645, -73.69823, -73.67354, -73.44422, -72.93578)
+snapped_heights = PackedFloat32Array(-75.735146, -75.41364, -75.59028, -75.65607, -75.62454, -74.730484, -74.743355, -74.84667, -74.727196, -74.6431, -74.723915, -74.72293, -74.754875, -74.595634, -74.64337, -74.335754, -74.35322, -74.10283, -73.98453, -73.64632, -73.66645, -73.69823, -73.737724, -73.44422, -72.93578)
 
 [node name="trees_-480_160" parent="Layout/Dressing/Trees" unique_id=1502448176 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -480, 80, 160)
 density = 1
-snapped_heights = PackedFloat32Array(-75.735146, -75.41364, -75.59028, -75.65607, -75.62454, -74.73049, -74.74336, -74.84668, -74.7272, -74.64311, -74.72392, -74.25802, -74.75488, -74.59564, -74.41569, -73.98883, -73.73108, -73.67992, -73.637726, -73.6568, -72.971016, nan, nan, nan, nan)
+snapped_heights = PackedFloat32Array(-75.735146, -75.41364, -75.59028, -75.65607, -75.62454, -74.730484, -74.743355, -74.84667, -74.727196, -74.643105, -74.723915, -74.25801, -74.754875, -74.595634, -74.41568, -73.98883, -73.73108, -73.67992, -73.637726, -73.65671, -72.97086, nan, nan, nan, nan)
 
 [node name="trees_-416_224" parent="Layout/Dressing/Trees" unique_id=1751840382 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -416, 80, 224)
 density = 1
-snapped_heights = PackedFloat32Array(nan, -73.67352, -74.32817, -74.65607, -74.62454, -73.68465, -73.59984, -74.32805, -74.7272, -74.64311, -73.72392, -73.722946, -74.179054, -74.59564, -75.46266, -73.7089, -73.73108, -74.03629, -74.637726, -74.63935, -73.52384, -73.698235, -73.737724, -74.69301, -74.68114)
+snapped_heights = PackedFloat32Array(nan, -73.67352, -74.32816, -74.65606, -74.624535, -73.68465, -73.59984, -74.32805, -74.727196, -74.643105, -73.72392, -73.722946, -74.179054, -74.595634, -74.690285, -73.7089, -73.73108, -74.036285, -74.63772, -74.63934, -73.66645, -73.698235, -73.737724, -74.693, -74.68113)
 
 [node name="trees_-352_32" parent="Layout/Dressing/Trees" unique_id=1701939506 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -352, 80, 32)
 density = 1
-snapped_heights = PackedFloat32Array(-74.735146, -73.67352, -73.59028, -72.84746, -72.60841, -74.68465, -73.66923, -73.70978, -73.6585, -72.84486, -74.166306, -73.722946, -73.75488, -73.59564, -73.64338, -73.7089, -73.73108, -73.67992, -73.637726, -73.63934, -73.80907, -73.698235, -73.737724, -73.69301, -73.68113)
+snapped_heights = PackedFloat32Array(-74.73514, -73.67352, -73.59028, -72.84746, -72.6094, -74.68464, -73.66923, -73.70978, -73.6585, -72.84485, nan, nan, -74.33073, -73.59564, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan)
 
 [node name="trees_-352_160" parent="Layout/Dressing/Trees" unique_id=1687959081 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -352, 80, 160)
 density = 1
-snapped_heights = PackedFloat32Array(-72.73514, -72.673515, -72.59027, -72.65606, -72.624535, -72.68464, -72.59983, -72.70977, -72.727196, -72.643105, -72.723915, -72.72294, -72.754875, -72.595634, -72.64337, -72.70889, -72.73107, -72.67991, -72.63772, -72.63934, -72.66644, -72.69823, -72.73772, -72.693, -72.68113)
+snapped_heights = PackedFloat32Array(-72.73513, -72.67351, -73.247086, -73.551056, nan, -72.68463, -72.59982, -73.60477, -73.62219, -73.5381, nan, nan, -73.17904, nan, nan, nan, nan, -73.036285, -73.532715, -73.53434, nan, nan, nan, -73.588, nan)
 
 [node name="trees_-352_224" parent="Layout/Dressing/Trees" unique_id=753292707 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -352, 80, 224)
 density = 1
-snapped_heights = PackedFloat32Array(-73.05562, -73.67352, -73.59028, -74.65607, -74.9503, -73.441124, -73.59984, -74.32805, -74.7272, -74.64311, -73.28154, -73.722946, -74.179054, -74.59564, -74.64338, -73.7089, -73.73108, -74.036285, -74.637726, -74.63935, -73.52384, -73.698235, -73.737724, -74.69301, -74.68114)
+snapped_heights = PackedFloat32Array(nan, nan, nan, -74.65606, -74.950294, -73.579636, -73.49483, -74.32805, -74.727196, -74.643105, nan, -73.617935, -74.179054, -74.595634, nan, -73.60389, -73.62607, -74.036285, nan, nan, nan, nan, nan, nan, nan)
 
 [node name="trees_96_288" parent="Layout/Dressing/Trees" unique_id=444386069 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 80, 288)
 density = 1
-snapped_heights = PackedFloat32Array(-65.89731, -63.413635, -64.409294, -63.680573, -64.20697, -62.730476, -62.74335, -61.983555, -60.257843, -60.646763, -59.49443, -58.258003, -59.132164, -58.89047, -57.368683, -56.962597, -56.97532, -55.52571, -55.331306, -54.653275, -53.261856, -52.681824, -52.27036, -52.195473, -51.190567)
+snapped_heights = PackedFloat32Array(-65.89732, -63.41362, -64.409294, -63.68055, -64.20697, -62.73047, -62.743343, -61.98355, -60.257843, -60.646767, -59.49443, -58.257996, -59.132156, -58.890465, -57.368687, -56.962605, -56.975327, -55.525715, -55.331314, -54.65329, -53.261875, -52.681828, -52.270374, -52.19548, -51.190567)
 
 [node name="trees_160_32" parent="Layout/Dressing/Trees" unique_id=1256295854 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 80, 32)
 density = 1
-snapped_heights = PackedFloat32Array(-69.21877, -66.413666, -69.23306, -65.84206, -63.38999, -65.97405, -65.743385, -65.8467, -63.77864, -63.734436, -63.609222, -63.258064, -63.519417, -62.890522, -61.59646, -62.335808, -62.35326, -61.102875, -60.984573, -60.646362, -58.96415, -59.190037, -59.270386, -59.444267, -58.22249)
+snapped_heights = PackedFloat32Array(-69.22368, -66.41368, -69.23936, -65.872, -66.207016, -65.97406, -65.7434, -65.84671, -63.79592, -64.14498, -63.609207, -63.258057, -63.5194, -62.890507, -61.59646, -62.3358, -62.353252, -61.102867, -60.984562, -60.64635, -58.964146, -59.190037, -59.270386, -59.444267, -58.222485)
 
 [node name="trees_160_352" parent="Layout/Dressing/Trees" unique_id=441855620 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 80, 352)
 density = 1
-snapped_heights = PackedFloat32Array(-48.897423, -47.153843, -49.066216, -47.70515, -48.78951, -45.776417, -45.886974, -45.983665, -43.864662, -44.657486, -41.936886, -41.25805, -42.132244, -42.49984, -43.68956, -40.70888, -40.053307, -43.021378, -43.54237, -43.711422, -43.65394, -39.329636, -38.432163, -42.839005, -43.75321)
+snapped_heights = PackedFloat32Array(-48.897415, -47.153854, -49.066204, -47.70516, -48.789497, -45.776424, -45.886982, -45.983673, -43.86467, -44.646866, -41.93689, -40.8344, -42.132248, -42.18539, -42.007355, -40.7089, -40.053326, -39.45925, -39.302494, -38.646362, -43.653934, -38.346024, -37.076744, -37.18786, nan)
 
 [node name="trees_160_864" parent="Layout/Dressing/Trees" unique_id=982427532 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 80, 864)
 density = 1
-snapped_heights = PackedFloat32Array(-76.73515, -76.41369, -76.59029, -76.656075, -78.76242, -75.73054, -75.74341, -75.846725, nan, -80.832245, -75.60922, -75.258064, -75.6499, -78.62098, -82.64337, -74.33581, -74.6921, -78.90301, -81.03067, -82.63934, nan, -75.45386, -78.1248, -82.693, -82.68113)
+snapped_heights = PackedFloat32Array(-76.73514, -76.41367, -76.59027, -76.65606, -78.76242, -75.73054, -75.74341, -75.846725, nan, -80.83226, -75.60922, -75.258064, -75.649895, -78.620995, -82.64339, -74.3358, -74.69209, -78.903015, -81.03068, -82.63936, nan, -76.08306, -79.39859, -82.693016, -82.681145)
 
 [node name="trees_160_928" parent="Layout/Dressing/Trees" unique_id=1443961011 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 80, 928)
 density = 1
-snapped_heights = PackedFloat32Array(-82.213745, -82.673515, -82.59027, -77.03891, -76.62455, -82.68464, -82.59983, -78.99198, -75.7272, -75.64311, -82.723915, -79.95827, -76.9066, -75.59564, -75.64338, -82.70889, -82.05338, -75.102875, -75.637726, -75.63935, -80.689766, -75.07815, -74.737724, -75.18787, -75.64917)
+snapped_heights = PackedFloat32Array(-82.21376, -82.67353, -82.59029, -77.0389, -76.624535, -82.684654, -82.599846, -78.99199, -75.7272, -75.64311, -82.72393, -79.958275, -76.9066, -75.59564, -75.64338, -82.70891, -82.0534, -75.102875, -75.637726, -75.63935, -80.689766, -75.07815, -74.73772, -75.18787, -75.64917)
 
 [node name="trees_160_992" parent="Layout/Dressing/Trees" unique_id=1842492592 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 80, 992)
 density = 1
-snapped_heights = PackedFloat32Array(-76.73515, nan, -76.59029, -76.656075, -76.62455, nan, nan, -76.709785, -76.72721, -76.64312, nan, -76.68168, -76.75489, -76.59565, -77.64336, nan, nan, -76.679924, -76.63773, -77.50664, nan, nan, -76.73773, -76.693016, -77.64915)
+snapped_heights = PackedFloat32Array(-76.73514, -76.673515, -76.59027, -76.65606, -76.624535, -76.68464, -76.59983, -76.70977, -76.727196, -76.643105, -75.72392, -76.68166, -76.754875, -76.595634, -77.64336, -75.7089, -75.73108, -76.67991, -76.63772, -77.50664, -75.66645, -76.31832, -76.73772, -76.693, -77.64915)
 
 [node name="trees_224_32" parent="Layout/Dressing/Trees" unique_id=436689670 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224, 80, 32)
 density = 1
-snapped_heights = PackedFloat32Array(-58.316246, -57.413628, -58.32821, -56.896454, -57.20698, -56.730484, -56.743355, -55.983566, -54.795895, -55.144943, -53.60916, -53.258, -53.943516, -53.890465, -53.233326, -52.335743, -52.353195, -52.102806, -51.984505, -51.646297, -48.96411, -49.81011, -50.270348, -50.44423, -49.9358)
+snapped_heights = PackedFloat32Array(-58.316235, -57.413628, -58.328197, -56.896446, -57.206978, -56.730473, -56.743343, -55.983574, -54.795906, -55.144947, -53.609173, -53.25801, -53.943516, -53.89047, -53.23333, -52.335754, -52.353207, -52.102818, -51.984516, -51.6463, -48.964104, -49.810104, -50.27034, -50.44422, -49.93578)
 
 [node name="trees_224_160" parent="Layout/Dressing/Trees" unique_id=2081733455 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224, 80, 160)
 density = 1
-snapped_heights = PackedFloat32Array(-52.316227, -48.049397, -48.409332, -44.89645, -43.88123, -49.92817, -47.882126, -45.2284, -42.25787, -41.848526, -47.803436, -44.340504, -42.51936, -41.412937, -38.596382, nan, -45.73107, -41.323532, -39.955593, -37.778976, nan, -43.078136, -41.437958, -37.649086, nan)
+snapped_heights = PackedFloat32Array(-52.31624, -48.0494, -48.40933, -44.896446, -43.88123, -49.928154, -47.88213, -45.228405, -42.25787, -41.848526, -47.78574, -44.3405, -42.51935, -41.41294, -38.5964, nan, -45.73108, -41.32354, -39.9556, -37.77896, nan, -43.07814, -41.43693, -37.64134, nan)
 
 [node name="trees_224_224" parent="Layout/Dressing/Trees" unique_id=1595862439 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224, 80, 224)
 density = 1
-snapped_heights = PackedFloat32Array(-42.99576, -40.049374, -40.40931, -37.896454, -38.206974, -40.973995, -39.81272, -37.365303, -35.257877, -35.44137, -38.05155, -35.29926, -34.943527, -34.412945, -37.87352, -35.988815, -35.39216, -32.746445, -31.98452, -33.381004, -32.225574, -30.810368, -30.424034, -30.42949, -31.159973)
+snapped_heights = PackedFloat32Array(-42.995754, -40.049385, -40.40933, -37.89644, -38.206978, -40.974007, -39.81273, -37.365295, -35.257866, -35.44135, -38.051544, -35.29924, -34.943516, -34.412937, -37.873535, -35.9888, -35.39214, -32.746437, -31.984524, -33.38101, -32.201733, -30.791615, -30.403442, -30.41703, -31.15982)
 
 [node name="trees_224_608" parent="Layout/Dressing/Trees" unique_id=1373346500 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224, 80, 608)
 density = 1
-snapped_heights = PackedFloat32Array(nan, nan, nan, nan, nan, nan, -76.02157, -77.09311, -76.72721, -77.14495, -73.281494, -74.681656, -75.94353, -76.073135, -77.41567, -73.335754, -73.692085, -75.67992, -75.666595, -76.63936, -72.52379, -74.318306, -74.737724, -75.69301, -76.64916)
+snapped_heights = PackedFloat32Array(nan, nan, nan, nan, nan, nan, nan, -76.71133, -76.727196, -77.4413, -74.627655, -75.25802, -76.17899, -76.595634, -77.41567, -74.05579, -74.35321, -75.67992, -75.666595, -76.63934, -72.52378, -74.318306, -74.73772, -75.69301, -76.64915)
 
 [node name="trees_224_672" parent="Layout/Dressing/Trees" unique_id=518884530 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224, 80, 672)
 density = 1
-snapped_heights = PackedFloat32Array(nan, -76.19328, nan, -75.745514, nan, -77.59294, -77.31277, -77.43595, -77.72718, -77.64309, -77.60917, -77.72292, -77.75486, -77.59562, -77.64336, -77.70888, -77.73106, -77.67989, -77.6377, -77.63933, -76.66646, -77.69821, -77.7377, -77.692986, -77.681114)
+snapped_heights = PackedFloat32Array(nan, -76.55747, nan, -75.93704, nan, -77.59294, -77.31277, -77.57285, -77.72718, -77.64309, -77.60916, -77.72292, -77.75486, -77.59562, -77.64336, -77.70888, -77.73106, -77.67989, -77.6377, -77.63933, -76.66644, -77.69821, -77.7377, -77.692986, -77.681114)
 
 [node name="trees_224_736" parent="Layout/Dressing/Trees" unique_id=620580970 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 224, 80, 736)
 density = 1
-snapped_heights = PackedFloat32Array(nan, -77.84553, nan, nan, nan, -77.72907, -76.91489, -75.96975, -76.5898, -75.639435, -77.7239, -76.76424, -76.75489, -76.59565, -75.824135, -77.70888, -77.73106, -76.679924, -76.63773, -76.63936, -77.66643, -76.69824, -76.73773, -76.693016, -76.681145)
+snapped_heights = PackedFloat32Array(nan, -78.09942, nan, nan, nan, -77.5471, -77.70075, -76.35016, -76.58978, -75.63942, -77.7239, -76.76422, -76.754875, -76.595634, -75.824135, -77.70888, -77.73106, -76.67991, -76.63772, -76.63934, -77.66643, -76.69823, -76.73772, -76.693, -76.68113)
 
 [node name="trees_288_416" parent="Layout/Dressing/Trees" unique_id=1917098656 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 288, 80, 416)
 density = 1
-snapped_heights = PackedFloat32Array(-43.63678, -44.777866, -47.10168, -48.489143, -50.950275, -42.2435, -43.67401, -47.328064, -48.333946, -49.737762, -40.390617, -44.640472, -47.179054, -48.255836, -52.4626, -41.775326, -42.692127, -47.969715, -48.666656, -51.506687, nan, -44.44664, -46.995506, -50.43665, -53.362568)
+snapped_heights = PackedFloat32Array(nan, -40.286095, nan, -52.958683, -58.93998, -38.05996, -40.173985, -49.4277, -51.009422, -52.94326, -40.069134, -45.64048, -48.60323, -50.368057, -53.462612, -42.402798, -43.6532, -48.39268, -49.666637, -52.37406, -42.12257, -45.55862, -47.931355, -50.93154, -53.36257)
 
 [node name="trees_288_480" parent="Layout/Dressing/Trees" unique_id=1258623365 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 288, 80, 480)
 density = 1
-snapped_heights = PackedFloat32Array(-52.375973, -55.0377, -56.90379, -59.464615, -61.95024, -52.441048, -54.460957, -58.327988, -60.333878, -61.44131, -53.28147, -57.105225, -59.178986, -60.073116, -63.462616, -55.055775, -56.030876, -59.969578, -60.666588, -63.3669, -56.785706, -58.95475, -60.801807, -62.436584, -64.649124)
+snapped_heights = PackedFloat32Array(-60.178753, -59.943108, -62.796406, -62.551617, -63.950226, -56.355183, -58.118977, -60.464924, -61.33387, -62.441307, -54.839046, -57.68164, -59.60308, -61.07311, -63.462585, -56.05578, -56.692055, -60.03623, -60.666573, -63.36688, -56.785706, -58.954735, -60.801792, -62.436577, -64.64913)
 
 [node name="trees_288_544" parent="Layout/Dressing/Trees" unique_id=1971308112 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 288, 80, 544)
 density = 1
-snapped_heights = PackedFloat32Array(-63.055565, -65.66178, -67.247025, -69.46461, -70.95023, -63.441074, -65.31738, -68.32798, -69.33387, -70.441315, -64.28149, -67.146515, -68.99029, -69.77823, -71.64337, -66.05576, -66.69206, -69.03622, -69.66658, -71.50664, -66.52382, -67.65708, -67.733925, -69.68266, -71.64915)
+snapped_heights = PackedFloat32Array(-64.63661, -66.0377, -67.98493, -69.48906, -71.20693, -64.44106, -65.53038, -68.32799, -70.265114, -70.64309, -64.28149, -67.68164, -69.17899, -70.073105, -71.64337, -66.05578, -66.69208, -69.036224, -69.66658, -71.50664, -66.52382, -67.65737, -67.73398, -69.68267, -71.64915)
 
 [node name="trees_288_608" parent="Layout/Dressing/Trees" unique_id=1319770080 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 288, 80, 608)
 density = 1
-snapped_heights = PackedFloat32Array(-72.055565, -74.03771, -74.59028, -75.65607, -76.62455, -72.44107, -73.53041, -75.328, -75.333885, -75.64311, -72.281494, -73.722946, -74.75488, -75.07313, -75.64338, -73.055786, -73.692085, -74.67992, -74.666595, -75.506645, -72.52379, -73.318306, -73.737724, -74.69301, -74.68114)
+snapped_heights = PackedFloat32Array(-72.055565, -74.03771, -74.59027, -75.65607, -76.624535, -72.44106, -73.53041, -75.327995, -75.33388, -75.64311, -72.28149, -73.722946, -74.754875, -75.07312, -75.64338, -73.055786, -73.692085, -74.67991, -74.66659, -75.506645, -72.52378, -73.3183, -73.737724, -74.693, -74.68113)
 
 [node name="trees_288_672" parent="Layout/Dressing/Trees" unique_id=1979956181 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 288, 80, 672)
 density = 1
-snapped_heights = PackedFloat32Array(-76.73515, -76.67353, -77.32816, -77.656044, -77.62452, -76.684654, -76.599846, -76.84672, -76.72721, -76.64312, -76.2815, -76.72295, -76.75489, -76.59565, -76.64339, -76.05579, -76.35327, -76.679924, -76.63773, -76.63936, -75.523796, -75.698235, -75.737724, -76.18785, -75.935844)
+snapped_heights = PackedFloat32Array(-76.73514, -76.673515, -77.328156, -77.656044, -77.62452, -76.68464, -76.59983, -76.8467, -76.727196, -76.643105, -76.281494, -76.72294, -76.754875, -76.595634, -76.64337, -76.055786, -76.353264, -76.67991, -76.63772, -76.63934, -75.523796, -75.698235, -75.737724, -76.18784, -75.93584)
 
 [node name="trees_288_736" parent="Layout/Dressing/Trees" unique_id=398839138 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 288, 80, 736)
 density = 1
-snapped_heights = PackedFloat32Array(-77.73512, -76.67353, -76.59029, -76.656075, -76.29884, -76.684654, -76.599846, -76.709785, -76.72721, -76.64312, -76.72393, -76.72295, -76.75489, -76.59565, -76.64339, -76.70891, -76.73109, -76.679924, -76.63773, -76.63936, -76.66646, -76.69824, -76.73773, -76.693016, -76.681145)
+snapped_heights = PackedFloat32Array(-77.73512, -76.673515, -76.59027, -76.65606, -76.298836, -76.68464, -76.59983, -76.70977, -76.727196, -76.643105, -76.723915, -76.72294, -76.754875, -76.595634, -76.64337, -76.70889, -76.73107, -76.67991, -76.63772, -76.63934, -76.66644, -76.69823, -76.73772, -76.693, -76.68113)
 
 [node name="trees_288_800" parent="Layout/Dressing/Trees" unique_id=605450588 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 288, 80, 800)
 density = 1
-snapped_heights = PackedFloat32Array(-75.735146, -75.67352, -75.59028, -76.44019, -76.042145, -75.92821, -75.59984, -76.191086, -76.72721, nan, -76.72393, -75.76423, -76.17901, -76.59565, nan, -76.70891, -76.73109, -76.679924, -76.63773, nan, -76.66646, -76.69824, -76.73773, -76.693016, nan)
+snapped_heights = PackedFloat32Array(-75.735146, -75.67352, -75.59028, -76.44018, -76.04214, -75.92821, -75.59984, -76.19108, -76.727196, nan, -76.723915, -75.76423, -76.179, -76.595634, nan, -76.70889, -76.73107, -76.67991, -76.63772, nan, -76.66644, -76.69823, -76.73772, -76.693, nan)
 
 [node name="trees_288_864" parent="Layout/Dressing/Trees" unique_id=2009449959 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 288, 80, 864)
 density = 1
-snapped_heights = PackedFloat32Array(-76.154106, -76.751495, -75.852394, -76.63162, -76.042145, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan)
+snapped_heights = PackedFloat32Array(-76.1541, -76.75149, -75.85239, -76.63161, -76.04214, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan)
 
 [node name="trees_288_928" parent="Layout/Dressing/Trees" unique_id=1249304513 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 288, 80, 928)
 density = 1
-snapped_heights = PackedFloat32Array(-76.1541, -76.751495, -75.852394, -76.63162, -76.042145, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan)
+snapped_heights = PackedFloat32Array(-76.15409, -76.75149, -75.85239, -76.63161, -76.04214, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan)
 
 [node name="trees_288_992" parent="Layout/Dressing/Trees" unique_id=1580401293 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 288, 80, 992)
 density = 1
-snapped_heights = PackedFloat32Array(-76.47454, -76.751495, -76.59029, -76.656075, -77.20694, nan, nan, nan, nan, -76.70365, nan, nan, nan, nan, -77.415726, nan, nan, nan, nan, -76.67916, nan, nan, nan, nan, -76.61086)
+snapped_heights = PackedFloat32Array(-76.47453, -76.75149, -76.59027, -76.65606, -77.20693, nan, nan, nan, nan, -76.703636, nan, nan, nan, nan, -77.41572, nan, nan, nan, nan, -76.67915, nan, nan, nan, nan, -76.611046)
 
 [node name="trees_352_224" parent="Layout/Dressing/Trees" unique_id=759245286 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352, 80, 224)
 density = 1
-snapped_heights = PackedFloat32Array(-34.362175, -33.70337, -31.19551, -30.179153, nan, -34.311676, -34.22513, -31.954586, -32.579216, -31.137573, -37.281025, -36.229107, -34.37756, -33.823257, -33.871056, -38.45516, -38.147873, -36.83408, -36.261993, -36.62538, -42.071106, -40.586315, -39.672436, -38.446877, -39.171803)
+snapped_heights = PackedFloat32Array(nan, -33.66464, -31.195507, -30.179146, nan, nan, nan, -31.954586, -32.57921, -31.137573, -37.281013, -36.22909, -34.377552, -33.82325, -33.871056, -38.455143, -38.14786, -36.834057, -36.261982, -36.625374, -42.071106, -40.586323, -39.672455, -38.446873, -39.1718)
 
 [node name="trees_352_608" parent="Layout/Dressing/Trees" unique_id=1793206049 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352, 80, 608)
 density = 1
-snapped_heights = PackedFloat32Array(-72.055565, -73.03771, -73.59028, -74.46463, -74.62454, -72.44106, -72.59983, -73.70978, -73.7272, -74.14496, -71.723915, -72.72294, -73.179, -73.59564, -73.64338, -72.055786, -72.69208, -72.67991, -72.66659, -73.63935, -71.66644, -72.3183, -72.73772, -72.693, -73.649155)
+snapped_heights = PackedFloat32Array(-72.055565, -73.03771, -73.59028, -74.46462, -74.624535, -72.441055, -72.59982, -73.70978, -73.7272, -74.14495, -71.723915, -72.72293, -73.17899, -73.59564, -73.64338, -72.05578, -72.69207, -72.6799, -72.66658, -73.63935, -71.66644, -72.3183, -72.73771, -72.69299, -73.649155)
 
 [node name="trees_352_672" parent="Layout/Dressing/Trees" unique_id=442225860 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352, 80, 672)
 density = 1
-snapped_heights = PackedFloat32Array(-75.05557, -75.41365, -75.59028, -75.65607, -75.95024, -74.68465, -74.74336, -75.70978, -75.7272, -75.64311, -74.2815, -74.722946, -74.94354, -75.07313, -75.64338, -74.05579, -74.353226, -74.67992, -74.637726, -74.64634, -73.66645, -74.19001, -74.33448, -74.69301, -74.68114)
+snapped_heights = PackedFloat32Array(-75.05557, -75.41365, -75.59028, -75.65607, -75.95024, -74.68464, -74.743355, -75.70978, -75.7272, -75.64311, -74.281494, -74.72294, -74.943535, -75.07312, -75.64338, -74.05579, -74.35322, -74.67991, -74.63772, -74.64633, -73.66645, -74.19, -74.33448, -74.693, -74.68113)
 
 [node name="trees_352_736" parent="Layout/Dressing/Trees" unique_id=1854778328 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352, 80, 736)
 density = 1
-snapped_heights = PackedFloat32Array(-76.31625, -76.41365, -76.59029, -76.656075, -76.62455, -75.68465, -75.74336, -76.709785, -76.72721, -76.64312, -75.72392, -75.722946, -76.75489, -76.59565, -76.64339, -75.7089, -75.73108, -76.679924, -76.63773, -76.63936, -75.66645, -75.698235, -76.270355, -76.693016, -76.681145)
+snapped_heights = PackedFloat32Array(-76.316246, -76.413635, -76.59027, -76.65606, -76.624535, -75.68465, -75.74336, -76.70977, -76.727196, -76.643105, -75.72392, -75.722946, -76.754875, -76.595634, -76.64337, -75.7089, -75.73108, -76.67991, -76.63772, -76.63934, -75.66645, -75.698235, -76.27035, -76.693, -76.68113)
 
 [node name="trees_352_800" parent="Layout/Dressing/Trees" unique_id=1492962298 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352, 80, 800)
 density = 1
-snapped_heights = PackedFloat32Array(-76.73515, -76.67353, -76.59029, -76.656075, nan, -76.684654, -76.599846, -76.709785, -76.72721, nan, -76.72393, -77.72292, -77.33075, -76.59565, nan, -77.0558, -77.69207, -77.32357, -76.63773, nan, -77.52378, -77.69821, -77.7377, -76.94177, nan)
+snapped_heights = PackedFloat32Array(-76.73514, -76.673515, -76.59027, -76.65606, nan, -76.68464, -76.59983, -76.70977, -76.727196, nan, -76.723915, -77.72292, -77.33074, -76.595634, nan, -77.055786, -77.69207, -77.32357, -76.63772, nan, -77.52378, -77.69821, -77.7377, -76.941765, nan)
 
 [node name="trees_352_864" parent="Layout/Dressing/Trees" unique_id=91901140 instance=ExtResource("17_r8tg6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 352, 80, 864)

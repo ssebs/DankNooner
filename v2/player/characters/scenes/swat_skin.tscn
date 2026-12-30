@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cyibhnsbd3m44"]
 
 [ext_resource type="PackedScene" uid="uid://bx7sv3dfnr4tc" path="res://player/characters/assets/swat/SwatDude.glb" id="1_glb"]
 [ext_resource type="Script" uid="uid://c3lu6b0rly65d" path="res://utils/components/skin_color.gd" id="2_color"]
@@ -21,7 +21,55 @@ surface_index = 1
 standard_material = ExtResource("6_swat_black")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
-[node name="SwatDude" node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u30c8"]
+resource_name = "Swat"
+albedo_color = Color(0.2774148, 0.29170838, 0.3167221, 1)
+metallic = 0.4
+roughness = 0.4150871
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s36yj"]
+resource_name = "Swat_Black"
+albedo_color = Color(0.17021306, 0.15949285, 0.14877267, 1)
+metallic = 0.4
+roughness = 0.4150871
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w544g"]
+resource_name = "Swat"
+albedo_color = Color(0.2774148, 0.29170838, 0.3167221, 1)
+metallic = 0.4
+roughness = 0.4150871
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hqpvc"]
+resource_name = "Swat_Black"
+albedo_color = Color(0.17021306, 0.15949285, 0.14877267, 1)
+metallic = 0.4
+roughness = 0.4150871
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_am20k"]
+resource_name = "Swat"
+albedo_color = Color(0.2774148, 0.29170838, 0.3167221, 1)
+metallic = 0.4
+roughness = 0.4150871
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w85x2"]
+resource_name = "Swat_Black"
+albedo_color = Color(0.17021306, 0.15949285, 0.14877267, 1)
+metallic = 0.4
+roughness = 0.4150871
+
+[node name="SwatDude" unique_id=2099863802 node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
 script = ExtResource("2_color")
 slots = Array[ExtResource("3_slot")]([SubResource("Resource_slot0"), SubResource("Resource_slot1"), SubResource("Resource_slot0"), SubResource("Resource_slot0"), SubResource("Resource_slot1"), SubResource("Resource_slot1")])
 meshes = [NodePath("Armature/Skeleton/Swat_Body"), NodePath("Armature/Skeleton/Swat_Body"), NodePath("Armature/Skeleton/Swat_Head"), NodePath("Armature/Skeleton/Swat_Legs"), NodePath("Armature/Skeleton/Swat_Head"), NodePath("Armature/Skeleton/Swat_Legs")]
+
+[node name="Swat_Body" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1321736984) index="0" unique_id=989487173]
+surface_material_override/0 = SubResource("StandardMaterial3D_u30c8")
+surface_material_override/1 = SubResource("StandardMaterial3D_s36yj")
+
+[node name="Swat_Head" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1321736984) index="2" unique_id=1350242663]
+surface_material_override/0 = SubResource("StandardMaterial3D_w544g")
+surface_material_override/1 = SubResource("StandardMaterial3D_hqpvc")
+
+[node name="Swat_Legs" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1321736984) index="3" unique_id=1210226082]
+surface_material_override/0 = SubResource("StandardMaterial3D_am20k")
+surface_material_override/1 = SubResource("StandardMaterial3D_w85x2")

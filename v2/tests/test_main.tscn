@@ -1,16 +1,16 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b6x0iu1ydr30w"]
 
-[ext_resource type="Script" path="res://tests/test_main.gd" id="1_main"]
-[ext_resource type="Script" path="res://tests/test_runner.gd" id="2_runner"]
-[ext_resource type="Script" path="res://tests/drive_bot.gd" id="3_bot"]
+[ext_resource type="Script" uid="uid://8sidhqylgwyd" path="res://tests/test_main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://clj7vwoohcijf" path="res://tests/test_runner.gd" id="2_runner"]
+[ext_resource type="Script" uid="uid://2whrf6c6tqkq" path="res://tests/drive_bot.gd" id="3_bot"]
 
-[node name="TestMain" type="Node"]
+[node name="TestMain" type="Node" unique_id=1848169280]
 script = ExtResource("1_main")
 
-[node name="TestRunner" type="Node" parent="."]
+[node name="TestRunner" type="Node" parent="." unique_id=221342974]
 unique_name_in_owner = true
 script = ExtResource("2_runner")
 
-[node name="DriveBot" type="Node" parent="TestRunner"]
+[node name="DriveBot" type="Node" parent="TestRunner" unique_id=2147185351]
 unique_name_in_owner = true
 script = ExtResource("3_bot")

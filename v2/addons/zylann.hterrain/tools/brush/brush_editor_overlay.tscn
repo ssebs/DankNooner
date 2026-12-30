@@ -1,13 +1,13 @@
-[gd_scene load_steps=5 format=3 uid="uid://d324kwgdf7e6l"]
+[gd_scene format=3 uid="uid://d324kwgdf7e6l"]
 
-[ext_resource type="Script" path="res://addons/zylann.hterrain/tools/brush/brush_editor_overlay.gd" id="1_grgos"]
-[ext_resource type="Texture2D" uid="uid://fk2rcx7lsbam" path="res://addons/zylann.hterrain/tools/icons/brush_circle_background.svg" id="2_jeqe2"]
-[ext_resource type="Texture2D" uid="uid://c4ma6f4217y48" path="res://addons/zylann.hterrain/tools/icons/brush_circle.svg" id="3_sw64o"]
+[ext_resource type="Script" uid="uid://dh6aoyps4jtfy" path="res://addons/zylann.hterrain/tools/brush/brush_editor_overlay.gd" id="1_grgos"]
+[ext_resource type="Texture2D" uid="uid://cqta58gtq2a04" path="res://addons/zylann.hterrain/tools/icons/brush_circle_background.svg" id="2_jeqe2"]
+[ext_resource type="Texture2D" uid="uid://cmfruxqu801ht" path="res://addons/zylann.hterrain/tools/icons/brush_circle.svg" id="3_sw64o"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0d2ij"]
 font_size = 32
 
-[node name="BrushEditorOverlay" type="Control"]
+[node name="BrushEditorOverlay" type="Control" unique_id=1388981332]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,7 +18,7 @@ script = ExtResource("1_grgos")
 min_value = 2.0
 max_value = 500.0
 
-[node name="BrushSizeBackground" type="TextureRect" parent="."]
+[node name="BrushSizeBackground" type="TextureRect" parent="." unique_id=151348193]
 unique_name_in_owner = true
 modulate = Color(0.478431, 0.478431, 0.478431, 0.423529)
 layout_mode = 0
@@ -30,7 +30,7 @@ texture = ExtResource("2_jeqe2")
 expand_mode = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="BrushSizePreview" type="TextureRect" parent="."]
+[node name="BrushSizePreview" type="TextureRect" parent="." unique_id=1865813851]
 unique_name_in_owner = true
 modulate = Color(1, 0, 0, 1)
 layout_mode = 1
@@ -42,7 +42,7 @@ texture = ExtResource("3_sw64o")
 expand_mode = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="ValueLabel" type="Label" parent="."]
+[node name="ValueLabel" type="Label" parent="." unique_id=8653380]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -61,7 +61,7 @@ label_settings = SubResource("LabelSettings_0d2ij")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="OverlayNameLabel" type="Label" parent="."]
+[node name="OverlayNameLabel" type="Label" parent="." unique_id=533014349]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
@@ -75,7 +75,7 @@ label_settings = SubResource("LabelSettings_0d2ij")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ExponentialSlider" type="HSlider" parent="."]
+[node name="ExponentialSlider" type="HSlider" parent="." unique_id=1811138650]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0

@@ -14,28 +14,6 @@ use_standard_material = true
 standard_material = SubResource("StandardMaterial3D_paint")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tail"]
-albedo_color = Color(0.58, 0, 0.066, 1)
-emission_enabled = true
-emission = Color(1, 0.03, 0.03, 1)
-emission_energy_multiplier = 1.6
-
-[sub_resource type="Resource" id="Resource_tail"]
-script = ExtResource("3_slot")
-color = Color(0.58, 0, 0.066, 1)
-use_standard_material = true
-standard_material = SubResource("StandardMaterial3D_tail")
-metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gw5tl"]
-albedo_color = Color(0.58, 0, 0.066, 1)
-emission_enabled = true
-emission = Color(1, 0.03, 0.03, 1)
-emission_energy_multiplier = 1.6
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n2011"]
-albedo_color = Color(0.64483345, 0.4745, 0.73, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glow"]
 albedo_color = Color(0.052860674, 0.42869055, 1, 1)
 emission_enabled = true
@@ -62,9 +40,48 @@ script = ExtResource("3_slot")
 display_name = "GARAGE_SLOT_TRIM_NEON"
 color = Color(0.052860674, 0.42869055, 1, 1)
 use_standard_material = true
-surface_index = 0
 standard_material = SubResource("StandardMaterial3D_glow_trim")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tail"]
+albedo_color = Color(0.58, 0, 0.066, 1)
+emission_enabled = true
+emission = Color(1, 0.03, 0.03, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="Resource" id="Resource_tail"]
+script = ExtResource("3_slot")
+color = Color(0.58, 0, 0.066, 1)
+use_standard_material = true
+standard_material = SubResource("StandardMaterial3D_tail")
+metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gw5tl"]
+albedo_color = Color(0.58, 0, 0.066, 1)
+emission_enabled = true
+emission = Color(1, 0.03, 0.03, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n2011"]
+albedo_color = Color(0.64483345, 0.4745, 0.73, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_euboa"]
+albedo_color = Color(0.64483345, 0.4745, 0.73, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f20ld"]
+albedo_color = Color(0.052860674, 0.42869055, 1, 1)
+emission_enabled = true
+emission = Color(0.052860674, 0.42869055, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f7scl"]
+albedo_color = Color(0.64483345, 0.4745, 0.73, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fi606"]
+albedo_color = Color(0.052860674, 0.42869055, 1, 1)
+emission_enabled = true
+emission = Color(0.052860674, 0.42869055, 1, 1)
+emission_energy_multiplier = 2.0
 
 [node name="Vespa" unique_id=102277829 node_paths=PackedStringArray("meshes", "steering_rotation_node", "front_wheel_node", "rear_wheel_node", "taillight_mesh") instance=ExtResource("1_vespa")]
 script = ExtResource("2_skin")
@@ -77,8 +94,18 @@ wheel_rot_axis = Vector3(-1, 0, 0)
 taillight_slot = SubResource("Resource_tail")
 taillight_mesh = NodePath("Taillight")
 
-[node name="Taillight" parent="." index="2" unique_id=1839639716]
+[node name="Taillight" parent="." index="2" unique_id=1943877978]
 surface_material_override/0 = SubResource("StandardMaterial3D_gw5tl")
 
-[node name="Top" parent="." index="3" unique_id=962704694]
+[node name="Top" parent="." index="3" unique_id=1259074164]
 surface_material_override/0 = SubResource("StandardMaterial3D_n2011")
+
+[node name="Fender" parent="Top" index="0" unique_id=63138442]
+surface_material_override/0 = SubResource("StandardMaterial3D_euboa")
+
+[node name="Trim" parent="." index="4" unique_id=277589576]
+surface_material_override/0 = SubResource("StandardMaterial3D_f20ld")
+
+[node name="Vespa" parent="." index="5" unique_id=951560056]
+surface_material_override/0 = SubResource("StandardMaterial3D_f7scl")
+surface_material_override/3 = SubResource("StandardMaterial3D_fi606")

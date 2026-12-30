@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cm2wxrp185pd1"]
 
 [ext_resource type="PackedScene" uid="uid://x741fyjdlduh" path="res://player/characters/assets/witch/WitchLady.glb" id="1_glb"]
 [ext_resource type="Script" uid="uid://c3lu6b0rly65d" path="res://utils/components/skin_color.gd" id="2_color"]
@@ -21,7 +21,41 @@ surface_index = 3
 standard_material = ExtResource("6_hair_black")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
-[node name="WitchLady" node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r5epj"]
+resource_name = "Purple"
+albedo_color = Color(0.25726852, 0.09736217, 0.40665615, 1)
+metallic = 0.4
+roughness = 0.27216554
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n4qtp"]
+resource_name = "Purple"
+albedo_color = Color(0.25726852, 0.09736217, 0.40665615, 1)
+metallic = 0.4
+roughness = 0.27216554
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sks72"]
+resource_name = "Hair_Black"
+albedo_color = Color(0.15971734, 0.15522109, 0.15998937, 1)
+metallic = 0.4
+roughness = 0.27216554
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m7oxg"]
+resource_name = "Purple"
+albedo_color = Color(0.25726852, 0.09736217, 0.40665615, 1)
+metallic = 0.4
+roughness = 0.27216554
+
+[node name="WitchLady" unique_id=2107377609 node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
 script = ExtResource("2_color")
 slots = Array[ExtResource("3_slot")]([SubResource("Resource_slot0"), SubResource("Resource_slot1"), SubResource("Resource_slot0"), SubResource("Resource_slot0")])
 meshes = [NodePath("Armature/Skeleton/Witch_Body"), NodePath("Armature/Skeleton/Witch_Head"), NodePath("Armature/Skeleton/Witch_Head"), NodePath("Armature/Skeleton/Witch_Legs")]
+
+[node name="Witch_Body" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1045979408) index="0" unique_id=748930191]
+surface_material_override/0 = SubResource("StandardMaterial3D_r5epj")
+
+[node name="Witch_Head" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1045979408) index="2" unique_id=140420055]
+surface_material_override/0 = SubResource("StandardMaterial3D_n4qtp")
+surface_material_override/3 = SubResource("StandardMaterial3D_sks72")
+
+[node name="Witch_Legs" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1045979408) index="3" unique_id=1280782368]
+surface_material_override/0 = SubResource("StandardMaterial3D_m7oxg")

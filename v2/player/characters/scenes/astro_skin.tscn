@@ -116,21 +116,21 @@ script = ExtResource("2_color")
 slots = Array[ExtResource("3_slot")]([SubResource("Resource_slot0"), SubResource("Resource_slot1"), SubResource("Resource_slot2"), SubResource("Resource_slot3"), SubResource("Resource_slot0"), SubResource("Resource_slot1"), SubResource("Resource_slot2"), SubResource("Resource_slot2"), SubResource("Resource_slot2"), SubResource("Resource_slot3"), SubResource("Resource_slot3"), SubResource("Resource_slot3")])
 meshes = [NodePath("Armature/Skeleton/SpaceSuit_Body"), NodePath("Armature/Skeleton/SpaceSuit_Body"), NodePath("Armature/Skeleton/SpaceSuit_Body"), NodePath("Armature/Skeleton/SpaceSuit_Body"), NodePath("Armature/Skeleton/SpaceSuit_Legs"), NodePath("Armature/Skeleton/SpaceSuit_Legs"), NodePath("Armature/Skeleton/SpaceSuit_Feet"), NodePath("Armature/Skeleton/SpaceSuit_Head"), NodePath("Armature/Skeleton/SpaceSuit_Legs"), NodePath("Armature/Skeleton/SpaceSuit_Feet"), NodePath("Armature/Skeleton/SpaceSuit_Head"), NodePath("Armature/Skeleton/SpaceSuit_Legs")]
 
-[node name="SpaceSuit_Body" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(861986768) index="0" unique_id=113134429]
+[node name="SpaceSuit_Body" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(2097154569) index="0" unique_id=658365886]
 surface_material_override/0 = SubResource("StandardMaterial3D_wrpwv")
 surface_material_override/1 = SubResource("StandardMaterial3D_277mf")
 surface_material_override/2 = SubResource("StandardMaterial3D_86yh6")
 surface_material_override/3 = SubResource("StandardMaterial3D_cmo4f")
 
-[node name="SpaceSuit_Feet" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(861986768) index="1" unique_id=87605419]
+[node name="SpaceSuit_Feet" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(2097154569) index="1" unique_id=1177936535]
 surface_material_override/0 = SubResource("StandardMaterial3D_5h2yh")
 surface_material_override/1 = SubResource("StandardMaterial3D_kol7h")
 
-[node name="SpaceSuit_Head" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(861986768) index="2" unique_id=1806410079]
+[node name="SpaceSuit_Head" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(2097154569) index="2" unique_id=250580455]
 surface_material_override/0 = SubResource("StandardMaterial3D_f8h44")
 surface_material_override/1 = SubResource("StandardMaterial3D_0nald")
 
-[node name="SpaceSuit_Legs" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(861986768) index="3" unique_id=944638190]
+[node name="SpaceSuit_Legs" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(2097154569) index="3" unique_id=1857988388]
 surface_material_override/0 = SubResource("StandardMaterial3D_s3vbm")
 surface_material_override/1 = SubResource("StandardMaterial3D_64l8o")
 surface_material_override/2 = SubResource("StandardMaterial3D_umced")

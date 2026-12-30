@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c3lu6b0rly65d" path="res://utils/components/skin_color.gd" id="2_3xgge"]
 [ext_resource type="Script" uid="uid://sl8xxfrqs5w1" path="res://utils/components/skin_slot.gd" id="3_ftrlf"]
 [ext_resource type="Material" uid="uid://bafpbhvj87fhx" path="res://player/characters/assets/o_guy/_007_Observer.tres" id="4_ulix7"]
+[ext_resource type="Texture2D" uid="uid://dtgjp871byank" path="res://player/characters/assets/o_guy/OGuy_100Avatars_007_Observer.png" id="5_8vhi3"]
 
 [sub_resource type="Resource" id="Resource_qnjnx"]
 script = ExtResource("3_ftrlf")
@@ -11,8 +12,105 @@ use_standard_material = true
 standard_material = ExtResource("4_ulix7")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_68wtw"]
+resource_name = "_007_Observer"
+albedo_texture = ExtResource("5_8vhi3")
+metallic = 0.4
+roughness = 0.30151135
+metadata/_gltf_primary_texture_coord = 0
+
 [node name="OGuy" unique_id=1430265961 node_paths=PackedStringArray("meshes") instance=ExtResource("1_5r4im")]
 script = ExtResource("2_3xgge")
 slots = Array[ExtResource("3_ftrlf")]([SubResource("Resource_qnjnx")])
 meshes = [NodePath("Armature/Skeleton/mesh_char_018")]
 do_not_use_color = true
+
+[node name="Skeleton" parent="Armature" parent_id_path=PackedInt32Array(749588655) index="0" unique_id=480011559]
+bones/0/position = Vector3(-1.5795231e-06, 2.0519106, -0.0025864362)
+bones/0/rotation = Quaternion(4.433703e-06, -0.7071069, 4.433703e-06, 0.70710665)
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/rotation = Quaternion(0.00019353628, 0.011793299, 0.99979573, 0.016415676)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/rotation = Quaternion(0.00075087335, 0.99999964, 7.679687e-05, -0.0006108963)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/rotation = Quaternion(0.012433806, 0.715349, -0.6985566, -0.011832962)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/rotation = Quaternion(-0.00019693375, -0.011781291, 0.9997912, 0.016699888)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/rotation = Quaternion(0.0005650883, 0.99999964, -7.6312564e-05, 0.00061917474)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/rotation = Quaternion(0.0119007435, 0.6985551, -0.715348, -0.0125052985)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/skin_scale = Vector3(1, 1, 1)
+bones/12/skin_scale = Vector3(1, 1, 1)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/rotation = Quaternion(0.46986538, 0.46986598, 0.52841884, -0.5284185)
+bones/14/skin_scale = Vector3(1, 1, 1)
+bones/15/rotation = Quaternion(0.012257841, 0.9701431, 0.004495754, -0.24218176)
+bones/15/skin_scale = Vector3(1, 1, 1)
+bones/16/rotation = Quaternion(-0.010595805, -0.72164947, -0.05529133, 0.68996567)
+bones/16/skin_scale = Vector3(1, 1, 1)
+bones/17/rotation = Quaternion(-0.0005663186, 0.66828704, 0.1469983, 0.72923493)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/rotation = Quaternion(0.060254224, 0.035483543, -0.10295053, 0.99222565)
+bones/18/skin_scale = Vector3(1, 1, 1)
+bones/19/rotation = Quaternion(0.0027311442, 0.042041373, -0.0079114875, 0.99908084)
+bones/19/skin_scale = Vector3(1, 1, 1)
+bones/20/rotation = Quaternion(0.01174167, 0.17057435, -0.033012304, 0.98472166)
+bones/20/skin_scale = Vector3(1, 1, 1)
+bones/21/skin_scale = Vector3(1, 1, 1)
+bones/22/rotation = Quaternion(0.06687206, 0.09811932, -0.08827019, 0.988994)
+bones/22/skin_scale = Vector3(1, 1, 1)
+bones/23/rotation = Quaternion(0.0076860487, 0.077294916, -0.012651235, 0.9968985)
+bones/23/skin_scale = Vector3(1, 1, 1)
+bones/24/rotation = Quaternion(0.0032159388, 0.032358855, -0.005294472, 0.9994572)
+bones/24/skin_scale = Vector3(1, 1, 1)
+bones/25/skin_scale = Vector3(1, 1, 1)
+bones/26/rotation = Quaternion(0.03585527, 0.6354923, 0.25699404, 0.7271987)
+bones/26/skin_scale = Vector3(1, 1, 1)
+bones/27/rotation = Quaternion(0.075335115, 0.16796194, -0.01902312, 0.98272663)
+bones/27/scale = Vector3(1.0000745, 0.9999983, 0.99992704)
+bones/27/skin_scale = Vector3(1, 1, 1)
+bones/28/rotation = Quaternion(-0.08225847, -0.0032254164, -0.15282874, 0.9848181)
+bones/28/skin_scale = Vector3(1, 1, 1)
+bones/29/skin_scale = Vector3(1, 1, 1)
+bones/30/skin_scale = Vector3(1, 1, 1)
+bones/31/skin_scale = Vector3(1, 1, 1)
+bones/32/skin_scale = Vector3(1, 1, 1)
+bones/33/rotation = Quaternion(0.52841896, -0.52841926, -0.46986547, -0.46986488)
+bones/33/skin_scale = Vector3(1, 1, 1)
+bones/34/rotation = Quaternion(-0.0073982626, 0.9701955, -0.0027136803, -0.24219577)
+bones/34/skin_scale = Vector3(1, 1, 1)
+bones/35/rotation = Quaternion(-0.050176233, 0.690166, 0.009434784, 0.7218479)
+bones/35/skin_scale = Vector3(1, 1, 1)
+bones/36/rotation = Quaternion(0.16726229, -0.7379572, 0.0093277395, 0.6537244)
+bones/36/skin_scale = Vector3(1, 1, 1)
+bones/37/rotation = Quaternion(-0.07259039, 0.060251676, 0.12351285, 0.98784864)
+bones/37/skin_scale = Vector3(1, 1, 1)
+bones/38/rotation = Quaternion(-0.0011488943, 0.02471618, 0.0045035477, 0.9996837)
+bones/38/skin_scale = Vector3(1, 1, 1)
+bones/39/rotation = Quaternion(-0.0076945424, 0.14731109, 0.02806735, 0.988662)
+bones/39/skin_scale = Vector3(1, 1, 1)
+bones/40/skin_scale = Vector3(1, 1, 1)
+bones/41/rotation = Quaternion(-0.10236837, 0.17978166, 0.12099226, 0.97085536)
+bones/41/skin_scale = Vector3(1, 1, 1)
+bones/42/rotation = Quaternion(-5.0365925e-06, -0.007651359, -0.0009174645, 0.9999704)
+bones/42/skin_scale = Vector3(1, 1, 1)
+bones/43/rotation = Quaternion(-0.0060946047, 0.09135273, 0.017113954, 0.9956529)
+bones/43/skin_scale = Vector3(1, 1, 1)
+bones/44/skin_scale = Vector3(1, 1, 1)
+bones/45/rotation = Quaternion(-0.252904, -0.7294261, 0.061331693, 0.632626)
+bones/45/skin_scale = Vector3(1, 1, 1)
+bones/46/rotation = Quaternion(0.08586895, 0.17932504, -0.015882373, 0.9799066)
+bones/46/scale = Vector3(1.000084, 0.9999969, 0.9999184)
+bones/46/skin_scale = Vector3(1, 1, 1)
+bones/47/rotation = Quaternion(-0.08559633, -0.03975422, -0.12605003, 0.98752433)
+bones/47/skin_scale = Vector3(1, 1, 1)
+bones/48/skin_scale = Vector3(1, 1, 1)
+
+[node name="mesh_char_018" parent="Armature/Skeleton" index="0" unique_id=960764262]
+surface_material_override/0 = SubResource("StandardMaterial3D_68wtw")

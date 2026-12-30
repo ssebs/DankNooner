@@ -48,6 +48,8 @@
 [ext_resource type="PackedScene" uid="uid://do131g4o4kcam" path="res://managers/hud/riding_hud_state.tscn" id="42_5fp36"]
 [ext_resource type="Script" uid="uid://ciedegmkiyb08" path="res://managers/pickup_spawn_manager.gd" id="46_pkspm"]
 [ext_resource type="Script" uid="uid://vhbf5vsoqlrf" path="res://managers/item_manager.gd" id="47_itemm"]
+[ext_resource type="Script" uid="uid://diuhb53hjd672" path="res://managers/gamemodes/types/race/components/bonus_ramp_component.gd" id="60_bonus_ramp"]
+[ext_resource type="Script" uid="uid://cg6e8b3vx1vtv" path="res://managers/gamemodes/types/race/components/catch_up_component.gd" id="60_catch_up"]
 [ext_resource type="Script" uid="uid://cpc2obd0u28sd" path="res://managers/gamemodes/types/race/components/challenges_component.gd" id="60_challenges"]
 [ext_resource type="Script" uid="uid://baj6hh158lqvt" path="res://managers/gamemodes/types/race/components/finish_bonus_component.gd" id="60_finish_bonus"]
 [ext_resource type="Script" uid="uid://dmryi2dntoce8" path="res://managers/gamemodes/types/race/components/knockout_scoring_component.gd" id="60_knockout_scoring"]
@@ -56,8 +58,6 @@
 [ext_resource type="Script" uid="uid://uin83k8612ay" path="res://managers/gamemodes/types/race/components/pickups_component.gd" id="60_pickups"]
 [ext_resource type="Script" uid="uid://v7s40o2ju0jg" path="res://managers/gamemodes/types/race/race_gamemode.gd" id="60_racgm"]
 [ext_resource type="Script" uid="uid://b1k6yj01eqpsi" path="res://managers/gamemodes/types/race/components/style_scoring_component.gd" id="60_style_scoring"]
-[ext_resource type="Script" path="res://managers/gamemodes/types/race/components/bonus_ramp_component.gd" id="60_bonus_ramp"]
-[ext_resource type="Script" path="res://managers/gamemodes/types/race/components/catch_up_component.gd" id="60_catch_up"]
 [ext_resource type="Script" uid="uid://c5ej5fq2aphma" path="res://managers/gamemodes/types/race/components/time_attack_component.gd" id="60_time_attack"]
 [ext_resource type="Script" uid="uid://cgy57qlo3xy0x" path="res://managers/gamemodes/types/race/components/traffic_component.gd" id="60_traffic"]
 [ext_resource type="Script" uid="uid://bohgpnc0q47hq" path="res://managers/steam_manager.gd" id="61_steam"]
@@ -66,15 +66,12 @@
 [ext_resource type="PackedScene" path="res://managers/tour/tour_manager.tscn" id="64_tour"]
 [ext_resource type="PackedScene" path="res://menus/saves_menu/saves_menu_state.tscn" id="65_saves"]
 [ext_resource type="Script" uid="uid://uj0l0u0v0f0d" path="res://managers/npc_traffic_manager.gd" id="99_npctm"]
-[ext_resource type="Script" path="res://managers/stats_manager.gd" id="100_stats"]
-[ext_resource type="Script" path="res://managers/challenge_manager.gd" id="101_chal"]
+[ext_resource type="Script" uid="uid://c5llnkksnbfjq" path="res://managers/stats_manager.gd" id="100_stats"]
+[ext_resource type="Script" uid="uid://c0he2234oxpob" path="res://managers/challenge_manager.gd" id="101_chal"]
 [ext_resource type="Script" uid="uid://ljjg3bwn4yr2" path="res://utils/tour/tour.gd" id="102_tour"]
 [ext_resource type="Script" uid="uid://smimwtt21200" path="res://utils/tour/tour_step.gd" id="103_tourstep"]
 [ext_resource type="Texture2D" uid="uid://b7mda1eajtkqe" path="res://resources/img/Logos/DankNoonerLogo_TextIconOnly.png" id="104_logo"]
-[ext_resource type="Script" path="res://resources/bikes/bike_type_definition.gd" id="120_btype"]
-[ext_resource type="Resource" path="res://resources/bikes/types/mini_bike_type.tres" id="121_mini"]
-[ext_resource type="Resource" path="res://resources/bikes/types/naked_bike_type.tres" id="122_naked"]
-[ext_resource type="Resource" path="res://resources/bikes/types/sport_bike_type.tres" id="123_sport"]
+[ext_resource type="Script" uid="uid://dg10iwnfkiwf3" path="res://resources/challenges/challenge_definition.gd" id="109_chaldef"]
 [ext_resource type="Resource" path="res://resources/challenges/daily/bunny_hops.tres" id="110_daily"]
 [ext_resource type="Resource" path="res://resources/challenges/daily/wheelie_3s.tres" id="111_daily"]
 [ext_resource type="Resource" path="res://resources/challenges/daily/backflips.tres" id="112_daily"]
@@ -83,7 +80,10 @@
 [ext_resource type="Resource" path="res://resources/challenges/daily/crashes.tres" id="115_daily"]
 [ext_resource type="Resource" path="res://resources/challenges/daily/stunt_races.tres" id="116_daily"]
 [ext_resource type="Resource" path="res://resources/challenges/daily/trick_battle_win.tres" id="117_daily"]
-[ext_resource type="Script" path="res://resources/challenges/challenge_definition.gd" id="109_chaldef"]
+[ext_resource type="Script" uid="uid://cd642c2igur4x" path="res://resources/bikes/bike_type_definition.gd" id="120_btype"]
+[ext_resource type="Resource" uid="uid://c2to26bln0awb" path="res://resources/bikes/types/mini_bike_type.tres" id="121_mini"]
+[ext_resource type="Resource" uid="uid://dn0nww50th4r6" path="res://resources/bikes/types/naked_bike_type.tres" id="122_naked"]
+[ext_resource type="Resource" uid="uid://cun7fcbxkmuvh" path="res://resources/bikes/types/sport_bike_type.tres" id="123_sport"]
 
 [node name="MainGame" type="Node" unique_id=936339405 node_paths=PackedStringArray("settings_manager")]
 script = ExtResource("1_1oj5k")
@@ -388,8 +388,10 @@ gamemode_manager = NodePath("../..")
 spawn_manager = NodePath("../../../SpawnManager")
 metadata/_custom_type_script = "uid://2sjea5ct6un7"
 
-[node name="RaceGameMode" type="Node" parent="ManagerManager/GamemodeManager/StateMachine" unique_id=1735586093 node_paths=PackedStringArray("traffic", "npc_racers", "catch_up", "leaderboard", "riding_hud_state", "lobby_manager", "audio_manager", "results_hud", "input_state_manager", "save_manager", "hud_manager", "tour_manager", "gamemode_manager", "spawn_manager")]
+[node name="RaceGameMode" type="Node" parent="ManagerManager/GamemodeManager/StateMachine" unique_id=1735586093 node_paths=PackedStringArray("hud_manager", "tour_manager", "traffic", "npc_racers", "catch_up", "leaderboard", "riding_hud_state", "lobby_manager", "audio_manager", "results_hud", "input_state_manager", "save_manager", "gamemode_manager", "spawn_manager")]
 script = ExtResource("60_racgm")
+hud_manager = NodePath("../../../HUDManager")
+tour_manager = NodePath("../../../TourManager")
 traffic = NodePath("Traffic")
 npc_racers = NodePath("NPCRacers")
 catch_up = NodePath("CatchUp")
@@ -400,8 +402,6 @@ audio_manager = NodePath("../../../AudioManager")
 results_hud = NodePath("../../../HUDManager/StateMachine/ResultsHUDState")
 input_state_manager = NodePath("../../../InputStateManager")
 save_manager = NodePath("../../../SaveManager")
-hud_manager = NodePath("../../../HUDManager")
-tour_manager = NodePath("../../../TourManager")
 gamemode_manager = NodePath("../..")
 spawn_manager = NodePath("../../../SpawnManager")
 
@@ -415,7 +415,7 @@ script = ExtResource("60_npc_racers")
 npc_race_manager = NodePath("../../../../NPCRaceManager")
 race_mode = NodePath("..")
 
-[node name="CatchUp" type="Node" parent="ManagerManager/GamemodeManager/StateMachine/RaceGameMode" node_paths=PackedStringArray("race_mode")]
+[node name="CatchUp" type="Node" parent="ManagerManager/GamemodeManager/StateMachine/RaceGameMode" unique_id=433811887 node_paths=PackedStringArray("race_mode")]
 script = ExtResource("60_catch_up")
 race_mode = NodePath("..")
 
@@ -423,9 +423,11 @@ race_mode = NodePath("..")
 script = ExtResource("60_leaderboard")
 race_mode = NodePath("..")
 
-[node name="StuntRaceGameMode" type="Node" parent="ManagerManager/GamemodeManager/StateMachine" unique_id=569716093 node_paths=PackedStringArray("traffic", "npc_racers", "pickups", "style_scoring", "finish_bonus", "knockout_scoring", "bonus_ramps", "catch_up", "challenges", "leaderboard", "riding_hud_state", "lobby_manager", "audio_manager", "results_hud", "input_state_manager", "save_manager", "hud_manager", "tour_manager", "gamemode_manager", "spawn_manager")]
+[node name="StuntRaceGameMode" type="Node" parent="ManagerManager/GamemodeManager/StateMachine" unique_id=569716093 node_paths=PackedStringArray("hud_manager", "tour_manager", "traffic", "npc_racers", "pickups", "style_scoring", "finish_bonus", "knockout_scoring", "bonus_ramps", "catch_up", "challenges", "leaderboard", "riding_hud_state", "lobby_manager", "audio_manager", "results_hud", "input_state_manager", "save_manager", "gamemode_manager", "spawn_manager")]
 script = ExtResource("60_racgm")
 race_type = 1
+hud_manager = NodePath("../../../HUDManager")
+tour_manager = NodePath("../../../TourManager")
 traffic = NodePath("Traffic")
 npc_racers = NodePath("NPCRacers")
 pickups = NodePath("Pickups")
@@ -442,8 +444,6 @@ audio_manager = NodePath("../../../AudioManager")
 results_hud = NodePath("../../../HUDManager/StateMachine/ResultsHUDState")
 input_state_manager = NodePath("../../../InputStateManager")
 save_manager = NodePath("../../../SaveManager")
-hud_manager = NodePath("../../../HUDManager")
-tour_manager = NodePath("../../../TourManager")
 crash_respawn_delay = 3.0
 gamemode_manager = NodePath("../..")
 spawn_manager = NodePath("../../../SpawnManager")
@@ -477,12 +477,12 @@ race_mode = NodePath("..")
 script = ExtResource("60_knockout_scoring")
 race_mode = NodePath("..")
 
-[node name="BonusRamps" type="Node" parent="ManagerManager/GamemodeManager/StateMachine/StuntRaceGameMode" node_paths=PackedStringArray("trick_manager", "race_mode")]
+[node name="BonusRamps" type="Node" parent="ManagerManager/GamemodeManager/StateMachine/StuntRaceGameMode" unique_id=2033233286 node_paths=PackedStringArray("trick_manager", "race_mode")]
 script = ExtResource("60_bonus_ramp")
 trick_manager = NodePath("../../../../TrickManager")
 race_mode = NodePath("..")
 
-[node name="CatchUp" type="Node" parent="ManagerManager/GamemodeManager/StateMachine/StuntRaceGameMode" node_paths=PackedStringArray("race_mode")]
+[node name="CatchUp" type="Node" parent="ManagerManager/GamemodeManager/StateMachine/StuntRaceGameMode" unique_id=1398185428 node_paths=PackedStringArray("race_mode")]
 script = ExtResource("60_catch_up")
 race_mode = NodePath("..")
 
@@ -495,9 +495,11 @@ race_mode = NodePath("..")
 script = ExtResource("60_leaderboard")
 race_mode = NodePath("..")
 
-[node name="TimeAttackGameMode" type="Node" parent="ManagerManager/GamemodeManager/StateMachine" unique_id=594943922 node_paths=PackedStringArray("pickups", "time_attack", "leaderboard", "riding_hud_state", "lobby_manager", "audio_manager", "results_hud", "input_state_manager", "save_manager", "hud_manager", "tour_manager", "gamemode_manager", "spawn_manager")]
+[node name="TimeAttackGameMode" type="Node" parent="ManagerManager/GamemodeManager/StateMachine" unique_id=594943922 node_paths=PackedStringArray("hud_manager", "tour_manager", "pickups", "time_attack", "leaderboard", "riding_hud_state", "lobby_manager", "audio_manager", "results_hud", "input_state_manager", "save_manager", "gamemode_manager", "spawn_manager")]
 script = ExtResource("60_racgm")
 race_type = 2
+hud_manager = NodePath("../../../HUDManager")
+tour_manager = NodePath("../../../TourManager")
 pickups = NodePath("Pickups")
 time_attack = NodePath("TimeAttack")
 leaderboard = NodePath("Leaderboard")
@@ -507,8 +509,6 @@ audio_manager = NodePath("../../../AudioManager")
 results_hud = NodePath("../../../HUDManager/StateMachine/ResultsHUDState")
 input_state_manager = NodePath("../../../InputStateManager")
 save_manager = NodePath("../../../SaveManager")
-hud_manager = NodePath("../../../HUDManager")
-tour_manager = NodePath("../../../TourManager")
 gamemode_manager = NodePath("../..")
 spawn_manager = NodePath("../../../SpawnManager")
 
@@ -597,14 +597,14 @@ riding_hud_state = NodePath("../HUDManager/StateMachine/RidingHUDState")
 npc_traffic_manager = NodePath("../NPCTrafficManager")
 npc_race_manager = NodePath("../NPCRaceManager")
 
-[node name="StatsManager" type="Node" parent="ManagerManager" node_paths=PackedStringArray("save_manager", "spawn_manager", "trick_manager", "gamemode_manager") groups=["Managers"]]
+[node name="StatsManager" type="Node" parent="ManagerManager" unique_id=1819927640 node_paths=PackedStringArray("save_manager", "spawn_manager", "trick_manager", "gamemode_manager") groups=["Managers"]]
 script = ExtResource("100_stats")
 save_manager = NodePath("../SaveManager")
 spawn_manager = NodePath("../SpawnManager")
 trick_manager = NodePath("../TrickManager")
 gamemode_manager = NodePath("../GamemodeManager")
 
-[node name="ChallengeManager" type="Node" parent="ManagerManager" node_paths=PackedStringArray("save_manager", "stats_manager", "gamemode_manager", "riding_hud_state", "audio_manager", "tour_manager") groups=["Managers"]]
+[node name="ChallengeManager" type="Node" parent="ManagerManager" unique_id=2087707081 node_paths=PackedStringArray("save_manager", "stats_manager", "gamemode_manager", "riding_hud_state", "audio_manager", "tour_manager") groups=["Managers"]]
 script = ExtResource("101_chal")
 save_manager = NodePath("../SaveManager")
 stats_manager = NodePath("../StatsManager")
@@ -613,12 +613,12 @@ riding_hud_state = NodePath("../HUDManager/StateMachine/RidingHUDState")
 audio_manager = NodePath("../AudioManager")
 tour_manager = NodePath("../TourManager")
 
-[node name="DemoThanksTour" type="Node" parent="ManagerManager/ChallengeManager"]
+[node name="DemoThanksTour" type="Node" parent="ManagerManager/ChallengeManager" unique_id=1485203261]
 unique_name_in_owner = true
 script = ExtResource("102_tour")
 tour_id = &"demo_thanks"
 
-[node name="ThanksStep" type="Node" parent="ManagerManager/ChallengeManager/DemoThanksTour"]
+[node name="ThanksStep" type="Node" parent="ManagerManager/ChallengeManager/DemoThanksTour" unique_id=321501860]
 script = ExtResource("103_tourstep")
 title_key = "TOUR_DEMO_THANKS_TITLE"
 body_key = "TOUR_DEMO_THANKS_BODY"

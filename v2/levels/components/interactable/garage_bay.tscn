@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bmti2mikrlp48"]
 
-[ext_resource type="PackedScene" path="res://levels/components/garage/garage_set.tscn" id="1_set"]
+[ext_resource type="PackedScene" uid="uid://co0drlj18pa3e" path="res://levels/components/garage/garage_set.tscn" id="1_set"]
 [ext_resource type="Material" uid="uid://k0dialwj5i42" path="res://levels/assets/props/neon_blue.tres" id="2_neon"]
 [ext_resource type="Script" uid="uid://bsiath505wdap" path="res://levels/components/interactable/garage_activity.gd" id="3_act"]
 

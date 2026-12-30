@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ds8xwygeh5ykm"]
 
 [ext_resource type="Script" uid="uid://cv4bvroelqvpy" path="res://menus/main_menu/main_menu_state.gd" id="1_k7k4a"]
-[ext_resource type="Theme" path="res://resources/themes/DankNoonerNeon.tres" id="2_3qbku"]
+[ext_resource type="Theme" uid="uid://duh1pqh4rllqu" path="res://resources/themes/DankNoonerNeon.tres" id="2_3qbku"]
 [ext_resource type="Shader" uid="uid://bfe77je5epdua" path="res://resources/shaders/soft_shadow.gdshader" id="3_shadow"]
 [ext_resource type="Material" path="res://resources/shaders/vignette.tres" id="4_vignette"]
 [ext_resource type="Texture2D" uid="uid://b7mda1eajtkqe" path="res://resources/img/Logos/DankNoonerLogo_TextIconOnly.png" id="6_lw7v1"]
@@ -120,7 +120,7 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "CUSTOMIZE_LABEL"
 
-[node name="UnreadDot" parent="UI/AspectContainer/Content/MarginContainer/VBoxContainer/CustomizeBtn" instance=ExtResource("unread_dot")]
+[node name="UnreadDot" parent="UI/AspectContainer/Content/MarginContainer/VBoxContainer/CustomizeBtn" unique_id=555095237 instance=ExtResource("unread_dot")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -144,7 +144,6 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "TRICKS_LABEL"
-
 
 [node name="QuitBtn" type="Button" parent="UI/AspectContainer/Content/MarginContainer/VBoxContainer" unique_id=1042468218]
 unique_name_in_owner = true
@@ -184,7 +183,6 @@ size_flags_vertical = 8
 mouse_default_cursor_shape = 2
 text = "CREDITS_LABEL"
 
-
 [node name="VersionRow" type="HBoxContainer" parent="UI/AspectContainer/Content/MarginContainer/VBoxContainer2" unique_id=503333882]
 layout_mode = 2
 size_flags_horizontal = 8
@@ -195,7 +193,7 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
-text = "v0.0.144"
+text = "v0.1.9"
 
 [node name="SteamStatusLabel" type="Label" parent="UI/AspectContainer/Content/MarginContainer/VBoxContainer2/VersionRow" unique_id=503333883]
 unique_name_in_owner = true

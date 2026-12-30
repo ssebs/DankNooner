@@ -1,15 +1,15 @@
-[gd_scene load_steps=2 format=3 uid="uid://dfjip6c4olemn"]
+[gd_scene format=3 uid="uid://dfjip6c4olemn"]
 
-[ext_resource type="Script" path="res://addons/zylann.hterrain/tools/inspector/inspector.gd" id="1"]
+[ext_resource type="Script" uid="uid://cfw6unnit1dro" path="res://addons/zylann.hterrain/tools/inspector/inspector.gd" id="1"]
 
-[node name="Inspector" type="VBoxContainer"]
+[node name="Inspector" type="VBoxContainer" unique_id=906931557]
 script = ExtResource("1")
 
-[node name="GridContainer" type="GridContainer" parent="."]
+[node name="GridContainer" type="GridContainer" parent="." unique_id=423388681]
 layout_mode = 2
 columns = 2
 
-[node name="OpenFileDialog" type="FileDialog" parent="."]
+[node name="OpenFileDialog" type="FileDialog" parent="." unique_id=1778143226]
 title = "Open a File"
 ok_button_text = "Open"
 file_mode = 0

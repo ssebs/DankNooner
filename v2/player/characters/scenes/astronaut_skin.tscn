@@ -7,14 +7,14 @@
 [ext_resource type="Shader" uid="uid://djo3ltfju324e" path="res://resources/shaders/skin_color.gdshader" id="5_00b4i"]
 [ext_resource type="Texture2D" uid="uid://o173g3dln6d8" path="res://player/characters/assets/astronaut/Astronaut_Astronaut_BaseColor.png" id="6_xbdbw"]
 
-[sub_resource type="Resource" id="Resource_00b4i"]
+[sub_resource type="Resource" id="Resource_f1y60"]
 resource_local_to_scene = true
 script = ExtResource("3_edgp8")
 color = Color(1, 1, 1, 0)
 shader_material = ExtResource("3_o0g71")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_xbdbw"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r5dq8"]
 render_priority = 0
 shader = ExtResource("5_00b4i")
 shader_parameter/replacement_color = Color(1, 0, 0, 1)
@@ -23,8 +23,88 @@ shader_parameter/tolerance = 0.3
 
 [node name="Astronaut" unique_id=1246070521 node_paths=PackedStringArray("meshes") instance=ExtResource("1_dv2tn")]
 script = ExtResource("2_edgp8")
-slots = Array[ExtResource("3_edgp8")]([SubResource("Resource_00b4i")])
+slots = Array[ExtResource("3_edgp8")]([SubResource("Resource_f1y60")])
 meshes = [NodePath("Armature/Skeleton/Astronaut_mesh_001")]
 
-[node name="Astronaut_mesh_001" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(868612187) index="0" unique_id=1884476712]
-surface_material_override/0 = SubResource("ShaderMaterial_xbdbw")
+[node name="Skeleton" parent="Armature" parent_id_path=PackedInt32Array(1879038309) index="0" unique_id=1187055314]
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/skin_scale = Vector3(1, 1, 1)
+bones/12/skin_scale = Vector3(1, 1, 1)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/skin_scale = Vector3(1, 1, 1)
+bones/15/skin_scale = Vector3(1, 1, 1)
+bones/16/skin_scale = Vector3(1, 1, 1)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/skin_scale = Vector3(1, 1, 1)
+bones/19/skin_scale = Vector3(1, 1, 1)
+bones/20/skin_scale = Vector3(1, 1, 1)
+bones/21/skin_scale = Vector3(1, 1, 1)
+bones/22/skin_scale = Vector3(1, 1, 1)
+bones/23/skin_scale = Vector3(1, 1, 1)
+bones/24/skin_scale = Vector3(1, 1, 1)
+bones/25/skin_scale = Vector3(1, 1, 1)
+bones/26/skin_scale = Vector3(1, 1, 1)
+bones/27/skin_scale = Vector3(1, 1, 1)
+bones/28/skin_scale = Vector3(1, 1, 1)
+bones/29/skin_scale = Vector3(1, 1, 1)
+bones/30/skin_scale = Vector3(1, 1, 1)
+bones/31/skin_scale = Vector3(1, 1, 1)
+bones/32/skin_scale = Vector3(1, 1, 1)
+bones/33/skin_scale = Vector3(1, 1, 1)
+bones/34/skin_scale = Vector3(1, 1, 1)
+bones/35/skin_scale = Vector3(1, 1, 1)
+bones/36/skin_scale = Vector3(1, 1, 1)
+bones/37/skin_scale = Vector3(1, 1, 1)
+bones/38/skin_scale = Vector3(1, 1, 1)
+bones/39/skin_scale = Vector3(1, 1, 1)
+bones/40/skin_scale = Vector3(1, 1, 1)
+bones/41/skin_scale = Vector3(1, 1, 1)
+bones/42/skin_scale = Vector3(1, 1, 1)
+bones/43/skin_scale = Vector3(1, 1, 1)
+bones/44/skin_scale = Vector3(1, 1, 1)
+bones/45/skin_scale = Vector3(1, 1, 1)
+bones/46/skin_scale = Vector3(1, 1, 1)
+bones/47/skin_scale = Vector3(1, 1, 1)
+bones/48/skin_scale = Vector3(1, 1, 1)
+bones/49/skin_scale = Vector3(1, 1, 1)
+bones/50/skin_scale = Vector3(1, 1, 1)
+bones/51/skin_scale = Vector3(1, 1, 1)
+bones/52/skin_scale = Vector3(1, 1, 1)
+bones/53/skin_scale = Vector3(1, 1, 1)
+bones/54/skin_scale = Vector3(1, 1, 1)
+bones/55/skin_scale = Vector3(1, 1, 1)
+bones/56/skin_scale = Vector3(1, 1, 1)
+bones/57/skin_scale = Vector3(1, 1, 1)
+bones/58/skin_scale = Vector3(1, 1, 1)
+bones/59/skin_scale = Vector3(1, 1, 1)
+bones/60/skin_scale = Vector3(1, 1, 1)
+bones/61/skin_scale = Vector3(1, 1, 1)
+bones/62/skin_scale = Vector3(1, 1, 1)
+bones/63/skin_scale = Vector3(1, 1, 1)
+bones/64/skin_scale = Vector3(1, 1, 1)
+bones/65/skin_scale = Vector3(1, 1, 1)
+bones/66/skin_scale = Vector3(1, 1, 1)
+bones/67/skin_scale = Vector3(1, 1, 1)
+bones/68/skin_scale = Vector3(1, 1, 1)
+bones/69/skin_scale = Vector3(1, 1, 1)
+bones/70/skin_scale = Vector3(1, 1, 1)
+bones/71/skin_scale = Vector3(1, 1, 1)
+bones/72/skin_scale = Vector3(1, 1, 1)
+bones/73/skin_scale = Vector3(1, 1, 1)
+bones/74/skin_scale = Vector3(1, 1, 1)
+bones/75/skin_scale = Vector3(1, 1, 1)
+bones/76/skin_scale = Vector3(1, 1, 1)
+bones/77/skin_scale = Vector3(1, 1, 1)
+
+[node name="Astronaut_mesh_001" parent="Armature/Skeleton" index="0" unique_id=1813352817]
+surface_material_override/0 = SubResource("ShaderMaterial_r5dq8")

@@ -1,47 +1,47 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bilnl6dmd55xp"]
 
-[ext_resource type="Script" path="res://player/hud_elements/boost_gauge.gd" id="1_bstsc"]
+[ext_resource type="Script" uid="uid://baywn54wbuu2o" path="res://player/hud_elements/boost_gauge.gd" id="1_bstsc"]
 
-[node name="BoostGauge" type="PanelContainer"]
+[node name="BoostGauge" type="PanelContainer" unique_id=842759613]
 size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_type_variation = &"HUDPanel"
 script = ExtResource("1_bstsc")
 
-[node name="Cells" type="BoxContainer" parent="."]
+[node name="Cells" type="BoxContainer" parent="." unique_id=1898940418]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Cell1" type="ProgressBar" parent="Cells"]
+[node name="Cell1" type="ProgressBar" parent="Cells" unique_id=33557529]
 custom_minimum_size = Vector2(104, 20)
 layout_mode = 2
 theme_type_variation = &"BoostCell"
 step = 0.0
 show_percentage = false
 
-[node name="Cell2" type="ProgressBar" parent="Cells"]
+[node name="Cell2" type="ProgressBar" parent="Cells" unique_id=1212603127]
 custom_minimum_size = Vector2(104, 20)
 layout_mode = 2
 theme_type_variation = &"BoostCell"
 step = 0.0
 show_percentage = false
 
-[node name="Cell3" type="ProgressBar" parent="Cells"]
+[node name="Cell3" type="ProgressBar" parent="Cells" unique_id=662502523]
 custom_minimum_size = Vector2(104, 20)
 layout_mode = 2
 theme_type_variation = &"BoostCell"
 step = 0.0
 show_percentage = false
 
-[node name="Cell4" type="ProgressBar" parent="Cells"]
+[node name="Cell4" type="ProgressBar" parent="Cells" unique_id=482409957]
 custom_minimum_size = Vector2(104, 20)
 layout_mode = 2
 theme_type_variation = &"BoostCell"
 step = 0.0
 show_percentage = false
 
-[node name="Cell5" type="ProgressBar" parent="Cells"]
+[node name="Cell5" type="ProgressBar" parent="Cells" unique_id=756851388]
 custom_minimum_size = Vector2(104, 20)
 layout_mode = 2
 theme_type_variation = &"BoostCell"

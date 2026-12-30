@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dgicws2sxbok" path="res://resources/terrain_tex/Metal062C_2K-JPG/Metal062C_2K-JPG_Metalness.jpg" id="7_fnupp"]
 [ext_resource type="Texture2D" uid="uid://cpynvllo86yv4" path="res://resources/terrain_tex/Metal062C_2K-JPG/Metal062C_2K-JPG_NormalGL.jpg" id="8_w6rtf"]
 [ext_resource type="Texture2D" uid="uid://d3psnenxqvxlh" path="res://resources/terrain_tex/Metal062C_2K-JPG/Metal062C_2K-JPG_Roughness.jpg" id="9_vsib8"]
-[ext_resource type="Material" path="res://resources/cars/materials/car_headlight.tres" id="car_headlight"]
+[ext_resource type="Material" uid="uid://b0j8obvrokyvt" path="res://resources/cars/materials/car_headlight.tres" id="car_headlight"]
 [ext_resource type="Material" path="res://resources/cars/materials/car_taillight.tres" id="car_taillight"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cs7fk"]
@@ -55,7 +55,7 @@ standard_material = ExtResource("car_taillight")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vsib8"]
-albedo_color = Color(0.15710449, 0.15710449, 0.38671875, 1)
+albedo_color = Color(0.28109178, 0.28438547, 0.63256484, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_83v6i"]
 albedo_color = Color(0.30859375, 0.30859375, 0.30859375, 1)
@@ -120,10 +120,11 @@ heightmap_texture = SubResource("CompressedTexture2D_6i1yq")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lyhtb"]
 resource_name = "CarHeadlight"
+disable_fog = true
 albedo_color = Color(1, 0.96, 0.85, 1)
 emission_enabled = true
-emission = Color(1, 0.95, 0.8, 1)
-emission_energy_multiplier = 8.0
+emission = Color(1, 0.96, 0.85, 1)
+emission_energy_multiplier = 16.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pq2uu"]
 albedo_texture = ExtResource("5_u551j")
@@ -154,7 +155,7 @@ taillight_mesh = NodePath("Car-unqqkULtRU/NormalCar2_Cube_002")
 
 [node name="Car-unqqkULtRU" parent="." unique_id=799729513 instance=ExtResource("3_l2b5r")]
 
-[node name="NormalCar2_Cube_002" parent="Car-unqqkULtRU" index="0" unique_id=2026220892]
+[node name="NormalCar2_Cube_002" parent="Car-unqqkULtRU" index="0" unique_id=801525222]
 layers = 4
 surface_material_override/0 = SubResource("StandardMaterial3D_vsib8")
 surface_material_override/1 = SubResource("StandardMaterial3D_83v6i")
@@ -164,13 +165,13 @@ surface_material_override/4 = SubResource("StandardMaterial3D_lyhtb")
 surface_material_override/5 = SubResource("StandardMaterial3D_pq2uu")
 surface_material_override/6 = SubResource("StandardMaterial3D_04ip1")
 
-[node name="NormalCar2_BackWheels_Cylinder_003" parent="Car-unqqkULtRU" index="1" unique_id=847785509]
+[node name="NormalCar2_BackWheels_Cylinder_003" parent="Car-unqqkULtRU" index="1" unique_id=1192925027]
 layers = 4
 
-[node name="NormalCar2_FrontLeftWheel_Cylinder_015" parent="Car-unqqkULtRU" index="2" unique_id=1988777066]
+[node name="NormalCar2_FrontLeftWheel_Cylinder_015" parent="Car-unqqkULtRU" index="2" unique_id=1761541546]
 layers = 4
 
-[node name="NormalCar2_FrontRightWheel_Cylinder_016" parent="Car-unqqkULtRU" index="3" unique_id=1578004853]
+[node name="NormalCar2_FrontRightWheel_Cylinder_016" parent="Car-unqqkULtRU" index="3" unique_id=1705231525]
 layers = 4
 
 [editable path="Car-unqqkULtRU"]

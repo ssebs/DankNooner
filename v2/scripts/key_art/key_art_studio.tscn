@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://dek4aj5q88dv1" path="res://resources/bikes/mods/color_mods/black_blue_color.tres" id="4_colors"]
 [ext_resource type="Resource" uid="uid://bxa7gt83qt1yh" path="res://resources/player/skins/squid_default_skin_definition.tres" id="5_squid"]
 [ext_resource type="Texture2D" uid="uid://d3j82uhkal4go" path="res://resources/img/Logos/DankNoonerLogo_SteamLibraryLogo.png" id="6_logo"]
-[ext_resource type="PackedScene" path="res://scripts/key_art/key_art_backdrop.tscn" id="7_city"]
+[ext_resource type="PackedScene" uid="uid://dtro2oypayiow" path="res://scripts/key_art/key_art_backdrop.tscn" id="7_city"]
 
 [node name="KeyArtStudio" type="Node3D" unique_id=252479039]
 script = ExtResource("1_studio")

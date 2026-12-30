@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BikeTypeDefinition" format=3 uid="uid://c2to26bln0awb"]
 
-[ext_resource type="Curve" path="res://player/bikes/resources/mini_lean_speed_curve.tres" id="1_e6d3a"]
+[ext_resource type="Curve" uid="uid://ombiojfawwvm" path="res://player/bikes/resources/mini_lean_speed_curve.tres" id="1_e6d3a"]
 [ext_resource type="Script" uid="uid://cd642c2igur4x" path="res://resources/bikes/bike_type_definition.gd" id="1_type"]
 [ext_resource type="Curve" uid="uid://dlqmqgtip7b61" path="res://resources/bikes/power_curve.tres" id="2_miuqu"]
 [ext_resource type="Curve" uid="uid://d1a4e783xxyy5" path="res://player/bikes/resources/mini_steer_speed_curve.tres" id="4_vs4ap"]
@@ -13,7 +13,7 @@
 [ext_resource type="Resource" uid="uid://bgr8p3simnh0l" path="res://resources/challenges/mini/bs_shuvits.tres" id="c6_chal"]
 [ext_resource type="Resource" uid="uid://b1ecnxvk8je1x" path="res://resources/challenges/mini/drift_60s.tres" id="c7_chal"]
 [ext_resource type="Script" uid="uid://dg10iwnfkiwf3" path="res://resources/challenges/challenge_definition.gd" id="cs_chal"]
-[ext_resource type="Resource" path="res://resources/bikes/mods/wheelie_bar_mod.tres" id="m_mastery"]
+[ext_resource type="Resource" uid="uid://g35hp8r5eokp" path="res://resources/bikes/mods/wheelie_bar_mod.tres" id="m_mastery"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_oq5os"]
 radius = 0.4

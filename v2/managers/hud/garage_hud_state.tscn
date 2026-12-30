@@ -1,13 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cudshdvlww263"]
 
-[ext_resource type="Script" path="res://managers/hud/garage_hud_state.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://c171vj4jpscsa" path="res://managers/hud/garage_hud_state.gd" id="1_script"]
 [ext_resource type="PackedScene" path="res://menus/customize_menu/components/garage_ui.tscn" id="2_garage"]
 
-[node name="GarageHUDState" type="Node"]
+[node name="GarageHUDState" type="Node" unique_id=754667860]
 script = ExtResource("1_script")
 
-[node name="UI" type="Control" parent="."]
+[node name="UI" type="Control" parent="." unique_id=2024709271]
 unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,11 +17,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="GarageUI" parent="UI" instance=ExtResource("2_garage")]
+[node name="GarageUI" parent="UI" unique_id=968508887 instance=ExtResource("2_garage")]
 unique_name_in_owner = true
 layout_mode = 1
 
-[node name="LeaveBtn" parent="UI/GarageUI"]
+[node name="LeaveBtn" parent="UI/GarageUI" index="4"]
 text = "GARAGE_LEAVE"
 
 [editable path="UI/GarageUI"]

@@ -1,15 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b5wj5camolbly"]
 
-[ext_resource type="Script" path="res://managers/tour/tour_manager.gd" id="1_script"]
-[ext_resource type="Theme" path="res://resources/themes/DankNoonerNeon.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://bdhkx55jkmp56" path="res://managers/tour/tour_manager.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://duh1pqh4rllqu" path="res://resources/themes/DankNoonerNeon.tres" id="2_theme"]
 
-[node name="TourManager" type="Node"]
+[node name="TourManager" type="Node" unique_id=2031587048]
 script = ExtResource("1_script")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
-layer = 1
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=615193535]
 
-[node name="UI" type="Control" parent="CanvasLayer"]
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=807370350]
 unique_name_in_owner = true
 visible = false
 layout_mode = 3
@@ -20,7 +19,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_theme")
 
-[node name="Spotlight" type="Control" parent="CanvasLayer/UI"]
+[node name="Spotlight" type="Control" parent="CanvasLayer/UI" unique_id=816646688]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -30,21 +29,21 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Panel" type="PanelContainer" parent="CanvasLayer/UI"]
+[node name="Panel" type="PanelContainer" parent="CanvasLayer/UI" unique_id=376566410]
 unique_name_in_owner = true
 layout_mode = 0
 theme_type_variation = &"HUDPanel"
 
-[node name="VBox" type="VBoxContainer" parent="CanvasLayer/UI/Panel"]
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/UI/Panel" unique_id=329017209]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="CanvasLayer/UI/Panel/VBox"]
+[node name="Title" type="Label" parent="CanvasLayer/UI/Panel/VBox" unique_id=1980012631]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"Heading2Label"
 autowrap_mode = 3
 
-[node name="Image" type="TextureButton" parent="CanvasLayer/UI/Panel/VBox"]
+[node name="Image" type="TextureButton" parent="CanvasLayer/UI/Panel/VBox" unique_id=1757463528]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 110)
@@ -52,22 +51,21 @@ layout_mode = 2
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Body" type="RichTextLabel" parent="CanvasLayer/UI/Panel/VBox"]
+[node name="Body" type="RichTextLabel" parent="CanvasLayer/UI/Panel/VBox" unique_id=732039771]
 unique_name_in_owner = true
 layout_mode = 2
 bbcode_enabled = true
-autowrap_mode = 3
 
-[node name="Dots" type="HBoxContainer" parent="CanvasLayer/UI/Panel/VBox"]
+[node name="Dots" type="HBoxContainer" parent="CanvasLayer/UI/Panel/VBox" unique_id=296347222]
 unique_name_in_owner = true
 layout_mode = 2
 alignment = 1
 
-[node name="Buttons" type="HBoxContainer" parent="CanvasLayer/UI/Panel/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="CanvasLayer/UI/Panel/VBox" unique_id=1796941077]
 layout_mode = 2
 theme_override_constants/separation = 32
 
-[node name="BackBtn" type="Button" parent="CanvasLayer/UI/Panel/VBox/Buttons"]
+[node name="BackBtn" type="Button" parent="CanvasLayer/UI/Panel/VBox/Buttons" unique_id=173934367]
 unique_name_in_owner = true
 layout_mode = 2
 focus_neighbor_left = NodePath("../NextBtn")
@@ -79,7 +77,7 @@ focus_previous = NodePath("../NextBtn")
 theme_override_font_sizes/font_size = 20
 text = "BACK_LABEL"
 
-[node name="SkipBtn" type="Button" parent="CanvasLayer/UI/Panel/VBox/Buttons"]
+[node name="SkipBtn" type="Button" parent="CanvasLayer/UI/Panel/VBox/Buttons" unique_id=74550739]
 unique_name_in_owner = true
 layout_mode = 2
 focus_neighbor_left = NodePath("../BackBtn")
@@ -91,12 +89,12 @@ focus_previous = NodePath("../BackBtn")
 theme_override_font_sizes/font_size = 20
 text = "TOUR_SKIP"
 
-[node name="Spacer" type="Control" parent="CanvasLayer/UI/Panel/VBox/Buttons"]
+[node name="Spacer" type="Control" parent="CanvasLayer/UI/Panel/VBox/Buttons" unique_id=801180052]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="NextBtn" type="Button" parent="CanvasLayer/UI/Panel/VBox/Buttons"]
+[node name="NextBtn" type="Button" parent="CanvasLayer/UI/Panel/VBox/Buttons" unique_id=936336869]
 unique_name_in_owner = true
 layout_mode = 2
 focus_neighbor_left = NodePath("../SkipBtn")

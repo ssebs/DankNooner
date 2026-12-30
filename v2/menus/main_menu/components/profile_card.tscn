@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://mjl0svvm0s2"]
 
-[ext_resource type="Script" path="res://menus/main_menu/components/profile_card.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://blnm7xnuxto85" path="res://menus/main_menu/components/profile_card.gd" id="1_card"]
 [ext_resource type="PackedScene" path="res://menus/saves_menu/components/save_preview.tscn" id="2_preview"]
-[ext_resource type="Script" path="res://player/hud_elements/money_label.gd" id="3_money"]
-[ext_resource type="Texture2D" path="res://resources/img/Icons/arrowUp.png" id="4_arrow"]
-[ext_resource type="Script" path="res://player/hud_elements/race_leaderboard.gd" id="5_board"]
+[ext_resource type="Script" uid="uid://bu642dqf1fmjh" path="res://player/hud_elements/money_label.gd" id="3_money"]
+[ext_resource type="Texture2D" uid="uid://vlqosjf4jeal" path="res://resources/img/Icons/arrowUp.png" id="4_arrow"]
+[ext_resource type="Script" uid="uid://bbuk3w2ml0an0" path="res://player/hud_elements/race_leaderboard.gd" id="5_board"]
 [ext_resource type="PackedScene" path="res://player/hud_elements/input_prompt.tscn" id="6_prompt"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_drop"]
@@ -20,79 +20,79 @@ border_color = Color(0.255, 0.686, 1, 0.5)
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
-[node name="ProfileCard" type="VBoxContainer"]
+[node name="ProfileCard" type="VBoxContainer" unique_id=1877652490]
 mouse_filter = 2
 theme_override_constants/separation = 0
 script = ExtResource("1_card")
 
-[node name="Pill" type="PanelContainer" parent="."]
+[node name="Pill" type="PanelContainer" parent="." unique_id=1112126370]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 theme_type_variation = &"PillPanel"
 
-[node name="Row" type="HBoxContainer" parent="Pill"]
+[node name="Row" type="HBoxContainer" parent="Pill" unique_id=345337015]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Avatar" type="PanelContainer" parent="Pill/Row"]
+[node name="Avatar" type="PanelContainer" parent="Pill/Row" unique_id=1713255979]
 clip_children = 2
 custom_minimum_size = Vector2(72, 72)
 layout_mode = 2
-mouse_filter = 1
 size_flags_vertical = 4
+mouse_filter = 1
 theme_type_variation = &"AvatarCirclePanel"
 
-[node name="Portrait" parent="Pill/Row/Avatar" instance=ExtResource("2_preview")]
+[node name="Portrait" parent="Pill/Row/Avatar" unique_id=2003205708 instance=ExtResource("2_preview")]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 0)
 layout_mode = 2
 
-[node name="Camera3D" parent="Pill/Row/Avatar/Portrait/PreviewViewport"]
+[node name="Camera3D" parent="Pill/Row/Avatar/Portrait/PreviewViewport" index="1"]
 transform = Transform3D(-0.7686, 0.1011, -0.632, 0, 0.9878, 0.158, 0.6399, 0.1214, -0.759, -1, 1.5, -1.2)
 
-[node name="Text" type="VBoxContainer" parent="Pill/Row"]
+[node name="Text" type="VBoxContainer" parent="Pill/Row" unique_id=180793083]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_constants/separation = 0
 
-[node name="Stats" type="HBoxContainer" parent="Pill/Row/Text"]
+[node name="Stats" type="HBoxContainer" parent="Pill/Row/Text" unique_id=974009194]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="LevelLabel" type="Label" parent="Pill/Row/Text/Stats"]
+[node name="LevelLabel" type="Label" parent="Pill/Row/Text/Stats" unique_id=1180883516]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 2
 theme_type_variation = &"Heading2Label"
 theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
 theme_override_font_sizes/font_size = 26
-auto_translate_mode = 2
 
-[node name="MoneyLabel" type="Label" parent="Pill/Row/Text/Stats"]
+[node name="MoneyLabel" type="Label" parent="Pill/Row/Text/Stats" unique_id=1363508278]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 2
 theme_type_variation = &"MoneyLabel"
-script = ExtResource("3_money")
 theme_override_font_sizes/font_size = 26
-auto_translate_mode = 2
+script = ExtResource("3_money")
 
-[node name="NameLabel" type="Label" parent="Pill/Row/Text"]
+[node name="NameLabel" type="Label" parent="Pill/Row/Text" unique_id=33747140]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
 theme_override_font_sizes/font_size = 15
-auto_translate_mode = 2
 
-[node name="CaretSlot" type="Control" parent="Pill/Row"]
+[node name="CaretSlot" type="Control" parent="Pill/Row" unique_id=1347949010]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 
-[node name="CaretBtn" type="TextureButton" parent="Pill/Row/CaretSlot"]
+[node name="CaretBtn" type="TextureButton" parent="Pill/Row/CaretSlot" unique_id=384864882]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -100,14 +100,14 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(12, 12)
 focus_mode = 0
 mouse_default_cursor_shape = 2
-pivot_offset = Vector2(12, 12)
 texture_normal = ExtResource("4_arrow")
 ignore_texture_size = true
 stretch_mode = 5
 
-[node name="Drop" type="MarginContainer" parent="."]
+[node name="Drop" type="MarginContainer" parent="." unique_id=34142759]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -117,30 +117,30 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 0
 
-[node name="Panel" type="PanelContainer" parent="Drop"]
+[node name="Panel" type="PanelContainer" parent="Drop" unique_id=1211028663]
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_drop")
 
-[node name="Content" type="VBoxContainer" parent="Drop/Panel"]
+[node name="Content" type="VBoxContainer" parent="Drop/Panel" unique_id=1544194997]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="Tabs" type="HBoxContainer" parent="Drop/Panel/Content"]
+[node name="Tabs" type="HBoxContainer" parent="Drop/Panel/Content" unique_id=827682915]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="PrevTabPrompt" parent="Drop/Panel/Content/Tabs" instance=ExtResource("6_prompt")]
+[node name="PrevTabPrompt" parent="Drop/Panel/Content/Tabs" unique_id=50456130 instance=ExtResource("6_prompt")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 action = "ui_tab_prev"
 
-[node name="DailyTab" type="Button" parent="Drop/Panel/Content/Tabs"]
+[node name="DailyTab" type="Button" parent="Drop/Panel/Content/Tabs" unique_id=929476412]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
@@ -150,7 +150,7 @@ theme_override_font_sizes/font_size = 15
 toggle_mode = true
 text = "DAILY_LABEL"
 
-[node name="ChallengesTab" type="Button" parent="Drop/Panel/Content/Tabs"]
+[node name="ChallengesTab" type="Button" parent="Drop/Panel/Content/Tabs" unique_id=1149989641]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
@@ -160,7 +160,7 @@ theme_override_font_sizes/font_size = 15
 toggle_mode = true
 text = "BIKE_CHALLENGES_LABEL"
 
-[node name="LeaderboardTab" type="Button" parent="Drop/Panel/Content/Tabs"]
+[node name="LeaderboardTab" type="Button" parent="Drop/Panel/Content/Tabs" unique_id=954325598]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
@@ -170,26 +170,26 @@ theme_override_font_sizes/font_size = 15
 toggle_mode = true
 text = "LEADERBOARD_LABEL"
 
-[node name="NextTabPrompt" parent="Drop/Panel/Content/Tabs" instance=ExtResource("6_prompt")]
+[node name="NextTabPrompt" parent="Drop/Panel/Content/Tabs" unique_id=570718203 instance=ExtResource("6_prompt")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 action = "ui_tab_next"
 
-[node name="DailyList" type="VBoxContainer" parent="Drop/Panel/Content"]
+[node name="DailyList" type="VBoxContainer" parent="Drop/Panel/Content" unique_id=904074327]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="ChallengeList" type="VBoxContainer" parent="Drop/Panel/Content"]
+[node name="ChallengeList" type="VBoxContainer" parent="Drop/Panel/Content" unique_id=400196284]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="DailiesDone" type="Label" parent="Drop/Panel/Content"]
+[node name="DailiesDone" type="Label" parent="Drop/Panel/Content" unique_id=1881014411]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
@@ -198,50 +198,51 @@ text = "DAILY_CHALLENGES_DONE"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="ChallengesDone" type="Label" parent="Drop/Panel/Content"]
+[node name="ChallengesDone" type="Label" parent="Drop/Panel/Content" unique_id=1636589702]
 unique_name_in_owner = true
+auto_translate_mode = 2
 visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 horizontal_alignment = 1
 autowrap_mode = 3
-auto_translate_mode = 2
 
-[node name="EventPane" type="VBoxContainer" parent="Drop/Panel/Content"]
+[node name="EventPane" type="VBoxContainer" parent="Drop/Panel/Content" unique_id=808986310]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="EventStep" type="Label" parent="Drop/Panel/Content/EventPane"]
+[node name="EventStep" type="Label" parent="Drop/Panel/Content/EventPane" unique_id=2136471419]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 15
 horizontal_alignment = 1
-auto_translate_mode = 2
 
-[node name="EventObjective" type="Label" parent="Drop/Panel/Content/EventPane"]
+[node name="EventObjective" type="Label" parent="Drop/Panel/Content/EventPane" unique_id=798189039]
 unique_name_in_owner = true
+auto_translate_mode = 2
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
 theme_override_font_sizes/font_size = 20
 horizontal_alignment = 1
 autowrap_mode = 3
-auto_translate_mode = 2
 
-[node name="EventTour" type="RichTextLabel" parent="Drop/Panel/Content/EventPane"]
+[node name="EventTour" type="RichTextLabel" parent="Drop/Panel/Content/EventPane" unique_id=1655577961]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 15
 bbcode_enabled = true
 fit_content = true
-auto_translate_mode = 2
 
-[node name="EventProgress" type="Label" parent="Drop/Panel/Content/EventPane"]
+[node name="EventProgress" type="Label" parent="Drop/Panel/Content/EventPane" unique_id=718923136]
 unique_name_in_owner = true
+auto_translate_mode = 2
 visible = false
 custom_minimum_size = Vector2(256, 0)
 layout_mode = 2
@@ -249,9 +250,8 @@ theme_type_variation = &"LiveLabel"
 theme_override_font_sizes/font_size = 26
 horizontal_alignment = 1
 autowrap_mode = 3
-auto_translate_mode = 2
 
-[node name="Leaderboard" type="Control" parent="Drop/Panel/Content"]
+[node name="Leaderboard" type="Control" parent="Drop/Panel/Content" unique_id=153832111]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4

@@ -1,4 +1,4 @@
-[gd_resource type="Curve" format=3]
+[gd_resource type="Curve" format=3 uid="uid://hug1hthw7xbv"]
 
 [resource]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.2, 0.067), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]

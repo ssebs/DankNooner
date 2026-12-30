@@ -1,8 +1,10 @@
 [gd_resource type="Resource" script_class="ColorMod" format=3 uid="uid://b7kd0v3jwjx2w"]
 
 [ext_resource type="Script" uid="uid://cek535hcf2i5r" path="res://resources/bikes/mods/color_mod.gd" id="1_k058w"]
+[ext_resource type="Script" uid="uid://dviinp4otorqm" path="res://resources/bikes/mods/bike_mod.gd" id="2_wkqjl"]
 
 [resource]
 script = ExtResource("1_k058w")
 colors = Array[Color]([Color(0.17254902, 0.17254902, 0.17254902, 1)])
+price = 0
 metadata/_custom_type_script = "uid://cek535hcf2i5r"

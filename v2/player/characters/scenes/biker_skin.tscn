@@ -32,10 +32,12 @@ script = ExtResource("2_uii8v")
 slots = Array[ExtResource("3_a4jph")]([SubResource("Resource_grtvk")])
 meshes = [NodePath("Armature/Skeleton/Ch20")]
 
-[node name="Skeleton" parent="Armature" parent_id_path=PackedInt32Array(1673454944) index="0" unique_id=1358490183]
+[node name="Skeleton" parent="Armature" parent_id_path=PackedInt32Array(1254952608) index="0" unique_id=1569584047]
+bones/14/scale = Vector3(1.0000192, 0.9999805, 0.99999976)
 bones/16/rotation = Quaternion(0.6738872, 0.67388725, 0.21418679, -0.21418688)
 bones/66/rotation = Quaternion(6.984918e-10, 0, 1, 7.436028e-09)
 bones/71/rotation = Quaternion(0.10141063, 0.7009589, 0.70236504, 0.071104296)
+bones/74/scale = Vector3(0.99999946, 0.9999911, 1.00001)
 
-[node name="Ch20" parent="Armature/Skeleton" index="0" unique_id=1209034178]
+[node name="Ch20" parent="Armature/Skeleton" index="0" unique_id=1650823683]
 surface_material_override/0 = SubResource("ShaderMaterial_ewsli")

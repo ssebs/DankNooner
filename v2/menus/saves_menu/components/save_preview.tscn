@@ -1,36 +1,36 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://deatmd4kdyswi"]
 
-[ext_resource type="Script" path="res://menus/saves_menu/components/save_preview.gd" id="1_preview"]
-[ext_resource type="PackedScene" path="res://entities/npc/rider_visual.tscn" id="2_rider"]
+[ext_resource type="Script" uid="uid://c01ws0pnoxrl4" path="res://menus/saves_menu/components/save_preview.gd" id="1_preview"]
+[ext_resource type="PackedScene" uid="uid://urgegfiupj86" path="res://entities/npc/rider_visual.tscn" id="2_rider"]
 
 [sub_resource type="Environment" id="Environment_preview"]
 ambient_light_source = 2
 ambient_light_color = Color(1, 1, 1, 1)
 ambient_light_energy = 0.5
 
-[node name="SavePreview" type="TextureRect"]
+[node name="SavePreview" type="TextureRect" unique_id=294391892]
 custom_minimum_size = Vector2(256, 256)
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("1_preview")
 
-[node name="PreviewViewport" type="SubViewport" parent="."]
+[node name="PreviewViewport" type="SubViewport" parent="." unique_id=953865323]
 unique_name_in_owner = true
 own_world_3d = true
 transparent_bg = true
 size = Vector2i(256, 256)
 render_target_update_mode = 0
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="PreviewViewport"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="PreviewViewport" unique_id=1010645420]
 environment = SubResource("Environment_preview")
 
-[node name="Camera3D" type="Camera3D" parent="PreviewViewport"]
+[node name="Camera3D" type="Camera3D" parent="PreviewViewport" unique_id=836731507]
 transform = Transform3D(-0.7071, 0.0952, -0.7006, 0, 0.9908, 0.1347, 0.7071, 0.0952, -0.7006, -2.6, 1.3, -2.6)
 current = true
 fov = 35.0
 
-[node name="KeyLight" type="DirectionalLight3D" parent="PreviewViewport"]
+[node name="KeyLight" type="DirectionalLight3D" parent="PreviewViewport" unique_id=1416173233]
 transform = Transform3D(-0.7071, 0.0952, -0.7006, 0, 0.9908, 0.1347, 0.7071, 0.0952, -0.7006, 0, 2, 0)
 
-[node name="RiderVisual" parent="PreviewViewport" instance=ExtResource("2_rider")]
+[node name="RiderVisual" parent="PreviewViewport" unique_id=693836571 instance=ExtResource("2_rider")]
 unique_name_in_owner = true

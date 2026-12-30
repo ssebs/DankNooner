@@ -1,16 +1,23 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://q6go4l44u2t0"]
 
-[ext_resource type="Script" path="res://levels/components/props/traffic_light_lamp.gd" id="1_lamp"]
+[ext_resource type="Script" uid="uid://bf3ui6m7md38s" path="res://levels/components/props/traffic_light_lamp.gd" id="1_lamp"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_lamp"]
 top_radius = 0.12
 bottom_radius = 0.12
 height = 0.02
 
-[node name="TrafficLightLamp" type="Node3D"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ehlfe"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+emission = Color(1, 0, 0, 1)
+emission_energy_multiplier = 4.0
+
+[node name="TrafficLightLamp" type="Node3D" unique_id=1281017864]
 script = ExtResource("1_lamp")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=922495816]
 unique_name_in_owner = true
 layers = 4
 mesh = SubResource("CylinderMesh_lamp")
+surface_material_override/0 = SubResource("StandardMaterial3D_ehlfe")

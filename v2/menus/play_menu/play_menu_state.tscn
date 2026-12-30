@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://x3ylknc7a413"]
 
 [ext_resource type="Script" uid="uid://b1lg4r4nesptx" path="res://menus/play_menu/play_menu_state.gd" id="1_cqw7y"]
-[ext_resource type="Theme" path="res://resources/themes/DankNoonerNeon.tres" id="2_rcsfi"]
-[ext_resource type="PackedScene" path="res://menus/main_menu/components/profile_card.tscn" id="3_card"]
+[ext_resource type="Theme" uid="uid://duh1pqh4rllqu" path="res://resources/themes/DankNoonerNeon.tres" id="2_rcsfi"]
+[ext_resource type="PackedScene" uid="uid://mjl0svvm0s2" path="res://menus/main_menu/components/profile_card.tscn" id="3_card"]
 
 [node name="PlayMenuState" type="Node" unique_id=1827031507]
 script = ExtResource("1_cqw7y")
@@ -30,7 +30,7 @@ ratio = 1.778
 [node name="MarginContainer" type="MarginContainer" parent="UI/AspectContainer" unique_id=294073097]
 layout_mode = 2
 
-[node name="Layout" type="VBoxContainer" parent="UI/AspectContainer/MarginContainer"]
+[node name="Layout" type="VBoxContainer" parent="UI/AspectContainer/MarginContainer" unique_id=545972756]
 layout_mode = 2
 theme_override_constants/separation = 32
 
@@ -115,18 +115,18 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "FREE_ROAM_LABEL"
 
-[node name="StoryBtn" type="Button" parent="UI/AspectContainer/MarginContainer/Layout/Modes/SP"]
+[node name="StoryBtn" type="Button" parent="UI/AspectContainer/MarginContainer/Layout/Modes/SP" unique_id=1023863361]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "DEMO_LOCKED_TOOLTIP"
 disabled = true
 
-[node name="Tutorials" type="VBoxContainer" parent="UI/AspectContainer/MarginContainer/Layout/Modes"]
+[node name="Tutorials" type="VBoxContainer" parent="UI/AspectContainer/MarginContainer/Layout/Modes" unique_id=1261289461]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 
-[node name="TUTORIALS_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/Modes/Tutorials"]
+[node name="TUTORIALS_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/Modes/Tutorials" unique_id=1807343172]
 layout_mode = 2
 text = "TUTORIALS_LABEL"
 
@@ -142,7 +142,7 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "ADVANCED_TUTORIAL_BTN_LABEL"
 
-[node name="Spacer" type="Control" parent="UI/AspectContainer/MarginContainer/Layout"]
+[node name="Spacer" type="Control" parent="UI/AspectContainer/MarginContainer/Layout" unique_id=1518722460]
 layout_mode = 2
 size_flags_vertical = 3
 
@@ -165,7 +165,7 @@ size_flags_horizontal = 0
 mouse_default_cursor_shape = 2
 text = "BACK_LABEL"
 
-[node name="ProfileCard" parent="UI/AspectContainer/MarginContainer" instance=ExtResource("3_card")]
+[node name="ProfileCard" parent="UI/AspectContainer/MarginContainer" unique_id=1764578601 instance=ExtResource("3_card")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8

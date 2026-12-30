@@ -1,15 +1,15 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://dxd0rbfmhk6tp"]
 
-[ext_resource type="Script" path="res://menus/lobby_menu/level_select_panel.gd" id="1_panel"]
-[ext_resource type="Script" path="res://menus/lobby_menu/level_select_ui.gd" id="2_lsui"]
+[ext_resource type="Script" uid="uid://cwf7bcc6vc2x8" path="res://menus/lobby_menu/level_select_panel.gd" id="1_panel"]
+[ext_resource type="Script" uid="uid://brx40gas5ijp5" path="res://menus/lobby_menu/level_select_ui.gd" id="2_lsui"]
 [ext_resource type="Texture2D" uid="uid://b4v2pgrppd0tq" path="res://resources/img/test_level_select_img.png" id="3_img"]
 [ext_resource type="StyleBox" path="res://resources/themes/DankNooner/object.tres" id="4_object"]
 
-[node name="LevelSelectPanel" type="VBoxContainer"]
+[node name="LevelSelectPanel" type="VBoxContainer" unique_id=1061737176]
 alignment = 1
 script = ExtResource("1_panel")
 
-[node name="LevelSelectBtn" type="OptionButton" parent="."]
+[node name="LevelSelectBtn" type="OptionButton" parent="." unique_id=885495519]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -22,18 +22,18 @@ popup/item_1/text = "LEVEL_TEST_1_LABEL"
 popup/item_1/id = 1
 script = ExtResource("2_lsui")
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1660025115]
 layout_mode = 2
 theme_override_styles/panel = ExtResource("4_object")
 
-[node name="LevelPreview" type="TextureRect" parent="PanelContainer"]
+[node name="LevelPreview" type="TextureRect" parent="PanelContainer" unique_id=867839437]
 unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("3_img")
 expand_mode = 5
 stretch_mode = 6
 
-[node name="StartBtn" type="Button" parent="."]
+[node name="StartBtn" type="Button" parent="." unique_id=360888198]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2

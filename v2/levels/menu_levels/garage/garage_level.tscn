@@ -1,33 +1,33 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://7cphthgdnnw4"]
 
 [ext_resource type="Script" uid="uid://dv0brm8irhlth" path="res://levels/level_definition.gd" id="1_lvl"]
 [ext_resource type="PackedScene" uid="uid://brxybm0yftn41" path="res://levels/assets/graybox/graybox_staticbody.tscn" id="2_gb"]
 [ext_resource type="Environment" path="res://levels/assets/night_environment.tres" id="3_env"]
 [ext_resource type="PackedScene" uid="uid://bmti2mikrlp48" path="res://levels/components/interactable/garage_bay.tscn" id="4_bay"]
 
-[node name="GarageLevel" type="Node3D"]
+[node name="GarageLevel" type="Node3D" unique_id=2066485301]
 script = ExtResource("1_lvl")
 no_player_spawn_needed = true
 metadata/_custom_type_script = "uid://dv0brm8irhlth"
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=659400859]
 environment = ExtResource("3_env")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1415133313]
 transform = Transform3D(0.19617997, -0.94997144, -0.24303903, 0.92850906, 0.100282654, 0.3575113, -0.31525278, -0.29580045, 0.90173054, 0, 0, 0)
 light_color = Color(0.6, 0.65, 1, 1)
 light_energy = 0.5
 
-[node name="Ground" parent="." instance=ExtResource("2_gb")]
+[node name="Ground" parent="." unique_id=436396265 instance=ExtResource("2_gb")]
 shape_mode = 1
 width = 64.0
 depth = 64.0
 
-[node name="KeyLight" type="OmniLight3D" parent="."]
+[node name="KeyLight" type="OmniLight3D" parent="." unique_id=71185017]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 1)
 light_color = Color(0.8392157, 0.7882353, 0.22352941, 1)
 light_energy = 2.0
 omni_range = 8.0
 
-[node name="GarageBay" parent="." instance=ExtResource("4_bay")]
+[node name="GarageBay" parent="." unique_id=2090566117 instance=ExtResource("4_bay")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1093269, 0)

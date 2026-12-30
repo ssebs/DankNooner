@@ -1,38 +1,36 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bjf78nyv6kke5"]
 
-[ext_resource type="PackedScene" path="res://scripts/trailer/staged_rider.tscn" id="rider"]
-[ext_resource type="Script" path="res://scripts/trailer/shot_camera.gd" id="camera"]
-[ext_resource type="Resource" path="res://resources/bikes/skins/naked_default_skin_definition.tres" id="bike_naked_default"]
-[ext_resource type="Resource" path="res://resources/bikes/mods/color_mods/black_red_color.tres" id="color_black_red"]
-[ext_resource type="Resource" path="res://resources/player/skins/biker_default_skin_definition.tres" id="char_biker_default"]
-[ext_resource type="Resource" path="res://resources/bikes/skins/sport_default_skin_definition.tres" id="bike_sport_default"]
-[ext_resource type="Resource" path="res://resources/bikes/mods/color_mods/teal_color.tres" id="color_teal"]
+[ext_resource type="AnimationLibrary" uid="uid://bsyr2nkatl2s7" path="res://scripts/trailer/bat_hit_anims.tres" id="anims"]
+[ext_resource type="Resource" uid="uid://dlrtemwuyd7jy" path="res://resources/bikes/skins/naked_default_skin_definition.tres" id="bike_naked_default"]
+[ext_resource type="Script" uid="uid://cqn2lphcua726" path="res://scripts/trailer/shot_camera.gd" id="camera"]
+[ext_resource type="Resource" uid="uid://dugcuccseinkn" path="res://resources/player/skins/biker_default_skin_definition.tres" id="char_biker_default"]
 [ext_resource type="Resource" path="res://resources/player/skins/punk_lady_default_skin_definition.tres" id="char_punk_lady_default"]
-[ext_resource type="AnimationLibrary" path="res://scripts/trailer/bat_hit_anims.tres" id="anims"]
+[ext_resource type="Resource" uid="uid://btk5mbwlx1gxw" path="res://resources/bikes/mods/color_mods/black_red_color.tres" id="color_black_red"]
+[ext_resource type="Resource" uid="uid://fxmg7fyrhfsl" path="res://resources/bikes/mods/color_mods/teal_color.tres" id="color_teal"]
+[ext_resource type="PackedScene" path="res://scripts/trailer/staged_rider.tscn" id="rider"]
 
-[node name="BatHit" type="Node3D"]
+[node name="BatHit" type="Node3D" unique_id=492871417]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=636051965]
 libraries/ = ExtResource("anims")
-autoplay = "shot"
+autoplay = &"shot"
 movie_quit_on_finish = true
 
-[node name="Batter" parent="." instance=ExtResource("rider")]
+[node name="Batter" parent="." unique_id=437486420 instance=ExtResource("rider")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -8)
 bike_definition = ExtResource("bike_naked_default")
 bike_colors = ExtResource("color_black_red")
 character_definition = ExtResource("char_biker_default")
 
-[node name="Victim" parent="." instance=ExtResource("rider")]
+[node name="Victim" parent="." unique_id=1905510205 instance=ExtResource("rider")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 0)
-bike_definition = ExtResource("bike_sport_default")
 bike_colors = ExtResource("color_teal")
 character_definition = ExtResource("char_punk_lady_default")
 
-[node name="Focus" type="Marker3D" parent="."]
+[node name="Focus" type="Marker3D" parent="." unique_id=357176222]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 0)
 
-[node name="ShotCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+[node name="ShotCamera" type="Camera3D" parent="." unique_id=809143003 node_paths=PackedStringArray("target")]
 current = true
 fov = 60.0
 script = ExtResource("camera")

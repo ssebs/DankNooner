@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d0liawm2d0qxp"]
 
 [ext_resource type="PackedScene" uid="uid://cvd6tf7cbe38c" path="res://player/characters/assets/worker_dude/WorkerDude.glb" id="1_glb"]
 [ext_resource type="Script" uid="uid://c3lu6b0rly65d" path="res://utils/components/skin_color.gd" id="2_color"]
@@ -29,7 +29,41 @@ use_standard_material = true
 standard_material = ExtResource("8_brown2")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
-[node name="WorkerDude" node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vg3x3"]
+resource_name = "Worker_Yellow"
+albedo_color = Color(0.63832736, 0.5239789, 0.06301126, 1)
+metallic = 0.4
+roughness = 0.4150871
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1iy56"]
+resource_name = "Worker_Vest"
+albedo_color = Color(0.6561943, 0.35245606, 0.14519928, 1)
+metallic = 0.4
+roughness = 0.4150871
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lewvi"]
+resource_name = "Worker_Yellow"
+albedo_color = Color(0.63832736, 0.5239789, 0.06301126, 1)
+metallic = 0.4
+roughness = 0.4150871
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rupvj"]
+resource_name = "Brown2"
+albedo_color = Color(0.32314387, 0.27407587, 0.17417385, 1)
+metallic = 0.4
+roughness = 0.4150871
+
+[node name="WorkerDude" unique_id=2029910944 node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
 script = ExtResource("2_color")
 slots = Array[ExtResource("3_slot")]([SubResource("Resource_slot0"), SubResource("Resource_slot1"), SubResource("Resource_slot2"), SubResource("Resource_slot0")])
 meshes = [NodePath("Armature/Skeleton/Worker_Body"), NodePath("Armature/Skeleton/Worker_Body"), NodePath("Armature/Skeleton/Worker_Legs"), NodePath("Armature/Skeleton/Worker_Head")]
+
+[node name="Worker_Body" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1881036499) index="0" unique_id=866939024]
+surface_material_override/0 = SubResource("StandardMaterial3D_vg3x3")
+surface_material_override/1 = SubResource("StandardMaterial3D_1iy56")
+
+[node name="Worker_Head" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1881036499) index="2" unique_id=936205237]
+surface_material_override/0 = SubResource("StandardMaterial3D_lewvi")
+
+[node name="Worker_Legs" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1881036499) index="3" unique_id=343707527]
+surface_material_override/0 = SubResource("StandardMaterial3D_rupvj")

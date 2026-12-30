@@ -6,8 +6,8 @@
 [ext_resource type="Material" uid="uid://k0dialwj5i42" path="res://levels/assets/props/neon_blue.tres" id="3_ypgq6"]
 [ext_resource type="Texture2D" uid="uid://cjliervng0gbt" path="res://levels/assets/graybox/red.png" id="4_hdsq7"]
 [ext_resource type="Texture2D" uid="uid://2ikkccys8b6w" path="res://levels/assets/graybox/texture_04.png" id="4_i6kcm"]
-[ext_resource type="Script" path="res://utils/tour/tour.gd" id="5_tour"]
-[ext_resource type="Script" path="res://utils/tour/tour_step.gd" id="6_tourstep"]
+[ext_resource type="Script" uid="uid://ljjg3bwn4yr2" path="res://utils/tour/tour.gd" id="5_tour"]
+[ext_resource type="Script" uid="uid://smimwtt21200" path="res://utils/tour/tour_step.gd" id="6_tourstep"]
 
 [sub_resource type="Animation" id="Animation_0blfn"]
 length = 0.001
@@ -156,6 +156,23 @@ size = Vector3(0.25, 1, 0.5)
 radius = 0.125
 height = 0.6
 
+[sub_resource type="BoxMesh" id="BoxMesh_os7ac"]
+size = Vector3(0.1, 0.5, 0.15)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_evdyx"]
+size = Vector3(0.1, 0.5, 0.15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k51eh"]
+size = Vector3(0.05, 0.18, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yi2f7"]
+albedo_color = Color(2.363, 2.363, 2.363, 1)
+albedo_texture = ExtResource("4_i6kcm")
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bbmvd"]
+size = Vector3(0.05, 0.18, 0.05)
+
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_spill"]
 direction = Vector3(0, 1, 0)
 spread = 7.0
@@ -170,9 +187,6 @@ no_depth_test = true
 shading_mode = 0
 albedo_color = Color(0.95, 0.8, 0.25, 0.6)
 billboard_mode = 3
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_spill"]
 material = SubResource("StandardMaterial3D_spill")
@@ -320,8 +334,12 @@ width = 0.1
 height = 0.5
 depth = 0.15
 
-[node name="MeshInstance3D" parent="HandleArea/Handle" index="0"]
+[node name="MeshInstance3D" parent="HandleArea/Handle" index="0" unique_id=1922891733]
 layers = 4
+mesh = SubResource("BoxMesh_os7ac")
+
+[node name="CollisionShape3D" parent="HandleArea/Handle" index="1" unique_id=1147968358]
+shape = SubResource("BoxShape3D_evdyx")
 
 [node name="HandleMarkerHose" type="Marker3D" parent="HandleArea/Handle" unique_id=486557463]
 unique_name_in_owner = true
@@ -340,8 +358,13 @@ height = 0.18
 depth = 0.05
 color_preset = 1
 
-[node name="MeshInstance3D" parent="HandleArea/Handle2" index="0"]
+[node name="MeshInstance3D" parent="HandleArea/Handle2" index="0" unique_id=1922891733]
 layers = 4
+mesh = SubResource("BoxMesh_k51eh")
+surface_material_override/0 = SubResource("StandardMaterial3D_yi2f7")
+
+[node name="CollisionShape3D" parent="HandleArea/Handle2" index="1" unique_id=1147968358]
+shape = SubResource("BoxShape3D_bbmvd")
 
 [node name="HandleMarkerTip" type="Marker3D" parent="HandleArea/Handle2" unique_id=1999055910]
 unique_name_in_owner = true
@@ -441,45 +464,44 @@ layers = 4
 modulate = Color(0.2, 1, 0.55, 1)
 outline_modulate = Color(0.02, 0.02, 0.06, 1)
 text = "$0.00"
-font_size = 32
 outline_size = 16
 
-[node name="FuelUpTour" type="Node" parent="."]
+[node name="FuelUpTour" type="Node" parent="." unique_id=316598772]
 unique_name_in_owner = true
 script = ExtResource("5_tour")
 tour_id = &"fuel_up"
 
-[node name="IntroStep" type="Node" parent="FuelUpTour"]
+[node name="IntroStep" type="Node" parent="FuelUpTour" unique_id=6872273]
 script = ExtResource("6_tourstep")
 title_key = "TOUR_FUELUP_INTRO_TITLE"
 body_key = "TOUR_FUELUP_INTRO_BODY"
 highlight_key = "TOUR_FUELUP_INTRO_WARNING"
 
-[node name="HandleStep" type="Node" parent="FuelUpTour" node_paths=PackedStringArray("target")]
+[node name="HandleStep" type="Node" parent="FuelUpTour" unique_id=650412466 node_paths=PackedStringArray("target")]
 script = ExtResource("6_tourstep")
 title_key = "TOUR_FUELUP_HANDLE_TITLE"
 body_key = "TOUR_FUELUP_HANDLE_BODY"
 target = NodePath("../../HandleArea")
 
-[node name="GasCapStep" type="Node" parent="FuelUpTour" node_paths=PackedStringArray("target")]
+[node name="GasCapStep" type="Node" parent="FuelUpTour" unique_id=1502050640 node_paths=PackedStringArray("target")]
 script = ExtResource("6_tourstep")
 title_key = "TOUR_FUELUP_GASCAP_TITLE"
 body_key = "TOUR_FUELUP_GASCAP_BODY"
 target = NodePath("../../GasCapArea")
 
-[node name="GaugeStep" type="Node" parent="FuelUpTour"]
+[node name="GaugeStep" type="Node" parent="FuelUpTour" unique_id=1420250223]
 unique_name_in_owner = true
 script = ExtResource("6_tourstep")
 title_key = "TOUR_FUELUP_GAUGE_TITLE"
 body_key = "TOUR_FUELUP_GAUGE_BODY"
 
-[node name="PriceStep" type="Node" parent="FuelUpTour" node_paths=PackedStringArray("target")]
+[node name="PriceStep" type="Node" parent="FuelUpTour" unique_id=985871421 node_paths=PackedStringArray("target")]
 script = ExtResource("6_tourstep")
 title_key = "TOUR_FUELUP_PRICE_TITLE"
 body_key = "TOUR_FUELUP_PRICE_BODY"
 target = NodePath("../../SaleLabel")
 
-[node name="EndBtnStep" type="Node" parent="FuelUpTour" node_paths=PackedStringArray("target")]
+[node name="EndBtnStep" type="Node" parent="FuelUpTour" unique_id=439083014 node_paths=PackedStringArray("target")]
 script = ExtResource("6_tourstep")
 title_key = "TOUR_FUELUP_ENDBTN_TITLE"
 body_key = "TOUR_FUELUP_ENDBTN_BODY"

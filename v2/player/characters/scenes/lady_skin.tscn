@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bjkpsceqthlvg"]
 
 [ext_resource type="PackedScene" uid="uid://scmmuobw2s5e" path="res://player/characters/assets/lady/Lady.glb" id="1_glb"]
 [ext_resource type="Script" uid="uid://c3lu6b0rly65d" path="res://utils/components/skin_color.gd" id="2_color"]
@@ -29,7 +29,34 @@ surface_index = 1
 standard_material = ExtResource("8_hair_blond")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
-[node name="Lady" node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f2myn"]
+resource_name = "White"
+albedo_color = Color(0.7066537, 0.7066537, 0.7066537, 1)
+metallic = 0.4
+roughness = 0.27216554
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p71o3"]
+resource_name = "Hair_Blond"
+albedo_color = Color(0.5466556, 0.45975056, 0.27785885, 1)
+metallic = 0.4
+roughness = 0.27216554
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4v6ja"]
+resource_name = "Orange"
+albedo_color = Color(0.6199903, 0.38322118, 0.22044301, 1)
+metallic = 0.4
+roughness = 0.27216554
+
+[node name="Lady" unique_id=1728579095 node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
 script = ExtResource("2_color")
 slots = Array[ExtResource("3_slot")]([SubResource("Resource_slot0"), SubResource("Resource_slot1"), SubResource("Resource_slot2")])
 meshes = [NodePath("Armature/Skeleton/Casual_Body"), NodePath("Armature/Skeleton/Casual_Legs"), NodePath("Armature/Skeleton/Casual_Head")]
+
+[node name="Casual_Body" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1431965787) index="0" unique_id=2013044264]
+surface_material_override/0 = SubResource("StandardMaterial3D_f2myn")
+
+[node name="Casual_Head" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1431965787) index="2" unique_id=1735710562]
+surface_material_override/1 = SubResource("StandardMaterial3D_p71o3")
+
+[node name="Casual_Legs" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1431965787) index="3" unique_id=1464740944]
+surface_material_override/0 = SubResource("StandardMaterial3D_4v6ja")

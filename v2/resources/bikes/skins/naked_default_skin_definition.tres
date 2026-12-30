@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bbsvg3becn555" path="res://player/bikes/scenes/naked_bike.tscn" id="1_hvuo0"]
 [ext_resource type="Script" uid="uid://bqkmh4ppf72gt" path="res://resources/bikes/bike_skin_definition.gd" id="2_4wyad"]
-[ext_resource type="Curve" path="res://resources/bikes/ninja_rpm_pitch_curve.tres" id="2_y2gru"]
+[ext_resource type="Curve" uid="uid://hug1hthw7xbv" path="res://resources/bikes/ninja_rpm_pitch_curve.tres" id="2_y2gru"]
 [ext_resource type="Script" uid="uid://dviinp4otorqm" path="res://resources/bikes/mods/bike_mod.gd" id="4_xypd7"]
 [ext_resource type="Resource" uid="uid://kkayasm0pv2h" path="res://resources/bikes/mods/color_mods/purple_color.tres" id="6_y2gru"]
 [ext_resource type="Resource" uid="uid://dn0nww50th4r6" path="res://resources/bikes/types/naked_bike_type.tres" id="9_type"]

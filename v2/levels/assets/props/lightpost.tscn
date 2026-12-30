@@ -89,8 +89,8 @@ layers = 4
 mesh = SubResource("ArrayMesh_migb7")
 
 [node name="Sphere" type="MeshInstance3D" parent="." unique_id=132923817]
-layers = 4
 transform = Transform3D(0.5529974, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.167846, 1.5826325)
+layers = 4
 mesh = SubResource("ArrayMesh_thsxa")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1600336667]

@@ -34,6 +34,21 @@ use_standard_material = true
 standard_material = SubResource("StandardMaterial3D_afa67")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glow"]
+albedo_color = Color(0.052860674, 0.42869055, 1, 1)
+emission_enabled = true
+emission = Color(0.052860674, 0.42869055, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="Resource" id="Resource_glow"]
+script = ExtResource("3_82gmx")
+display_name = "GARAGE_SLOT_NEON"
+color = Color(0.052860674, 0.42869055, 1, 1)
+use_standard_material = true
+surface_index = 1
+standard_material = SubResource("StandardMaterial3D_glow")
+metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tail"]
 albedo_color = Color(0.58, 0, 0.066, 1)
 emission_enabled = true
@@ -51,31 +66,34 @@ metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 albedo_color = Color(0.0225, 0.06187501, 0.09, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ahef"]
-albedo_color = Color(0.25490198, 0.6862745, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kk1mv"]
-albedo_color = Color(0.25490198, 0.6862745, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ring"]
-albedo_color = Color(0.58, 0, 0.066, 1)
-emission_enabled = true
-emission = Color(1, 0.03, 0.03, 1)
-emission_energy_multiplier = 1.6
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glow"]
 albedo_color = Color(0.052860674, 0.42869055, 1, 1)
 emission_enabled = true
 emission = Color(0.052860674, 0.42869055, 1, 1)
 emission_energy_multiplier = 2.0
 
-[sub_resource type="Resource" id="Resource_glow"]
-script = ExtResource("3_82gmx")
-display_name = "GARAGE_SLOT_NEON"
-color = Color(0.052860674, 0.42869055, 1, 1)
-use_standard_material = true
-surface_index = 1
-standard_material = SubResource("StandardMaterial3D_glow")
-metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kk1mv"]
+albedo_color = Color(0.25490198, 0.6862745, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ring"]
+albedo_color = Color(0.052860674, 0.42869055, 1, 1)
+emission_enabled = true
+emission = Color(0.052860674, 0.42869055, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hb34i"]
+albedo_color = Color(0.25490198, 0.6862745, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lvhuq"]
+albedo_color = Color(0.052860674, 0.42869055, 1, 1)
+emission_enabled = true
+emission = Color(0.052860674, 0.42869055, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ubha"]
+albedo_color = Color(0.58, 0, 0.066, 1)
+emission_enabled = true
+emission = Color(1, 0.03, 0.03, 1)
+emission_energy_multiplier = 1.6
 
 [node name="r7" unique_id=394643670 node_paths=PackedStringArray("meshes", "steering_rotation_node", "front_wheel_node", "rear_wheel_node", "taillight_mesh") instance=ExtResource("4_8pjdv")]
 script = ExtResource("2_4okic")
@@ -87,14 +105,17 @@ rear_wheel_node = NodePath("RearWheelSpin")
 taillight_slot = SubResource("Resource_tail")
 taillight_mesh = NodePath("Taillight")
 
-[node name="Body" parent="." index="1" unique_id=2132649301]
+[node name="Body" parent="." index="1" unique_id=473165104]
 surface_material_override/0 = SubResource("StandardMaterial3D_8pjdv")
+surface_material_override/1 = SubResource("StandardMaterial3D_5ahef")
 
-[node name="RearWheel" parent="RearWheelSpin" parent_id_path=PackedInt32Array(584105430) index="2" unique_id=1272787069]
-surface_material_override/0 = SubResource("StandardMaterial3D_5ahef")
-
-[node name="FrontWheel_001" parent="SteerHinge/FrontWheelSpin" parent_id_path=PackedInt32Array(776127678) index="2" unique_id=2071377964]
+[node name="RearWheel" parent="RearWheelSpin" parent_id_path=PackedInt32Array(813640381) index="2" unique_id=1260786914]
 surface_material_override/0 = SubResource("StandardMaterial3D_kk1mv")
+surface_material_override/1 = SubResource("StandardMaterial3D_4ring")
 
-[node name="Taillight" parent="." index="22" unique_id=1799530000]
-surface_material_override/0 = SubResource("StandardMaterial3D_4ring")
+[node name="FrontWheel_001" parent="SteerHinge/FrontWheelSpin" parent_id_path=PackedInt32Array(1186739565) index="2" unique_id=786639132]
+surface_material_override/0 = SubResource("StandardMaterial3D_hb34i")
+surface_material_override/1 = SubResource("StandardMaterial3D_lvhuq")
+
+[node name="Taillight" parent="." index="22" unique_id=1695683797]
+surface_material_override/0 = SubResource("StandardMaterial3D_6ubha")

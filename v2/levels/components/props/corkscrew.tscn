@@ -10,7 +10,7 @@ _data = {
 }
 point_count = 3
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_track"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wm34l"]
 albedo_color = Color(2.113, 1.029, 2.418, 1)
 albedo_texture = ExtResource("1_tex")
 uv1_triplanar = true
@@ -35,4 +35,4 @@ path_local = true
 path_continuous_u = true
 path_u_distance = 1.0
 path_joined = false
-material = SubResource("StandardMaterial3D_track")
+material = SubResource("StandardMaterial3D_wm34l")

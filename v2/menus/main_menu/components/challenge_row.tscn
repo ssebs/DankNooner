@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d34jm18cukwv0"]
 
-[ext_resource type="Script" path="res://menus/main_menu/components/challenge_row.gd" id="1_row"]
+[ext_resource type="Script" uid="uid://dnxriighffk2" path="res://menus/main_menu/components/challenge_row.gd" id="1_row"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_track"]
 bg_color = Color(1, 1, 1, 0.15)
@@ -8,24 +8,24 @@ bg_color = Color(1, 1, 1, 0.15)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
 bg_color = Color(0.255, 0.686, 1, 1)
 
-[node name="ChallengeRow" type="VBoxContainer"]
+[node name="ChallengeRow" type="VBoxContainer" unique_id=1485401089]
 mouse_filter = 2
 theme_override_constants/separation = 2
 script = ExtResource("1_row")
 
-[node name="Title" type="Label" parent="."]
+[node name="Title" type="Label" parent="." unique_id=299533904]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 17
 autowrap_mode = 3
-auto_translate_mode = 2
 
-[node name="Progress" type="HBoxContainer" parent="."]
+[node name="Progress" type="HBoxContainer" parent="." unique_id=206190471]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 10
 
-[node name="Bar" type="ProgressBar" parent="Progress"]
+[node name="Bar" type="ProgressBar" parent="Progress" unique_id=2023360973]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 2)
 layout_mode = 2
@@ -36,28 +36,28 @@ theme_override_styles/background = SubResource("StyleBoxFlat_track")
 theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
 show_percentage = false
 
-[node name="Count" type="Label" parent="Progress"]
+[node name="Count" type="Label" parent="Progress" unique_id=1223035668]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
 theme_override_font_sizes/font_size = 14
-auto_translate_mode = 2
 
-[node name="Payout" type="HBoxContainer" parent="."]
+[node name="Payout" type="HBoxContainer" parent="." unique_id=1814071990]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="PayoutMoney" type="Label" parent="Payout"]
+[node name="PayoutMoney" type="Label" parent="Payout" unique_id=1066246315]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 13
-auto_translate_mode = 2
 
-[node name="PayoutXP" type="Label" parent="Payout"]
+[node name="PayoutXP" type="Label" parent="Payout" unique_id=1780045622]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 2
 theme_override_font_sizes/font_size = 13
-auto_translate_mode = 2

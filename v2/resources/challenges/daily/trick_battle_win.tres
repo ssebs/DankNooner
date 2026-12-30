@@ -1,12 +1,11 @@
-[gd_resource type="Resource" script_class="ChallengeDefinition" format=3]
+[gd_resource type="Resource" script_class="ChallengeDefinition" format=3 uid="uid://b6gps3wnf23m7"]
 
-[ext_resource type="Script" path="res://resources/challenges/challenge_definition.gd" id="1_chal"]
+[ext_resource type="Script" uid="uid://dg10iwnfkiwf3" path="res://resources/challenges/challenge_definition.gd" id="1_chal"]
 
 [resource]
 script = ExtResource("1_chal")
 title_key = "CHAL_WIN_TRICK_BATTLE"
 stat = "TRICK_BATTLE_wins"
 goal = 1
-target = 1.0
 money = 100
 xp = 20

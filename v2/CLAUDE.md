@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-DankNooner: multiplayer motorcycle stunt game, Godot 4.7 (GDScript), netfox for netcode.
+DankNooner: multiplayer motorcycle stunt game, Godot 4.8 (GDScript), netfox for netcode.
 
 **Intent**: portfolio-quality code. Code quality is a deliverable, not overhead. "AI slop" (code I
 can't read or didn't write) is a velocity problem. Reducing scope is always valid. Prefer deleting

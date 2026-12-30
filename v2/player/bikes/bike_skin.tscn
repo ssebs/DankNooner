@@ -11,6 +11,7 @@
 [sub_resource type="Resource" id="Resource_qeo2q"]
 resource_local_to_scene = true
 script = ExtResource("5_e6q4j")
+display_name = "GARAGE_SLOT_BODY"
 color = Color(0.11028292, 0.6258798, 0.47056687, 1)
 use_standard_material = true
 surface_index = 1
@@ -24,7 +25,7 @@ skin_definition = ExtResource("2_qeo2q")
 [node name="MeshNode" type="Node3D" parent="." unique_id=1984999037]
 unique_name_in_owner = true
 
-[node name="NakedBikeModified" type="Node3D" parent="MeshNode" unique_id=1069752024 node_paths=PackedStringArray("meshes", "steering_rotation_node", "front_wheel_node", "rear_wheel_node") instance=ExtResource("3_0q805")]
+[node name="@Node3D@65889" type="Node3D" parent="MeshNode" unique_id=1069752024 node_paths=PackedStringArray("meshes", "steering_rotation_node", "front_wheel_node", "rear_wheel_node") instance=ExtResource("3_0q805")]
 transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, 0, 0.255, -0.1)
 script = ExtResource("4_c5axj")
 slots = Array[ExtResource("5_e6q4j")]([SubResource("Resource_qeo2q")])

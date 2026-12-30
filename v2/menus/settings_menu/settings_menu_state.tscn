@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://tbsm4ckff72l"]
 
 [ext_resource type="Script" uid="uid://b6tnccpx0gwjg" path="res://menus/settings_menu/settings_menu_state.gd" id="1_hdace"]
-[ext_resource type="Theme" path="res://resources/themes/DankNoonerNeon.tres" id="2_hdace"]
-[ext_resource type="Script" path="res://menus/settings_menu/controls_tab.gd" id="3_ctrltab"]
-[ext_resource type="Script" path="res://menus/prompt_tab_container.gd" id="4_ptabs"]
+[ext_resource type="Theme" uid="uid://duh1pqh4rllqu" path="res://resources/themes/DankNoonerNeon.tres" id="2_hdace"]
+[ext_resource type="Script" uid="uid://doc8kmj8j8hgb" path="res://menus/settings_menu/controls_tab.gd" id="3_ctrltab"]
+[ext_resource type="Script" uid="uid://cxhtww027qadi" path="res://menus/prompt_tab_container.gd" id="4_ptabs"]
 
 [node name="SettingsMenuState" type="Node" unique_id=207724047]
 script = ExtResource("1_hdace")
@@ -52,7 +52,7 @@ size_flags_vertical = 0
 theme_type_variation = &"TitleLabel"
 text = "SETTINGS_LABEL"
 
-[node name="TabPanel" type="PanelContainer" parent="UI/AspectContainer/MarginContainer/Layout"]
+[node name="TabPanel" type="PanelContainer" parent="UI/AspectContainer/MarginContainer/Layout" unique_id=1926876287]
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"MenuBackdropPanel"
@@ -61,43 +61,55 @@ theme_type_variation = &"MenuBackdropPanel"
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-script = ExtResource("4_ptabs")
 current_tab = 0
 tab_0/title = "DISPLAY_SETTINGS_LABEL"
 tab_1/title = "VOLUME_SETTINGS_LABEL"
 tab_2/title = "GAMEPLAY_SETTINGS_LABEL"
 tab_3/title = "CONTROLS_LABEL"
+script = ExtResource("4_ptabs")
 
 [node name="Display" type="ScrollContainer" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer" unique_id=1400000000]
 layout_mode = 2
 theme_type_variation = &"InsetScroll"
-horizontal_scroll_mode = 0
 follow_focus = true
+horizontal_scroll_mode = 0
 metadata/_tab_index = 0
+metadata/_tab_name = "DISPLAY_SETTINGS_LABEL"
 
 [node name="Grid" type="GridContainer" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display" unique_id=1034889296]
-layout_mode = 2
 custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 12
 columns = 2
 
-[node name="QUALITY_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid"]
+[node name="QUALITY_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=537452624]
 layout_mode = 2
-vertical_alignment = 1
 text = "QUALITY_LABEL"
+vertical_alignment = 1
 
-[node name="QualityOpt" type="OptionButton" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid"]
+[node name="QualityOpt" type="OptionButton" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=1139125483]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "QUALITY_LOW"
+popup/item_0/id = 0
+popup/item_1/text = "QUALITY_MID"
+popup/item_1/id = 1
+popup/item_2/text = "QUALITY_HIGH"
+popup/item_2/id = 2
+popup/item_3/text = "QUALITY_CUSTOM"
+popup/item_3/id = 3
+popup/item_3/disabled = true
 
 [node name="signal_host_label" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=677060126]
 visible = false
 layout_mode = 2
-vertical_alignment = 1
 text = "WEBRTC_HOST_LABEL"
+vertical_alignment = 1
 
 [node name="SignalHostEntry" type="LineEdit" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=132303083]
 unique_name_in_owner = true
@@ -108,8 +120,8 @@ placeholder_text = "home.ssebs.com"
 [node name="RESOLUTION_SCALE_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=1674945763]
 unique_name_in_owner = true
 layout_mode = 2
-vertical_alignment = 1
 text = "RESOLUTION_SCALE_LABEL"
+vertical_alignment = 1
 
 [node name="ResolutionScaleSlider" type="HSlider" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=1590972204]
 unique_name_in_owner = true
@@ -123,12 +135,12 @@ step = 0.25
 value = 1.0
 ticks_on_borders = true
 
-[node name="gamma_label" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid"]
+[node name="gamma_label" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=112452963]
 layout_mode = 2
-vertical_alignment = 1
 text = "GAMMA_LABEL"
+vertical_alignment = 1
 
-[node name="GammaSlider" type="HSlider" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid"]
+[node name="GammaSlider" type="HSlider" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=1180354235]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -140,8 +152,8 @@ value = 0.5
 
 [node name="window_label" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=1233927487]
 layout_mode = 2
-vertical_alignment = 1
 text = "WINDOW_SETTINGS_LABEL"
+vertical_alignment = 1
 
 [node name="WindowModeOpt" type="OptionButton" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=1732712393]
 unique_name_in_owner = true
@@ -152,50 +164,58 @@ item_count = 4
 popup/item_0/text = "WINDOW_MODE_WINDOWED"
 popup/item_0/id = 0
 popup/item_1/text = "WINDOW_MODE_FULLSCREEN_EXCLUSIVE"
-popup/item_1/id = 3
+popup/item_1/id = 4
 popup/item_2/text = "WINDOW_MODE_FULLSCREEN_BORDERLESS"
-popup/item_2/id = 4
+popup/item_2/id = 3
 popup/item_3/text = "WINDOW_MODE_MAXIMIZED"
 popup/item_3/id = 2
 
-[node name="VSYNC_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid"]
+[node name="VSYNC_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=271267086]
 layout_mode = 2
-vertical_alignment = 1
 text = "VSYNC_LABEL"
+vertical_alignment = 1
 
-[node name="VSyncCheck" type="CheckBox" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid"]
+[node name="VSyncCheck" type="CheckBox" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=1842716845]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "TRUE"
 
-[node name="AA_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid"]
+[node name="AA_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=94231943]
 layout_mode = 2
-vertical_alignment = 1
 text = "AA_LABEL"
+vertical_alignment = 1
 
-[node name="AAOpt" type="OptionButton" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid"]
+[node name="AAOpt" type="OptionButton" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=1892559362]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "AA_NONE"
+popup/item_0/id = 0
+popup/item_1/text = "AA_FXAA"
+popup/item_1/id = 1
+popup/item_2/text = "AA_TAA"
+popup/item_2/id = 2
 
-[node name="REDUCED_EFFECTS_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid"]
+[node name="REDUCED_EFFECTS_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=757501257]
 layout_mode = 2
-vertical_alignment = 1
 text = "REDUCED_EFFECTS_LABEL"
+vertical_alignment = 1
 
-[node name="ReducedEffectsCheck" type="CheckBox" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid"]
+[node name="ReducedEffectsCheck" type="CheckBox" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=1095212377]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "TRUE"
 
-[node name="SHOW_FPS_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid"]
+[node name="SHOW_FPS_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=296783535]
 layout_mode = 2
-vertical_alignment = 1
 text = "SHOW_FPS_LABEL"
+vertical_alignment = 1
 
-[node name="ShowFPSCheck" type="CheckBox" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid"]
+[node name="ShowFPSCheck" type="CheckBox" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=2019498294]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -203,26 +223,49 @@ text = "TRUE"
 
 [node name="LANGUAGE_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=1382044917]
 layout_mode = 2
-vertical_alignment = 1
 text = "LANGUAGE_LABEL"
+vertical_alignment = 1
 
 [node name="LanguageOpt" type="OptionButton" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Display/Grid" unique_id=842316570]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2
+selected = 0
+item_count = 10
+popup/item_0/text = "English"
+popup/item_0/id = 0
+popup/item_1/text = "Español"
+popup/item_1/id = 1
+popup/item_2/text = "Français"
+popup/item_2/id = 2
+popup/item_3/text = "Deutsch"
+popup/item_3/id = 3
+popup/item_4/text = "Italiano"
+popup/item_4/id = 4
+popup/item_5/text = "日本語"
+popup/item_5/id = 5
+popup/item_6/text = "한국어"
+popup/item_6/id = 6
+popup/item_7/text = "简体中文"
+popup/item_7/id = 7
+popup/item_8/text = "Русский"
+popup/item_8/id = 8
+popup/item_9/text = "Polski"
+popup/item_9/id = 9
 
 [node name="Audio" type="ScrollContainer" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer" unique_id=1400000001]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_type_variation = &"InsetScroll"
-horizontal_scroll_mode = 0
 follow_focus = true
+horizontal_scroll_mode = 0
 metadata/_tab_index = 1
+metadata/_tab_name = "VOLUME_SETTINGS_LABEL"
 
 [node name="Grid" type="GridContainer" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Audio" unique_id=1712998538]
-layout_mode = 2
 custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 12
@@ -230,8 +273,8 @@ columns = 2
 
 [node name="master_vol_label" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Audio/Grid" unique_id=330750496]
 layout_mode = 2
-vertical_alignment = 1
 text = "MASTER_VOLUME_LABEL"
+vertical_alignment = 1
 
 [node name="MasterVolSlider" type="HSlider" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Audio/Grid" unique_id=1475189282]
 unique_name_in_owner = true
@@ -245,8 +288,8 @@ value = 0.5
 
 [node name="music_vol_label" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Audio/Grid" unique_id=55761047]
 layout_mode = 2
-vertical_alignment = 1
 text = "MUSIC_VOLUME_LABEL"
+vertical_alignment = 1
 
 [node name="MusicVolSlider" type="HSlider" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Audio/Grid" unique_id=1911176273]
 unique_name_in_owner = true
@@ -260,8 +303,8 @@ value = 0.5
 
 [node name="sfx_vol_label" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Audio/Grid" unique_id=1442766106]
 layout_mode = 2
-vertical_alignment = 1
 text = "SFX_VOLUME_LABEL"
+vertical_alignment = 1
 
 [node name="SFXVolSlider" type="HSlider" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Audio/Grid" unique_id=349890090]
 unique_name_in_owner = true
@@ -276,8 +319,8 @@ ticks_on_borders = true
 
 [node name="menu_vol_label" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Audio/Grid" unique_id=1261293644]
 layout_mode = 2
-vertical_alignment = 1
 text = "MENU_VOLUME_LABEL"
+vertical_alignment = 1
 
 [node name="MenuVolSlider" type="HSlider" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Audio/Grid" unique_id=744152966]
 unique_name_in_owner = true
@@ -292,8 +335,8 @@ ticks_on_borders = true
 
 [node name="MUTE_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Audio/Grid" unique_id=1960384521]
 layout_mode = 2
-vertical_alignment = 1
 text = "MUTE_LABEL"
+vertical_alignment = 1
 
 [node name="MuteCheck" type="CheckBox" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Audio/Grid" unique_id=517290834]
 unique_name_in_owner = true
@@ -303,8 +346,8 @@ text = "TRUE"
 
 [node name="MUTE_UNFOCUSED_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Audio/Grid" unique_id=1203857466]
 layout_mode = 2
-vertical_alignment = 1
 text = "MUTE_UNFOCUSED_LABEL"
+vertical_alignment = 1
 
 [node name="MuteUnfocusedCheck" type="CheckBox" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Audio/Grid" unique_id=698412237]
 unique_name_in_owner = true
@@ -314,8 +357,8 @@ text = "TRUE"
 
 [node name="MUTE_OTHER_HORNS_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Audio/Grid" unique_id=1748203961]
 layout_mode = 2
-vertical_alignment = 1
 text = "MUTE_OTHER_HORNS_LABEL"
+vertical_alignment = 1
 
 [node name="MuteOtherHornsCheck" type="CheckBox" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Audio/Grid" unique_id=1093675412]
 unique_name_in_owner = true
@@ -327,13 +370,14 @@ text = "TRUE"
 visible = false
 layout_mode = 2
 theme_type_variation = &"InsetScroll"
-horizontal_scroll_mode = 0
 follow_focus = true
+horizontal_scroll_mode = 0
 metadata/_tab_index = 2
+metadata/_tab_name = "GAMEPLAY_SETTINGS_LABEL"
 
 [node name="Grid" type="GridContainer" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Gameplay" unique_id=659821076]
-layout_mode = 2
 custom_minimum_size = Vector2(800, 0)
+layout_mode = 2
 size_flags_horizontal = 0
 theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 12
@@ -341,8 +385,8 @@ columns = 2
 
 [node name="difficulty_label" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Gameplay/Grid" unique_id=1699862036]
 layout_mode = 2
-vertical_alignment = 1
 text = "DIFFICULTY_LABEL"
+vertical_alignment = 1
 
 [node name="DifficultyOptBtn" type="OptionButton" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Gameplay/Grid" unique_id=686647650]
 unique_name_in_owner = true
@@ -357,8 +401,8 @@ popup/item_1/id = 1
 
 [node name="JOY_CAM_SENS_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Gameplay/Grid" unique_id=1201152798]
 layout_mode = 2
-vertical_alignment = 1
 text = "JOY_CAM_SENS_LABEL"
+vertical_alignment = 1
 
 [node name="JoyCamSensSlider" type="HSlider" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Gameplay/Grid" unique_id=316649520]
 unique_name_in_owner = true
@@ -373,8 +417,8 @@ ticks_on_borders = true
 
 [node name="MOUSE_CAM_SENS_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Gameplay/Grid" unique_id=696720195]
 layout_mode = 2
-vertical_alignment = 1
 text = "MOUSE_CAM_SENS_LABEL"
+vertical_alignment = 1
 
 [node name="MouseCamSensSlider" type="HSlider" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Gameplay/Grid" unique_id=605227675]
 unique_name_in_owner = true
@@ -389,8 +433,8 @@ ticks_on_borders = true
 
 [node name="INVERT_CAM_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Gameplay/Grid" unique_id=1054639833]
 layout_mode = 2
-vertical_alignment = 1
 text = "INVERT_CAM_LABEL"
+vertical_alignment = 1
 
 [node name="InvertCamCheck" type="CheckBox" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Gameplay/Grid" unique_id=259754545]
 unique_name_in_owner = true
@@ -400,8 +444,8 @@ text = "TRUE"
 
 [node name="AUTO_TRANSMISSION_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Gameplay/Grid" unique_id=1054639834]
 layout_mode = 2
-vertical_alignment = 1
 text = "AUTO_TRANSMISSION_LABEL"
+vertical_alignment = 1
 
 [node name="AutoTransmissionCheck" type="CheckBox" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Gameplay/Grid" unique_id=259754546]
 unique_name_in_owner = true
@@ -412,8 +456,8 @@ text = "TRUE"
 [node name="TRAFFIC_DENSITY_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Gameplay/Grid" unique_id=1054639835]
 unique_name_in_owner = true
 layout_mode = 2
-vertical_alignment = 1
 text = "TRAFFIC_DENSITY_LABEL"
+vertical_alignment = 1
 
 [node name="TrafficDensitySlider" type="HSlider" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Gameplay/Grid" unique_id=316649521]
 unique_name_in_owner = true
@@ -428,8 +472,8 @@ ticks_on_borders = true
 
 [node name="SHOW_RACING_LINE_LABEL" type="Label" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Gameplay/Grid" unique_id=1054639836]
 layout_mode = 2
-vertical_alignment = 1
 text = "SHOW_RACING_LINE_LABEL"
+vertical_alignment = 1
 
 [node name="ShowRacingLineCheck" type="CheckBox" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Gameplay/Grid" unique_id=259754547]
 unique_name_in_owner = true
@@ -443,13 +487,14 @@ visible = false
 layout_mode = 2
 script = ExtResource("3_ctrltab")
 metadata/_tab_index = 3
+metadata/_tab_name = "CONTROLS_LABEL"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Controls" unique_id=704281746]
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"InsetScroll"
-horizontal_scroll_mode = 0
 follow_focus = true
+horizontal_scroll_mode = 0
 
 [node name="ControlsGrid" type="GridContainer" parent="UI/AspectContainer/MarginContainer/Layout/TabPanel/TabContainer/Controls/ScrollContainer" unique_id=1630594025]
 unique_name_in_owner = true
@@ -484,7 +529,7 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "SAVE_LABEL"
 
-[node name="Spacer" type="Control" parent="UI/AspectContainer/MarginContainer/Layout/Footer"]
+[node name="Spacer" type="Control" parent="UI/AspectContainer/MarginContainer/Layout/Footer" unique_id=775241200]
 layout_mode = 2
 size_flags_horizontal = 3
 

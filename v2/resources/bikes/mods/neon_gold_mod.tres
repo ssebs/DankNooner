@@ -2,6 +2,7 @@
 
 [ext_resource type="Material" uid="uid://cmka0blrg4r11" path="res://levels/assets/props/neon_gold.tres" id="1_6267v"]
 [ext_resource type="Script" uid="uid://cjeqtuj8i15db" path="res://resources/bikes/mods/texture_mod.gd" id="2_8tid0"]
+[ext_resource type="Script" uid="uid://dviinp4otorqm" path="res://resources/bikes/mods/bike_mod.gd" id="3_1nyqu"]
 
 [resource]
 script = ExtResource("2_8tid0")

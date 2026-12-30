@@ -14,25 +14,6 @@ use_standard_material = true
 standard_material = SubResource("StandardMaterial3D_kl2q6")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cvxtv"]
-albedo_color = Color(0.25490198, 0.6862745, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1jg8m"]
-albedo_color = Color(0.25490198, 0.6862745, 1, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tail"]
-albedo_color = Color(0.58, 0, 0.066, 1)
-emission_enabled = true
-emission = Color(1, 0.03, 0.03, 1)
-emission_energy_multiplier = 1.6
-
-[sub_resource type="Resource" id="Resource_tail"]
-script = ExtResource("3_1jg8m")
-color = Color(0.58, 0, 0.066, 1)
-use_standard_material = true
-standard_material = SubResource("StandardMaterial3D_tail")
-metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glow"]
 albedo_color = Color(0.052860674, 0.42869055, 1, 1)
 emission_enabled = true
@@ -48,6 +29,67 @@ surface_index = 1
 standard_material = SubResource("StandardMaterial3D_glow")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tail"]
+albedo_color = Color(0.58, 0, 0.066, 1)
+emission_enabled = true
+emission = Color(1, 0.03, 0.03, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="Resource" id="Resource_tail"]
+script = ExtResource("3_1jg8m")
+color = Color(0.58, 0, 0.066, 1)
+use_standard_material = true
+standard_material = SubResource("StandardMaterial3D_tail")
+metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cvxtv"]
+albedo_color = Color(0.25490198, 0.6862745, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1jg8m"]
+albedo_color = Color(0.052860674, 0.42869055, 1, 1)
+emission_enabled = true
+emission = Color(0.052860674, 0.42869055, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qkjys"]
+albedo_color = Color(0.58, 0, 0.066, 1)
+emission_enabled = true
+emission = Color(1, 0.03, 0.03, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j83b2"]
+albedo_color = Color(0.052860674, 0.42869055, 1, 1)
+emission_enabled = true
+emission = Color(0.052860674, 0.42869055, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obyxa"]
+albedo_color = Color(0.052860674, 0.42869055, 1, 1)
+emission_enabled = true
+emission = Color(0.052860674, 0.42869055, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tx6dp"]
+albedo_color = Color(0.052860674, 0.42869055, 1, 1)
+emission_enabled = true
+emission = Color(0.052860674, 0.42869055, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_og2et"]
+albedo_color = Color(0.25490198, 0.6862745, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dg078"]
+albedo_color = Color(0.052860674, 0.42869055, 1, 1)
+emission_enabled = true
+emission = Color(0.052860674, 0.42869055, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2o10h"]
+albedo_color = Color(0.052860674, 0.42869055, 1, 1)
+emission_enabled = true
+emission = Color(0.052860674, 0.42869055, 1, 1)
+emission_energy_multiplier = 2.0
+
 [node name="Grom" unique_id=352392882 node_paths=PackedStringArray("meshes", "steering_rotation_node", "front_wheel_node", "rear_wheel_node", "taillight_mesh") instance=ExtResource("1_kl2q6")]
 script = ExtResource("2_cvxtv")
 slots = Array[ExtResource("3_1jg8m")]([SubResource("Resource_cvxtv"), SubResource("Resource_cvxtv"), SubResource("Resource_glow"), SubResource("Resource_glow"), SubResource("Resource_glow"), SubResource("Resource_glow"), SubResource("Resource_glow"), SubResource("Resource_glow")])
@@ -58,8 +100,25 @@ rear_wheel_node = NodePath("RearWheel")
 taillight_slot = SubResource("Resource_tail")
 taillight_mesh = NodePath("RearTaillight")
 
-[node name="Frontfender" parent="RotationPoint" parent_id_path=PackedInt32Array(1031484188) index="5" unique_id=1756580941]
+[node name="PaintedBody" parent="." index="6" unique_id=372259758]
 surface_material_override/0 = SubResource("StandardMaterial3D_cvxtv")
+surface_material_override/1 = SubResource("StandardMaterial3D_1jg8m")
 
-[node name="PaintedBody" parent="." index="1" unique_id=1587550447]
-surface_material_override/0 = SubResource("StandardMaterial3D_1jg8m")
+[node name="RearTaillight" parent="." index="11" unique_id=1753357743]
+surface_material_override/0 = SubResource("StandardMaterial3D_qkjys")
+
+[node name="RearWheel" parent="." index="12" unique_id=444447513]
+surface_material_override/1 = SubResource("StandardMaterial3D_j83b2")
+
+[node name="Dash" parent="RotationPoint" parent_id_path=PackedInt32Array(1076041401) index="1" unique_id=1484630902]
+surface_material_override/1 = SubResource("StandardMaterial3D_obyxa")
+
+[node name="FrontAssembly" parent="RotationPoint" parent_id_path=PackedInt32Array(1076041401) index="4" unique_id=1366260263]
+surface_material_override/1 = SubResource("StandardMaterial3D_tx6dp")
+
+[node name="Frontfender" parent="RotationPoint" parent_id_path=PackedInt32Array(1076041401) index="5" unique_id=13203054]
+surface_material_override/0 = SubResource("StandardMaterial3D_og2et")
+surface_material_override/1 = SubResource("StandardMaterial3D_dg078")
+
+[node name="FrontWheel" parent="RotationPoint" parent_id_path=PackedInt32Array(1076041401) index="6" unique_id=262478640]
+surface_material_override/1 = SubResource("StandardMaterial3D_2o10h")

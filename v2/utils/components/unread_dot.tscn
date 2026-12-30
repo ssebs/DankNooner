@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bpjn10em2ajr7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dot"]
 bg_color = Color(1, 0.82, 0.25, 1)
@@ -7,7 +7,7 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[node name="UnreadDot" type="Panel"]
+[node name="UnreadDot" type="Panel" unique_id=1761556278]
 custom_minimum_size = Vector2(10, 10)
 size_flags_horizontal = 4
 size_flags_vertical = 4

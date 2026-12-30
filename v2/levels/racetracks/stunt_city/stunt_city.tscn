@@ -3211,28 +3211,28 @@ respawn_in_place = true
 [node name="StuntCity_REMEMBER_TO_REPLACE_ME" parent="." unique_id=1750931100 groups=["navigation_mesh_source_group"] instance=ExtResource("27_grj8g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12, 0)
 
-[node name="grass" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="0" unique_id=1744687010]
+[node name="grass" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="0" unique_id=1548235972]
 layers = 3
 
-[node name="StaticBody3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/grass" index="0" unique_id=1815728221]
+[node name="StaticBody3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/grass" index="0" unique_id=170771422]
 collision_layer = 17
 
-[node name="CollisionShape3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/grass/StaticBody3D" index="0" unique_id=1055287678]
+[node name="CollisionShape3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/grass/StaticBody3D" index="0" unique_id=1434898341]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0034866333, 0.008457184, -0.009155273)
 
-[node name="ground" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="1" unique_id=1526127125]
+[node name="ground" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="1" unique_id=1983134841]
 layers = 3
 
-[node name="StaticBody3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/ground" index="0" unique_id=1169599101]
+[node name="StaticBody3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/ground" index="0" unique_id=795755715]
 collision_layer = 17
 
-[node name="road" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="2" unique_id=58878963]
+[node name="road" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="2" unique_id=1362339285]
 layers = 3
 
-[node name="water" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="3" unique_id=314810811]
+[node name="water" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="3" unique_id=2030272285]
 layers = 3
 
-[node name="StaticBody3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/water" index="0" unique_id=870779503]
+[node name="StaticBody3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/water" index="0" unique_id=1172665332]
 collision_layer = 0
 collision_mask = 0
 
@@ -5723,19 +5723,19 @@ edge_containers = Array[NodePath]([NodePath(""), NodePath("../Road_004"), NodePa
 edge_rp_targets = Array[NodePath]([NodePath(""), NodePath("RP_005"), NodePath("RP_016")])
 edge_rp_target_dirs = Array[int]([-1, 1, 0])
 
-[node name="RP_001" parent="RoadManager/3way_2x3" index="0"]
+[node name="RP_001" parent="RoadManager/3way_2x3" index="0" unique_id=2018284425]
 lane_width = 6.0
 
-[node name="RP_002" parent="RoadManager/3way_2x3" index="1"]
+[node name="RP_002" parent="RoadManager/3way_2x3" index="1" unique_id=225526835]
 lane_width = 6.0
 
-[node name="RP_003" parent="RoadManager/3way_2x3" index="2"]
+[node name="RP_003" parent="RoadManager/3way_2x3" index="2" unique_id=647834569]
 lane_width = 6.0
 
-[node name="RP_004" parent="RoadManager/3way_2x3" index="3"]
+[node name="RP_004" parent="RoadManager/3way_2x3" index="3" unique_id=759619598]
 lane_width = 6.0
 
-[node name="3way_2x2" parent="RoadManager/3way_2x3/3way_2x3" index="0" unique_id=792373302]
+[node name="3way_2x2" parent="RoadManager/3way_2x3/3way_2x3" parent_id_path=PackedInt32Array(411813754, 751090613) index="0" unique_id=1267611855]
 material_overlay = SubResource("ShaderMaterial_nnyg6")
 surface_material_override/0 = ExtResource("46_oxlis")
 
@@ -5811,19 +5811,19 @@ edge_containers = Array[NodePath]([NodePath("../Road_003"), NodePath("../Road_03
 edge_rp_targets = Array[NodePath]([NodePath("RP_014"), NodePath("RP_002"), NodePath("RP_018")])
 edge_rp_target_dirs = Array[int]([0, 1, 0])
 
-[node name="RP_001" parent="RoadManager/3way_2x4" index="0"]
+[node name="RP_001" parent="RoadManager/3way_2x4" index="0" unique_id=2018284425]
 lane_width = 6.0
 
-[node name="RP_002" parent="RoadManager/3way_2x4" index="1"]
+[node name="RP_002" parent="RoadManager/3way_2x4" index="1" unique_id=225526835]
 lane_width = 6.0
 
-[node name="RP_003" parent="RoadManager/3way_2x4" index="2"]
+[node name="RP_003" parent="RoadManager/3way_2x4" index="2" unique_id=647834569]
 lane_width = 6.0
 
-[node name="RP_004" parent="RoadManager/3way_2x4" index="3"]
+[node name="RP_004" parent="RoadManager/3way_2x4" index="3" unique_id=759619598]
 lane_width = 6.0
 
-[node name="3way_2x2" parent="RoadManager/3way_2x4/3way_2x3" index="0" unique_id=792373302]
+[node name="3way_2x2" parent="RoadManager/3way_2x4/3way_2x3" parent_id_path=PackedInt32Array(408933148, 751090613) index="0" unique_id=1267611855]
 material_overlay = SubResource("ShaderMaterial_nnyg6")
 surface_material_override/0 = ExtResource("46_oxlis")
 

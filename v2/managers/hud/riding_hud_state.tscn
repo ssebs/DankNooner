@@ -22,6 +22,42 @@ shader_parameter/color = Color(0.02, 0.027, 0.06, 0.55)
 shader_parameter/radius = 0.5
 shader_parameter/top_size = Vector2(0.4, 0.12)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i4xyt"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.02, 0.027, 0.06, 0.75)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.255, 0.686, 1, 0.5)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.255, 0.686, 1, 0.25)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_whasa"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.02, 0.027, 0.06, 0.75)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.255, 0.686, 1, 0.5)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.255, 0.686, 1, 0.25)
+shadow_size = 6
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_task_progress"]
 content_margin_top = 32.0
 
@@ -31,6 +67,7 @@ metadata/_custom_type_script = "uid://ce4n2xjrhv4j8"
 
 [node name="UI" type="Control" parent="." unique_id=1416178715]
 unique_name_in_owner = true
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -194,6 +231,7 @@ horizontal_alignment = 1
 [node name="Minimap" parent="UI/AspectContainer/MarginContainer/BottomLeftVBox/MapRow/MapVBox" unique_id=407372356 instance=ExtResource("4_ltqsj")]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_i4xyt")
 
 [node name="HintVBox" type="VBoxContainer" parent="UI/AspectContainer/MarginContainer/BottomLeftVBox/MapRow" unique_id=1639758516]
 layout_mode = 2
@@ -507,6 +545,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
 theme_type_variation = &"RPMBar"
+theme_override_styles/background = SubResource("StyleBoxFlat_whasa")
 step = 1.0
 value = 60.0
 rounded = true
@@ -636,8 +675,9 @@ mouse_filter = 2
 script = ExtResource("99_cstrp")
 minimap = NodePath("../../AspectContainer/MarginContainer/BottomLeftVBox/MapRow/MapVBox/Minimap")
 
-[node name="HUD_TaskProgress" type="Label" parent="UI/TopCenterVBox"]
+[node name="HUD_TaskProgress" type="Label" parent="UI/TopCenterVBox" unique_id=1093076989]
 unique_name_in_owner = true
+auto_translate_mode = 2
 visible = false
 layout_mode = 2
 size_flags_horizontal = 4
@@ -645,7 +685,6 @@ theme_type_variation = &"LiveLabel"
 theme_override_font_sizes/font_size = 48
 theme_override_styles/normal = SubResource("StyleBoxEmpty_task_progress")
 horizontal_alignment = 1
-auto_translate_mode = 2
 
 [node name="HUD_EventWarning" type="Label" parent="UI/TopCenterVBox" unique_id=1935886846]
 unique_name_in_owner = true
@@ -656,12 +695,13 @@ theme_type_variation = &"WarningLabel"
 theme_override_font_sizes/font_size = 48
 horizontal_alignment = 1
 
-[node name="HUD_DankBadge" type="Label" parent="UI/TopCenterVBox"]
+[node name="HUD_DankBadge" type="Label" parent="UI/TopCenterVBox" unique_id=1091698002]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 theme_type_variation = &"WarningLabel"
+theme_override_colors/font_color = Color(1, 0.32, 0.97, 1)
 theme_override_font_sizes/font_size = 48
 text = "CALLOUT_DANK_MODE"
 horizontal_alignment = 1

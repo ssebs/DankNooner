@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dv0brm8irhlth" path="res://levels/level_definition.gd" id="1_pmxdy"]
 [ext_resource type="Sky" uid="uid://dfgbuerpq3y8" path="res://levels/assets/skybox_neon.tres" id="2_sky"]
 [ext_resource type="Script" uid="uid://b7e2uq4m1cexm" path="res://levels/menu_levels/trick_demo/trick_demo.gd" id="3_demo"]
-[ext_resource type="PackedScene" path="res://entities/npc/rider_visual.tscn" id="4_rider"]
+[ext_resource type="PackedScene" uid="uid://urgegfiupj86" path="res://entities/npc/rider_visual.tscn" id="4_rider"]
 [ext_resource type="AnimationLibrary" uid="uid://msn7wls55kys" path="res://levels/menu_levels/main_menu/main_menu_anims.tres" id="5_anims"]
 [ext_resource type="PackedScene" uid="uid://blmmkvwq6fh3b" path="res://levels/components/garage/garage.tscn" id="5_iwe6j"]
 [ext_resource type="PackedScene" uid="uid://brxybm0yftn41" path="res://levels/assets/graybox/graybox_staticbody.tscn" id="6_gb"]
@@ -147,7 +147,7 @@ snapped_heights = PackedFloat32Array(-194.30981, -209.93831, -194.49507, -202.73
 [node name="MainMenuMountains" parent="." unique_id=34226611 instance=ExtResource("17_cjcyd")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -29, 8.5, -61.5)
 
-[node name="StaticBody3D" parent="MainMenuMountains/grass" parent_id_path=PackedInt32Array(34226611, 1928741559) index="0" unique_id=1584680360]
+[node name="StaticBody3D" parent="MainMenuMountains/grass" parent_id_path=PackedInt32Array(34226611, 1129887418) index="0" unique_id=520959222]
 collision_layer = 17
 
 [editable path="MainMenuMountains"]
