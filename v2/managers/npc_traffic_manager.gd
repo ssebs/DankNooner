@@ -129,7 +129,7 @@ func _ready():
 ## `for_race` picks TrafficSettings.race_traffic_amount over traffic_count — a race
 ## through free-roam density is a wall rather than a challenge.
 func start_traffic(for_race: bool = false) -> void:
-	var network_node := _find_network_node()
+	var network_node := level_manager.current_level.find_traffic_network()
 	# Maps with no traffic network, or one never baked, simply get no traffic.
 	if network_node == null or network_node.baked == null:
 		return
@@ -324,7 +324,7 @@ func rpc_spawn_npc(npc_id: int, skin_index: int, pos: Vector3, basis: Basis):
 	npc.collision_layer = TRAFFIC_BODY_LAYER_MASK
 	npc.collision_mask = 0
 
-	_find_network_node().add_child(npc, true)
+	level_manager.current_level.find_traffic_network().add_child(npc, true)
 	npc.global_transform = Transform3D(basis, pos)
 	_npcs[npc_id] = npc
 	# Tagged on every peer, not just the server — the HUD runs client-side and uses this
@@ -384,11 +384,6 @@ func rpc_despawn_npc(npc_id: int):
 
 
 ## The current level's TrafficNetwork, which also parents its riders. Null on maps without one.
-func _find_network_node() -> TrafficNetwork:
-	var found := level_manager.current_level.find_children("*", "TrafficNetwork", true, false)
-	return null if found.is_empty() else found[0]
-
-
 func _traffic_state(npc_id: int) -> NPCTrafficState:
 	return _npcs[npc_id].state_machine.get_state_by_name("NPCTrafficState") as NPCTrafficState
 

@@ -14,7 +14,7 @@ over adding.
   touching; [Architecture](./docs/systems/Architecture.md) only when you need the wiring overview.
   - [PlayerController](./docs/systems/PlayerController.md), [AnimationController](./docs/systems/AnimationController.md),
     [ComboAndBoost](./docs/systems/ComboAndBoost.md), [Economy](./docs/systems/Economy.md),
-    [GamemodeSystem](./docs/systems/GamemodeSystem.md), [LobbyGameFlowMP](./docs/systems/LobbyGameFlowMP.md),
+    [GamemodeSystem](./docs/systems/GamemodeSystem.md), [GPS](./docs/systems/GPS.md), [LobbyGameFlowMP](./docs/systems/LobbyGameFlowMP.md),
     [Skins](./docs/systems/Skins.md), [AudioMiddleware](./docs/systems/AudioMiddleware.md),
     [TrailerShots](./docs/systems/TrailerShots.md)
 - Docs and issues are often stale: verify claims against the code before acting on them.

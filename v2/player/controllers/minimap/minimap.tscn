@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://cmnmap7blip01"]
 
 [ext_resource type="Script" uid="uid://dv5hbxyi6qcpk" path="res://player/controllers/minimap/minimap.gd" id="1_mnmap"]
+[ext_resource type="Script" path="res://player/controllers/minimap/map_drawing.gd" id="2_mdraw"]
+[ext_resource type="Script" path="res://player/controllers/minimap/gps_route.gd" id="3_gpsrt"]
+[ext_resource type="PackedScene" path="res://player/hud_elements/input_prompt.tscn" id="4_inpmt"]
 
 [sub_resource type="Environment" id="Environment_mnmap"]
 background_mode = 1
@@ -37,6 +40,25 @@ current = true
 size = 250.0
 far = 300.0
 
+[node name="MapDrawing" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+clip_contents = true
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_mdraw")
+
+[node name="World" type="Node2D" parent="MapDrawing"]
+unique_name_in_owner = true
+
+[node name="GpsRoute" type="Line2D" parent="MapDrawing/World"]
+unique_name_in_owner = true
+width = 7.0
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+script = ExtResource("3_gpsrt")
+
 [node name="DotOverlay" type="Control" parent="." unique_id=1376306220]
 unique_name_in_owner = true
 layout_mode = 2
@@ -62,3 +84,17 @@ theme_type_variation = &"BarePanel"
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
+
+[node name="WaypointHint" type="HBoxContainer" parent="Legend/LegendPanel/LegendRows"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="WaypointPrompt" parent="Legend/LegendPanel/LegendRows/WaypointHint" instance=ExtResource("4_inpmt")]
+unique_name_in_owner = true
+layout_mode = 2
+action = "ui_accept"
+
+[node name="WaypointLabel" type="Label" parent="Legend/LegendPanel/LegendRows/WaypointHint"]
+unique_name_in_owner = true
+layout_mode = 2

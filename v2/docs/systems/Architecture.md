@@ -164,8 +164,12 @@ What the plugins don't give you:
   (see [CrashController](#crashcontroller)), not from being on a `RoadContainer`. The `road` layer
   exists only for the traffic bake's height snap.
 
-**Minimap layer.** The minimap camera draws only render layer 2 (`minimap`), so it skips
-traffic, riders and props. Anything that should show on the map needs layers 1+2: the
+**Drawn map and GPS.** On levels with a baked `TrafficNetwork` the minimap draws simplified roads and
+buildings instead of rendering the world, and routes free-roam waypoints over the traffic lanes. See
+[GPS.md](./GPS.md).
+
+**Minimap layer.** On the other levels the minimap camera draws only render layer 2 (`minimap`), so
+it skips traffic, riders and props. Anything that should show on the map needs layers 1+2: the
 `GrayBoxStaticBody` mesh (which covers the building props), the farm glbs and the race/bridge wall
 CSGs have it in their scenes, but each level's
 `RoadContainer`s (`render_layers`) and terrain meshes have to be tagged by hand.
@@ -208,6 +212,7 @@ For detailed design docs see:
 - [PlayerController.md](./PlayerController.md) - movement, gearing, tricks, crash subsystems
 - [AnimationController.md](./AnimationController.md) - procedural animation, IK, ragdoll
 - [ComboAndBoost.md](./ComboAndBoost.md) - trick combos, boost economy, scoring, tunables
+- [GPS.md](./GPS.md) - waypoint routing over traffic lanes, simplified minimap
 
 #### Component Controllers
 

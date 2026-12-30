@@ -40,6 +40,13 @@ func _ready():
 		for light: Light3D in find_children("*", "Light3D", true, false):
 			light.shadow_enabled = false
 
+
+## Null on levels with no traffic.
+func find_traffic_network() -> TrafficNetwork:
+	var found := find_children("*", "TrafficNetwork", true, false)
+	return null if found.is_empty() else found[0]
+
+
 func _get_configuration_warnings() -> PackedStringArray:
 	var issues = []
 	if no_player_spawn_needed:
