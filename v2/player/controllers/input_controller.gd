@@ -52,6 +52,7 @@ var nfx_target_gear: int = 1
 ## Set on respawn; consumed by the next _gather() (outside the rollback loop, so the
 ## reset actually lands in recorded input history instead of being overwritten by it).
 var _pending_gear_reset: bool = false
+var _is_vibrating: bool = false
 var _auto_shift_cooldown: float = 0.0
 var _auto_downshift_hold: float = 0.0
 var _input_state_manager: InputStateManager
@@ -271,14 +272,17 @@ func _detect_gamepad_or_kbm(event: InputEvent):
 ## Add vibration intensity. Call this each frame vibration is needed.
 func add_vibration(weak: float, strong: float):
 	if weak > 0.01 or strong > 0.01:
+		_is_vibrating = true
 		Input.start_joy_vibration(
 			0, clamp(weak, 0.0, 1.0), clamp(strong, 0.0, 1.0), VIBRATION_DURATION
 		)
-	else:
+	elif _is_vibrating:
+		# Only our own rumble: stopping every idle frame would cut off the menu rumble.
 		stop_vibration()
 
 
 func stop_vibration():
+	_is_vibrating = false
 	Input.stop_joy_vibration(0)
 
 
