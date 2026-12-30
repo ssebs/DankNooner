@@ -43,6 +43,11 @@ enum InputState {
 ## Hold the respawn action at least this long for a full respawn; a shorter tap is an
 ## in-place quick respawn.
 const RESPAWN_HOLD_THRESHOLD: float = 0.5
+## Menu rumble strength and length (seconds) for moving the selection vs pressing a button.
+const MENU_SELECT_RUMBLE: float = 0.5
+const MENU_SELECT_RUMBLE_SECS: float = 0.1
+const MENU_PRESS_RUMBLE: float = 0.8
+const MENU_PRESS_RUMBLE_SECS: float = 0.12
 
 var current_input_state = InputState.IN_MENU:
 	set(val):
@@ -74,6 +79,7 @@ func _ready():
 	if !Engine.is_editor_hint():
 		# Device detection keeps tour icons live while a tutorial tour pauses the game (IN_TOUR is inert).
 		process_mode = Node.PROCESS_MODE_ALWAYS
+		get_viewport().gui_focus_changed.connect(_on_gui_focus_changed)
 		Console.add_command(
 			"dbg_gamepad_prompts", _toggle_gamepad_prompts, [], 0, "Toggle gamepad glyphs on keyboard/mouse"
 		)
@@ -95,9 +101,40 @@ func _input(event: InputEvent):
 	if gamepad != is_gamepad:
 		is_gamepad = gamepad
 		device_changed.emit(gamepad)
+	_rumble_menu_press(event)
 	# Web browsers require mouse capture to happen inside an input event callback
 	if event is InputEventMouseButton and event.pressed:
 		showhide_mouse_cursor()
+
+
+#region menu rumble
+func _can_rumble_menu() -> bool:
+	return is_gamepad and current_input_state not in [InputState.IN_GAME, InputState.DISABLED]
+
+
+func _rumble_menu_press(event: InputEvent):
+	if not _can_rumble_menu():
+		return
+	if event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel"):
+		Input.start_joy_vibration(0, MENU_PRESS_RUMBLE, MENU_PRESS_RUMBLE, MENU_PRESS_RUMBLE_SECS)
+	elif _tab_dir(event) != 0:
+		_rumble_menu_select()
+
+
+func _rumble_menu_select():
+	Input.start_joy_vibration(0, MENU_SELECT_RUMBLE, 0.0, MENU_SELECT_RUMBLE_SECS)
+
+
+func _on_gui_focus_changed(_control: Control):
+	# Menus also grab focus as they open, which would cut the stronger press rumble short.
+	var navigating := ["ui_up", "ui_down", "ui_left", "ui_right"].any(
+		func(action: String) -> bool: return Input.is_action_pressed(action)
+	)
+	if navigating and _can_rumble_menu():
+		_rumble_menu_select()
+
+
+#endregion
 
 
 ## Respawn tap vs hold vs double tap. Polled here rather than in _unhandled_input because the hold

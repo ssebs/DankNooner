@@ -71,6 +71,22 @@ const JUMP_LAND_IMPACT_MAX: float = 20.0
 const CRASH_TRAUMA: float = 1.0
 ## Rumble floor held while crashed, until respawn. Controller only — the screen doesn't shake.
 const CRASH_RUMBLE: float = 0.4
+## Light-motor rumble at top speed and full throttle. Controller only — the screen doesn't shake.
+const ENGINE_RUMBLE: float = 0.6
+## One-shot rumble kicks. Controller only — the screen doesn't shake.
+const SHIFT_RUMBLE: float = 0.45
+## Clutch-up kick at redline and full throttle; scales down with both.
+const CLUTCH_UP_RUMBLE: float = 0.9
+## Landing kick at JUMP_LAND_IMPACT_MAX.
+const LAND_RUMBLE: float = 1.0
+## Kick for setting a wheelie down gently; a slam scales up to LAND_RUMBLE.
+const WHEELIE_LAND_RUMBLE: float = 0.4
+## Kick for locking onto a grind rail.
+const GRIND_LAND_RUMBLE: float = 0.7
+## Rumble floor held while grinding.
+const GRIND_RUMBLE: float = 0.3
+## How fast a rumble kick fades (per second).
+const RUMBLE_KICK_DECAY: float = 4.0
 ## Trauma floor at a full-blown speed wobble (tank-slapper); scales up as the wobble nears highside.
 const WOBBLE_MAX_TRAUMA: float = 0.9
 ## Trauma floor held the whole time the bike is drifting.
@@ -146,6 +162,12 @@ var _accel_smooth: float = 0.0 # low-passed |accel| (units/s²) for accel/decel 
 var _prev_on_floor: bool = true
 var _fall_speed: float = 0.0 # peak-held downward speed while airborne, for the landing burst
 var _prev_crashed: bool = false
+var _air_velocity: Vector3 = Vector3.ZERO # last airborne velocity, for the landing rumble
+var _rumble_kick: float = 0.0
+var _prev_shift_cut: float = 0.0
+var _prev_clutch_dumping: bool = false
+var _prev_grinding: bool = false
+var _front_wheel_up: bool = false
 ## While set, switch_to_cam() makes this current instead of the rider's own cams.
 var _override_cam: Camera3D = null
 
@@ -521,11 +543,20 @@ func _update_juice_fx(delta: float):
 	var on_floor: bool = player_entity.movement_controller.is_on_floor
 	if not on_floor:
 		_fall_speed = maxf(_fall_speed, -player_entity.velocity.y)
+		_air_velocity = player_entity.velocity
 	elif not _prev_on_floor:
 		var land: float = clampf(
 			remap(_fall_speed, JUMP_LAND_IMPACT_MIN, JUMP_LAND_IMPACT_MAX, 0.0, 1.0), 0.0, 1.0
 		)
 		_trauma = minf(_trauma + JUMP_LAND_TRAUMA * land, 1.0)
+		# Speed into the surface too, so landing on an up-ramp thumps even while barely falling.
+		var impact: float = maxf(_fall_speed, -_air_velocity.dot(player_entity.get_floor_normal()))
+		var land_kick: float = clampf(
+			remap(impact, JUMP_LAND_IMPACT_MIN, JUMP_LAND_IMPACT_MAX, 0.0, LAND_RUMBLE),
+			0.0,
+			LAND_RUMBLE
+		)
+		_rumble_kick = maxf(_rumble_kick, land_kick)
 		_fall_speed = 0.0
 	_prev_on_floor = on_floor
 
@@ -602,9 +633,53 @@ func _update_juice_fx(delta: float):
 	var rumble: float = shake * SHAKE_VIBRATION_SCALE
 	if crashed:
 		rumble = maxf(rumble, CRASH_RUMBLE)
-	input_controller.add_vibration(rumble, rumble)
+	var engine_rumble: float = 0.0
+	if not crashed and not mc.is_reversing:
+		engine_rumble = ENGINE_RUMBLE * mc.speed_pct * input_controller.nfx_throttle
+	_update_rumble_kicks()
+	rumble = maxf(rumble, _rumble_kick)
+	if mc.is_grinding:
+		rumble = maxf(rumble, GRIND_RUMBLE)
+	input_controller.add_vibration(maxf(rumble, engine_rumble), rumble)
+	_rumble_kick = maxf(_rumble_kick - RUMBLE_KICK_DECAY * delta, 0.0)
 
 	_trauma = maxf(_trauma - TRAUMA_DECAY * delta, 0.0)
+
+
+## Kick the rumble on a gear change, clutch-up, rail lock-on or wheelie set-down.
+func _update_rumble_kicks():
+	var gc := player_entity.gearing_controller
+	# The shift cut only rises on a real shift; current_gear also changes on respawn.
+	if gc.shift_cut_timer > _prev_shift_cut:
+		_rumble_kick = maxf(_rumble_kick, SHIFT_RUMBLE)
+	_prev_shift_cut = gc.shift_cut_timer
+
+	var mc := player_entity.movement_controller
+	var dumping: bool = mc.is_clutch_dumping()
+	if dumping and not _prev_clutch_dumping:
+		var strength: float = gc.get_rpm_ratio() * input_controller.nfx_throttle
+		_rumble_kick = maxf(_rumble_kick, CLUTCH_UP_RUMBLE * strength)
+	_prev_clutch_dumping = dumping
+
+	if mc.is_grinding and not _prev_grinding:
+		_rumble_kick = maxf(_rumble_kick, GRIND_LAND_RUMBLE)
+	_prev_grinding = mc.is_grinding
+
+	# Keyed off pitch, not trick_ended: that fires late, and on mid-wheelie trick swaps.
+	if player_entity.is_crashed or not mc.is_on_floor:
+		_front_wheel_up = false
+	elif mc.pitch_angle > deg_to_rad(TrickController.WHEELIE_PITCH_THRESHOLD_DEG):
+		_front_wheel_up = true
+	elif _front_wheel_up and mc.pitch_angle <= deg_to_rad(TrickController.WHEELIE_EXIT_PITCH_DEG):
+		_front_wheel_up = false
+		var kick: float = remap(
+			rad_to_deg(_pitch_drop_rate),
+			WHEELIE_LAND_DROP_MIN_DEG,
+			WHEELIE_LAND_DROP_MAX_DEG,
+			WHEELIE_LAND_RUMBLE,
+			LAND_RUMBLE
+		)
+		_rumble_kick = maxf(_rumble_kick, clampf(kick, WHEELIE_LAND_RUMBLE, LAND_RUMBLE))
 
 
 ## Full-screen boost tint overlay, created locally so remote players don't pay for it.
