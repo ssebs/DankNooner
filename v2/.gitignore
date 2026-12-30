@@ -26,3 +26,6 @@ tmp/*
 !/dist/demo/*/.stub
 !/dist/demo/windows/*.dll
 !/dist/demo/linux/*.so
+
+# Leftover GDExtension DLL copies from Godot on Windows
+~*.dll~RF*.TMP
