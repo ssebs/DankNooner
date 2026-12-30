@@ -8,6 +8,9 @@ class_name TrafficNetworkData extends Resource
 @export var junctions: Array[TrafficJunctionData] = []
 ## TrafficNetworkBaker.source_hash() at bake time; a mismatch means the bake is stale.
 @export var source_hash: int
+## MapBaker's drawing of the level for the minimap, and the world (x, z) of its top left.
+@export var map_texture: Texture2D
+@export var map_origin: Vector2
 
 # Runtime sampling only, built on first use and never saved
 var _curves: Array[Curve3D] = []

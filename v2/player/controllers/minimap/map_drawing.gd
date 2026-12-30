@@ -1,39 +1,32 @@
-## The minimap's simplified map: traffic roads and building footprints, drawn once in world metres
-## (x, z) and only moved after that. Replaces the camera render on levels with a baked TrafficNetwork.
-class_name MapDrawing extends ColorRect
+## The minimap's simplified map: MapBaker's texture of the level, placed in world metres (x, z).
+## Replaces the camera render on levels with a baked TrafficNetwork.
+class_name MapDrawing extends Control
 
-const COLOR_ROAD := UtilsConstants.UI_BLUE_DIM
-const COLOR_BUILDING := UtilsConstants.UI_TRACK
-# A bit over a lane, so neighbouring lanes merge into one road
-const LANE_DRAW_WIDTH := 6.0
-# Render layer 2, see Architecture.md "Minimap layer"
-const MINIMAP_LAYER := 2
-# Lower is kerbs, ramps and floors; wider is terrain or an event arena
-const BUILDING_MIN_HEIGHT := 3.0
-const BUILDING_MAX_WIDTH := 150.0
+# Metres the texture's edge texels are stretched past it, so the sea or land carries on
+const OVERSCAN := 2000.0
 
 @onready var _world: Node2D = %World
-
-var _road_lines := PackedVector2Array()
-var _building_corners := PackedVector2Array()
+@onready var _ground: Sprite2D = %Ground
 
 
 func _ready():
-	color = UtilsConstants.UI_GLASS
-	_world.draw.connect(_draw_world)
+	var ground_material: ShaderMaterial = _ground.material
+	ground_material.set_shader_parameter("water_color", UtilsConstants.MAP_WATER)
+	ground_material.set_shader_parameter("land_color", UtilsConstants.MAP_LAND)
+	ground_material.set_shader_parameter("building_color", UtilsConstants.MAP_BUILDING)
+	ground_material.set_shader_parameter("road_color", UtilsConstants.UI_GLASS)
+	ground_material.set_shader_parameter("edge_color", UtilsConstants.UI_BLUE)
 
 
-func build(level: LevelDefinition, network: TrafficNetworkData) -> void:
-	_road_lines.clear()
-	for lane in network.lanes:
-		for i in range(1, lane.points.size()):
-			_road_lines.append(to_map(lane.points[i - 1]))
-			_road_lines.append(to_map(lane.points[i]))
-	_building_corners.clear()
-	for mesh: MeshInstance3D in level.find_children("*", "MeshInstance3D", true, false):
-		if mesh.layers & MINIMAP_LAYER and mesh.is_visible_in_tree() and mesh.mesh != null:
-			_add_building(mesh)
-	_world.queue_redraw()
+func build(network: TrafficNetworkData) -> void:
+	var size_metres := network.map_texture.get_size() * MapBaker.CELL
+	_ground.texture = network.map_texture
+	_ground.scale = Vector2.ONE * MapBaker.CELL
+	_ground.position = network.map_origin - Vector2.ONE * OVERSCAN
+	_ground.region_rect = Rect2(Vector2.ZERO, size_metres).grow(OVERSCAN)
+	_ground.region_rect.position /= MapBaker.CELL
+	_ground.region_rect.size /= MapBaker.CELL
+	_ground.material.set_shader_parameter("size_metres", size_metres)
 
 
 ## Line the drawing up with where `camera` would have rendered it.
@@ -48,28 +41,3 @@ func follow(camera: Camera3D) -> void:
 
 static func to_map(pos: Vector3) -> Vector2:
 	return Vector2(pos.x, pos.z)
-
-
-func _add_building(mesh: MeshInstance3D) -> void:
-	var box := mesh.get_aabb()
-	var xform := mesh.global_transform
-	var size := box.size * xform.basis.get_scale()
-	# Tilted boxes are ramps
-	var upright := xform.basis.y.normalized().dot(Vector3.UP) > 0.98
-	if !upright or size.y < BUILDING_MIN_HEIGHT or maxf(size.x, size.z) > BUILDING_MAX_WIDTH:
-		return
-	for corner in [Vector3.ZERO, Vector3.RIGHT, Vector3(1, 0, 1), Vector3.BACK]:
-		_building_corners.append(to_map(xform * (box.position + box.size * corner)))
-
-
-# One canvas command each, so a whole city is two draws
-func _draw_world() -> void:
-	if !_building_corners.is_empty():
-		var indices := PackedInt32Array()
-		for i in range(0, _building_corners.size(), 4):
-			indices.append_array([i, i + 1, i + 2, i, i + 2, i + 3])
-		RenderingServer.canvas_item_add_triangle_array(
-			_world.get_canvas_item(), indices, _building_corners, [COLOR_BUILDING]
-		)
-	if !_road_lines.is_empty():
-		_world.draw_multiline(_road_lines, COLOR_ROAD, LANE_DRAW_WIDTH)

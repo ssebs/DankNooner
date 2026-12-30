@@ -26,7 +26,9 @@ click on the full map
 | --- | --- |
 | `levels/components/traffic/traffic_router.gd` | The graph, the search, smoothing |
 | `player/controllers/minimap/gps_route.gd` | The waypoint, the line, arriving and rerouting |
-| `player/controllers/minimap/map_drawing.gd` | Roads and building footprints |
+| `levels/components/traffic/map_baker.gd` | Bakes the map texture in the editor |
+| `player/controllers/minimap/map_drawing.gd` | Shows that texture under the route |
+| `player/controllers/minimap/map_ground.gdshader` | Map colors and the road glow |
 | `player/controllers/minimap/minimap.gd` | Input, markers, choosing drawn map or camera |
 
 Waypoints are free roam only: events bring their own checkpoints, so starting one clears it.
@@ -84,10 +86,24 @@ A* goes from lane to lane, so both ends have to become lanes first.
 
 ## The drawn map
 
-On levels with a baked `TrafficNetwork`, `MapDrawing` replaces the minimap's camera render. It draws
-every lane, plus the footprint of each tall, upright mesh on render layer 2, once in world metres. After
-that only its transform changes. The camera stays, not rendering, because blips, clicks and the drawing
-all use it to convert between world and map positions.
+On levels with a baked `TrafficNetwork`, `MapDrawing` replaces the minimap's camera render with one
+texture on a `Sprite2D`. The `TrafficNetwork`'s **Bake** button saves it as `<level>_map.res` next to the
+lanes, so nothing is worked out at load. Press Bake again after changing terrain, roads or buildings: the
+stale-bake warning only watches the traffic nodes.
+
+`MapBaker` casts a ray down for each texel, and what it hits decides the channel:
+
+- **Road (blue):** the `road` layer, plus every traffic lane, as not all asphalt is on that layer.
+- **Land (red):** any other collider.
+- **Water (none):** no hit, or a hit below a water mesh. Water is any wide mesh on render layer 2 with no
+  collision.
+- **Buildings (green):** the footprint of each tall, upright mesh on render layer 2. Event props are left out.
+
+The shader colors the channels (`MAP_*` in `UtilsConstants`). Only roads glow, and only outwards, so the
+neon keeps dark space around it.
+
+The minimap's camera stays, not rendering, because blips, clicks and the drawing all use it to convert
+between world and map positions.
 
 Levels without a network keep the camera render and have no GPS.
 
@@ -102,11 +118,14 @@ Levels without a network keep the camera render and have no GPS.
 | `click_slop` | `Minimap` | Mouse travel that turns a click into a pan |
 | `SMOOTH_SAMPLES` | `TrafficRouter` | Higher is smoother, but cuts corners more |
 | `SAME_ROAD` | `TrafficRouter` | How far apart two directions can be and still count as one road |
-| `BUILDING_MIN_HEIGHT`, `BUILDING_MAX_WIDTH` | `MapDrawing` | Which meshes count as buildings |
+| `line_radius`, `glow_radius`, `glow_strength` | `map_ground.gdshader` | Width of the road edge, reach and brightness of its glow |
+| `CELL` | `MapBaker` | Metres per texel. Smaller is sharper, but bakes slower |
+| `LANE_RADIUS` | `MapBaker` | How wide each lane is drawn |
+| `BUILDING_MIN_HEIGHT`, `BUILDING_MIN_WIDTH`, `BUILDING_MAX_WIDTH` | `MapBaker` | Which meshes count as buildings |
 
 ## Limits
 
-- Only roads with traffic are routed or drawn. Water, terrain and other roads aren't on the map.
+- Only roads with traffic are routed. Other roads are only drawn.
 - Routes obey traffic direction and only U-turn at dead ends, so a missed turn can go round the block.
 - A waypoint just behind the rider can have no legal route. The marker stays, with no line.
 - The search runs on the main thread, so setting a waypoint or rerouting can cost a frame.

@@ -99,13 +99,22 @@ func _gather():
 		return
 
 	nfx_throttle = Input.get_action_strength("throttle_pct")
-	# Boost drives you forward even off the gas — force full throttle while boosting.
-	if player_entity.boost_controller.is_boosting:
-		nfx_throttle = 1.0
 	nfx_front_brake = Input.get_action_strength("brake_front_pct")
 	nfx_rear_brake = Input.get_action_strength("brake_rear")
 	nfx_steer = Input.get_action_strength("steer_right") - Input.get_action_strength("steer_left")
 	nfx_lean = Input.get_action_strength("lean_forward") - Input.get_action_strength("lean_back")
+	# On a pad, the full map pans with the sticks and zooms with the triggers.
+	if (
+		is_gamepad
+		and _input_state_manager.current_input_state == InputStateManager.InputState.IN_MAP
+	):
+		nfx_throttle = 0.0
+		nfx_front_brake = 0.0
+		nfx_steer = 0.0
+		nfx_lean = 0.0
+	# Boost drives you forward even off the gas — force full throttle while boosting.
+	if player_entity.boost_controller.is_boosting:
+		nfx_throttle = 1.0
 	nfx_trick_held = Input.is_action_pressed("trick")
 	nfx_clutch_held = Input.is_action_pressed("clutch")
 	nfx_boost_held = Input.is_action_pressed("boost")

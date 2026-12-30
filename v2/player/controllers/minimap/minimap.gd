@@ -26,6 +26,8 @@ class_name Minimap extends PanelContainer
 @export var full_zoom_max: float = 1500.0
 ## Gamepad pan rate, as a fraction of the current view height per second (scales with zoom).
 @export var map_pan_rate: float = 0.6
+## Gamepad zoom rate at full trigger; higher is faster.
+@export var map_zoom_rate: float = 1.2
 ## icon_size on the full map (and its legend).
 @export var full_icon_size: float = 40.0
 ## Mouse travel in pixels that makes a left click a pan instead of a waypoint.
@@ -71,6 +73,13 @@ const LEGEND := {
 @onready var _legend_rows: VBoxContainer = %LegendRows
 @onready var _map_drawing: MapDrawing = %MapDrawing
 @onready var _gps_route: GpsRoute = %GpsRoute
+@onready var _control_hints: Control = %ControlHints
+@onready var _pan_icons: Control = %PanIcons
+@onready var _pan_label: Label = %PanLabel
+@onready var _zoom_in_prompt: InputPrompt = %ZoomInPrompt
+@onready var _zoom_out_prompt: InputPrompt = %ZoomOutPrompt
+@onready var _zoom_label: Label = %ZoomLabel
+@onready var _close_prompt: InputPrompt = %ClosePrompt
 @onready var _waypoint_hint: Control = %WaypointHint
 @onready var _waypoint_prompt: InputPrompt = %WaypointPrompt
 @onready var _waypoint_label: Label = %WaypointLabel
@@ -93,6 +102,8 @@ var _expanded: bool = false
 var _pan_center: Vector3
 ## Mouse travel since the left button went down on the full map.
 var _drag_px: float = 0.0
+## The throttle is usually held as the map opens; the triggers only zoom once let go.
+var _zoom_armed: bool = false
 ## The level the map was last built for.
 var _level_id: int = 0
 ## Layout snapshot restored on collapse (the minimap lives at a fixed corner offset).
@@ -109,6 +120,7 @@ func _ready():
 	set_process(false)
 	if !Engine.is_editor_hint():
 		_legend.visible = false
+		_control_hints.visible = false
 		_build_legend()
 
 
@@ -127,7 +139,6 @@ func _build_legend() -> void:
 		row.add_child(swatch)
 		row.add_child(label)
 		_legend_rows.add_child(row)
-	_legend_rows.move_child(_waypoint_hint, -1)
 
 
 ## Turn the minimap on for the local player. Called from RidingHUDState.show_ui,
@@ -152,7 +163,7 @@ func _setup_level(level: LevelDefinition) -> void:
 	_gps_route.setup(network)
 	_map_drawing.visible = network != null
 	if network != null:
-		_map_drawing.build(level, network)
+		_map_drawing.build(network)
 
 
 ## Stop following. Called from RidingHUDState.hide_ui — the local player is freed when
@@ -175,7 +186,9 @@ func set_expanded(on: bool) -> void:
 		return
 	_expanded = on
 	_legend.visible = on
+	_control_hints.visible = on
 	if on:
+		_zoom_armed = false
 		_pan_center = _local_player.global_position
 		_camera.size = clampf(full_zoom, full_zoom_min, full_zoom_max)
 		_saved_anchors = [anchor_left, anchor_top, anchor_right, anchor_bottom]
@@ -223,9 +236,13 @@ func _unhandled_input(event: InputEvent) -> void:
 			_toggle_waypoint(_dot_overlay.get_local_mouse_position())
 	elif event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
-			_camera.size = clampf(_camera.size * 0.9, full_zoom_min, full_zoom_max)
+			_zoom_full_map(0.9)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			_camera.size = clampf(_camera.size * 1.1, full_zoom_min, full_zoom_max)
+			_zoom_full_map(1.1)
+
+
+func _zoom_full_map(factor: float) -> void:
+	_camera.size = clampf(_camera.size * factor, full_zoom_min, full_zoom_max)
 
 
 ## Set the waypoint at a spot on the full map, or clear it when that's where it already is.
@@ -249,11 +266,18 @@ func _is_free_roam() -> bool:
 	return _local_player.gamemode_manager.current_game_mode == GameModeType.Kind.FREE_ROAM
 
 
-func _update_waypoint_hint() -> void:
+func _update_control_hints() -> void:
 	_waypoint_hint.visible = _can_set_waypoint()
 	var gamepad := _local_player.input_controller.is_gamepad or DebugUtils.gamepad_prompts
-	_waypoint_prompt.refresh(gamepad)
-	_waypoint_prompt.visible = gamepad
+	# The mouse drags, scrolls and clicks, so its labels say so instead of showing a key.
+	for prompt: InputPrompt in [_zoom_in_prompt, _zoom_out_prompt, _waypoint_prompt]:
+		prompt.refresh(gamepad)
+		prompt.visible = prompt.visible and gamepad
+		prompt.set_held(Input.is_action_pressed(prompt.action))
+	_close_prompt.refresh(gamepad)
+	_pan_icons.visible = gamepad
+	_pan_label.text = tr("MAP_PAN" if gamepad else "MAP_PAN_DRAG")
+	_zoom_label.text = tr("MAP_ZOOM" if gamepad else "MAP_ZOOM_SCROLL")
 	_waypoint_label.text = tr("MAP_WAYPOINT_SET" if gamepad else "MAP_WAYPOINT_CLICK")
 
 
@@ -268,7 +292,7 @@ func _process(delta: float):
 
 	if _expanded:
 		_update_full_map_camera(delta)
-		_update_waypoint_hint()
+		_update_control_hints()
 	else:
 		_update_follow_camera()
 	_map_drawing.follow(_camera)
@@ -287,11 +311,22 @@ func _update_follow_camera() -> void:
 
 
 ## North-up free-pan: look straight down at the pan target, world -Z as screen-up.
-## Gamepad pans via the camera stick (reused); mouse drag/scroll is in _unhandled_input.
+## Gamepad pans via either stick and zooms via gas / front brake (reused); mouse drag/scroll is in _unhandled_input.
 func _update_full_map_camera(delta: float) -> void:
 	var stick := Vector2(
 		Input.get_axis("cam_left", "cam_right"), Input.get_axis("cam_up", "cam_down")
 	)
+	# Gamepad only: the keyboard keeps riding the bike (see InputController._gather).
+	if _local_player.input_controller.is_gamepad:
+		var trigger := Input.get_axis("throttle_pct", "brake_front_pct")
+		if _zoom_armed:
+			_zoom_full_map(exp(trigger * map_zoom_rate * delta))
+		elif is_zero_approx(trigger):
+			_zoom_armed = true
+		stick += Vector2(
+			Input.get_axis("steer_left", "steer_right"), Input.get_axis("lean_forward", "lean_back")
+		)
+		stick = stick.limit_length(1.0)
 	_pan_center += Vector3(stick.x, 0.0, stick.y) * map_pan_rate * _camera.size * delta
 	var target := Vector3(_pan_center.x, 0.0, _pan_center.z)
 	_camera.look_at_from_position(target + Vector3.UP * height, target, Vector3.FORWARD)
