@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.12 - 2026-12-29
+
+- improve haptic feedback #638
+
 ## v0.1.10 - 2026-12-29
 
 - del addons unused
