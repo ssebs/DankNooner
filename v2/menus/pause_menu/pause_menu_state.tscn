@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://d0jwfmklbjcoo"]
 
 [ext_resource type="Script" uid="uid://b1lxeaxjibabl" path="res://menus/pause_menu/pause_menu_state.gd" id="1_fhu3k"]
-[ext_resource type="Theme" path="res://resources/themes/DankNoonerNeon.tres" id="2_wn568"]
-[ext_resource type="PackedScene" path="res://menus/lobby_menu/level_select_row.tscn" id="3_lspanel"]
-[ext_resource type="PackedScene" path="res://menus/lobby_menu/lobby_panel.tscn" id="4_lpanel"]
-[ext_resource type="Texture2D" path="res://resources/img/Icons/previous.png" id="5_prev"]
-[ext_resource type="Texture2D" path="res://resources/img/Icons/pause.png" id="6_pause"]
-[ext_resource type="Texture2D" path="res://resources/img/Icons/next.png" id="7_next"]
-[ext_resource type="PackedScene" path="res://menus/main_menu/components/profile_card.tscn" id="8_card"]
+[ext_resource type="Theme" uid="uid://duh1pqh4rllqu" path="res://resources/themes/DankNoonerNeon.tres" id="2_wn568"]
+[ext_resource type="PackedScene" uid="uid://b8qm6uh33qhbn" path="res://menus/lobby_menu/level_select_row.tscn" id="3_lspanel"]
+[ext_resource type="PackedScene" uid="uid://bk8ewpv7xoba5" path="res://menus/lobby_menu/lobby_panel.tscn" id="4_lpanel"]
+[ext_resource type="Texture2D" uid="uid://dey131xv6x1je" path="res://resources/img/Icons/previous.png" id="5_prev"]
+[ext_resource type="Texture2D" uid="uid://b5e2ihjym0ety" path="res://resources/img/Icons/pause.png" id="6_pause"]
+[ext_resource type="Texture2D" uid="uid://r3rvkx6ljb5t" path="res://resources/img/Icons/next.png" id="7_next"]
+[ext_resource type="PackedScene" uid="uid://mjl0svvm0s2" path="res://menus/main_menu/components/profile_card.tscn" id="8_card"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_divider"]
 color = Color(0.149, 0.389, 0.577, 1)
@@ -47,7 +47,7 @@ ratio = 1.778
 layout_mode = 2
 theme = ExtResource("2_wn568")
 
-[node name="Root" type="VBoxContainer" parent="UI/AspectContainer/MarginContainer"]
+[node name="Root" type="VBoxContainer" parent="UI/AspectContainer/MarginContainer" unique_id=2013284273]
 layout_mode = 2
 
 [node name="TitleLabel" type="Label" parent="UI/AspectContainer/MarginContainer/Root" unique_id=956935648]
@@ -57,7 +57,7 @@ size_flags_vertical = 0
 theme_type_variation = &"TitleLabel"
 text = "PAUSE_LABEL"
 
-[node name="Body" type="MarginContainer" parent="UI/AspectContainer/MarginContainer/Root"]
+[node name="Body" type="MarginContainer" parent="UI/AspectContainer/MarginContainer/Root" unique_id=635861247]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/margin_left = 0
@@ -91,8 +91,8 @@ text = "CANCEL_EVENT_LABEL"
 
 [node name="HSeparator" type="HSeparator" parent="UI/AspectContainer/MarginContainer/Root/Body/VBoxContainer" unique_id=35406676]
 layout_mode = 2
-theme_override_constants/separation = 16
 theme_type_variation = &"SpacerSeparator"
+theme_override_constants/separation = 16
 
 [node name="SettingsBtn" type="Button" parent="UI/AspectContainer/MarginContainer/Root/Body/VBoxContainer" unique_id=1875851933]
 unique_name_in_owner = true
@@ -123,22 +123,22 @@ theme_override_constants/separation = 4
 layout_mode = 2
 theme_type_variation = &"TableHeaderLabel"
 theme_override_font_sizes/font_size = 18
-horizontal_alignment = 1
 text = "NOW_PLAYING_LABEL"
+horizontal_alignment = 1
 
 [node name="NowPlayingTitle" type="Label" parent="UI/AspectContainer/MarginContainer/Root/Body/MusicPanel" unique_id=1846203603]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 2
 mouse_filter = 1
-auto_translate_mode = 2
 horizontal_alignment = 1
 text_overrun_behavior = 3
 
 [node name="NowPlayingArtist" type="Label" parent="UI/AspectContainer/MarginContainer/Root/Body/MusicPanel" unique_id=1846203604]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 2
 mouse_filter = 1
-auto_translate_mode = 2
 theme_override_font_sizes/font_size = 18
 horizontal_alignment = 1
 text_overrun_behavior = 3
@@ -153,42 +153,42 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(64, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
+icon = ExtResource("5_prev")
 icon_alignment = 1
 expand_icon = true
-icon = ExtResource("5_prev")
 
 [node name="PlayPauseBtn" type="Button" parent="UI/AspectContainer/MarginContainer/Root/Body/MusicPanel/MusicControls" unique_id=1846203608]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(64, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
+icon = ExtResource("6_pause")
 icon_alignment = 1
 expand_icon = true
-icon = ExtResource("6_pause")
 
 [node name="SkipSongBtn" type="Button" parent="UI/AspectContainer/MarginContainer/Root/Body/MusicPanel/MusicControls" unique_id=1846203605]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(64, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
+icon = ExtResource("7_next")
 icon_alignment = 1
 expand_icon = true
-icon = ExtResource("7_next")
 
-[node name="Card" type="PanelContainer" parent="UI/AspectContainer/MarginContainer/Root/Body"]
+[node name="Card" type="PanelContainer" parent="UI/AspectContainer/MarginContainer/Root/Body" unique_id=2130861288]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme_type_variation = &"MenuPanel"
 
-[node name="CardMargin" type="MarginContainer" parent="UI/AspectContainer/MarginContainer/Root/Body/Card"]
+[node name="CardMargin" type="MarginContainer" parent="UI/AspectContainer/MarginContainer/Root/Body/Card" unique_id=1063671931]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 0
 
-[node name="CardContent" type="VBoxContainer" parent="UI/AspectContainer/MarginContainer/Root/Body/Card/CardMargin"]
+[node name="CardContent" type="VBoxContainer" parent="UI/AspectContainer/MarginContainer/Root/Body/Card/CardMargin" unique_id=364954644]
 custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 theme_override_constants/separation = 24
@@ -200,7 +200,7 @@ visible = false
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="CardDivider" type="HSeparator" parent="UI/AspectContainer/MarginContainer/Root/Body/Card/CardMargin/CardContent"]
+[node name="CardDivider" type="HSeparator" parent="UI/AspectContainer/MarginContainer/Root/Body/Card/CardMargin/CardContent" unique_id=569908652]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxLine_divider")
@@ -210,7 +210,7 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 
-[node name="ProfileMargin" type="MarginContainer" parent="UI/AspectContainer"]
+[node name="ProfileMargin" type="MarginContainer" parent="UI/AspectContainer" unique_id=1564994938]
 layout_mode = 2
 mouse_filter = 2
 theme = ExtResource("2_wn568")
@@ -219,13 +219,13 @@ theme_override_constants/margin_top = 48
 theme_override_constants/margin_right = 48
 theme_override_constants/margin_bottom = 48
 
-[node name="ProfileCard" parent="UI/AspectContainer/ProfileMargin" instance=ExtResource("8_card")]
+[node name="ProfileCard" parent="UI/AspectContainer/ProfileMargin" unique_id=830420347 instance=ExtResource("8_card")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
 
-[node name="ConfirmBox" type="PanelContainer" parent="UI"]
+[node name="ConfirmBox" type="PanelContainer" parent="UI" unique_id=252259377]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(480, 0)
@@ -240,44 +240,44 @@ grow_vertical = 2
 theme = ExtResource("2_wn568")
 theme_type_variation = &"MenuPanel"
 
-[node name="Inset" type="PanelContainer" parent="UI/ConfirmBox"]
+[node name="Inset" type="PanelContainer" parent="UI/ConfirmBox" unique_id=1847034192]
 layout_mode = 2
 theme_type_variation = &"InsetPanel"
 
-[node name="VBox" type="VBoxContainer" parent="UI/ConfirmBox/Inset"]
+[node name="VBox" type="VBoxContainer" parent="UI/ConfirmBox/Inset" unique_id=1290389384]
 layout_mode = 2
 
-[node name="ConfirmLabel" type="Label" parent="UI/ConfirmBox/Inset/VBox"]
+[node name="ConfirmLabel" type="Label" parent="UI/ConfirmBox/Inset/VBox" unique_id=1533814210]
 unique_name_in_owner = true
 layout_mode = 2
 text = "INVITE_LEAVE_CONFIRM"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Buttons" type="HBoxContainer" parent="UI/ConfirmBox/Inset/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="UI/ConfirmBox/Inset/VBox" unique_id=372575938]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="ConfirmNoBtn" type="Button" parent="UI/ConfirmBox/Inset/VBox/Buttons"]
+[node name="ConfirmNoBtn" type="Button" parent="UI/ConfirmBox/Inset/VBox/Buttons" unique_id=1001548580]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../ConfirmYesBtn")
 focus_neighbor_bottom = NodePath(".")
 focus_next = NodePath("../ConfirmYesBtn")
 focus_previous = NodePath("../ConfirmYesBtn")
-size_flags_horizontal = 3
 text = "CANCEL_LABEL"
 
-[node name="ConfirmYesBtn" type="Button" parent="UI/ConfirmBox/Inset/VBox/Buttons"]
+[node name="ConfirmYesBtn" type="Button" parent="UI/ConfirmBox/Inset/VBox/Buttons" unique_id=1035553947]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 focus_neighbor_left = NodePath("../ConfirmNoBtn")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
 focus_next = NodePath("../ConfirmNoBtn")
 focus_previous = NodePath("../ConfirmNoBtn")
-size_flags_horizontal = 3
 text = "JOIN_LABEL"

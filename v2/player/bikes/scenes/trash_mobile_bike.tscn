@@ -49,8 +49,8 @@ wheel_rot_axis = Vector3(0, 0, 1)
 taillight_slot = SubResource("Resource_tail")
 taillight_mesh = NodePath("TailLight")
 
-[node name="Motorcycle_mesh" parent="." index="0" unique_id=1219939975]
+[node name="Motorcycle_mesh" parent="." index="0" unique_id=805811899]
 surface_material_override/7 = SubResource("StandardMaterial3D_74ngn")
 
-[node name="TailLight" parent="." index="1" unique_id=1698417868]
+[node name="TailLight" parent="." index="1" unique_id=1456363002]
 surface_material_override/0 = SubResource("StandardMaterial3D_pdxwf")

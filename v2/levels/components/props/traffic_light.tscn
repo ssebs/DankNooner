@@ -11,12 +11,12 @@ radius = 0.15
 [node name="TrafficLight" type="Node3D" unique_id=968735672]
 script = ExtResource("1_qv33m")
 
-[node name="Model" type="Node3D" parent="."]
+[node name="Model" type="Node3D" parent="." unique_id=814353400]
 transform = Transform3D(-2, 0, 0, 0, 2, 0, 0, 0, -2, 0, 0, 0)
 
-[node name="TrafficLightMesh" parent="Model" instance=ExtResource("2_model")]
+[node name="TrafficLightMesh" parent="Model" unique_id=1303875059 instance=ExtResource("2_model")]
 
-[node name="TrafficLight_2" parent="Model/TrafficLightMesh/RootNode" index="0"]
+[node name="TrafficLight_2" parent="Model/TrafficLightMesh/RootNode" parent_id_path=PackedInt32Array(1303875059, 1641999016) index="0" unique_id=351617666]
 layers = 4
 
 [node name="RedLamp" parent="Model" unique_id=2014046368 instance=ExtResource("3_lamp")]
@@ -33,10 +33,10 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -3.764, 3.502, 0.1)
 color = Color(0, 1, 0.3, 1)
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Model"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Model" unique_id=42665585]
 collision_layer = 3
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Model/StaticBody3D" unique_id=213910498]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
 shape = SubResource("CylinderShape3D_pole")
 

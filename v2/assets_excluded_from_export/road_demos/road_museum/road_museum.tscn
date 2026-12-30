@@ -1,11 +1,11 @@
-[gd_scene load_steps=36 format=3 uid="uid://dtdqpwngpuys0"]
+[gd_scene format=3 uid="uid://dtdqpwngpuys0"]
 
-[ext_resource type="Theme" uid="uid://bos557pj10dx8" path="res://road_demos/demo_resources/demo_ui.theme" id="1_5ogp4"]
-[ext_resource type="Script" uid="uid://dpsv46yr2doiw" path="res://road_demos/road_museum/sidescroll_camera.gd" id="1_510rr"]
-[ext_resource type="PackedScene" uid="uid://de542wwer561r" path="res://road_demos/demo_resources/demo_ui_common.tscn" id="1_q0j0e"]
+[ext_resource type="Theme" uid="uid://bos557pj10dx8" path="res://assets_excluded_from_export/road_demos/demo_resources/demo_ui.theme" id="1_5ogp4"]
+[ext_resource type="Script" uid="uid://dpsv46yr2doiw" path="res://assets_excluded_from_export/road_demos/road_museum/sidescroll_camera.gd" id="1_510rr"]
+[ext_resource type="PackedScene" uid="uid://de542wwer561r" path="res://assets_excluded_from_export/road_demos/demo_resources/demo_ui_common.tscn" id="1_q0j0e"]
 [ext_resource type="Script" uid="uid://bxp3i4cnonh8y" path="res://addons/road-generator/nodes/road_manager.gd" id="1_xlvno"]
 [ext_resource type="Script" uid="uid://cph7euje06kel" path="res://addons/road-generator/nodes/road_container.gd" id="2_pgtsv"]
-[ext_resource type="PackedScene" uid="uid://bo55v7mk1vavq" path="res://road_demos/demo_resources/actors/RoadActor.tscn" id="4_5p3l5"]
+[ext_resource type="PackedScene" uid="uid://bo55v7mk1vavq" path="res://assets_excluded_from_export/road_demos/demo_resources/actors/RoadActor.tscn" id="4_5p3l5"]
 [ext_resource type="PackedScene" uid="uid://d23s6bfnq6fex" path="res://addons/road-generator/custom_containers/4way_1x1.tscn" id="4_nf15d"]
 [ext_resource type="Script" uid="uid://difs1qg4mpcpw" path="res://addons/road-generator/nodes/road_point.gd" id="4_tgwwo"]
 [ext_resource type="PackedScene" uid="uid://dfggtpn3gyrn0" path="res://addons/road-generator/custom_containers/3way_2x2.tscn" id="6_uc067"]
@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://btf4eewwb5v7s" path="res://addons/road-generator/custom_containers/splitter_2x2.tscn" id="10_rstb4"]
 [ext_resource type="Script" uid="uid://cob3ih0wpthwf" path="res://addons/road-generator/procgen/intersection_ngon.gd" id="11_hm2jj"]
 [ext_resource type="PackedScene" uid="uid://dl2ggbjespgv8" path="res://addons/road-generator/custom_containers/3way_1x1.tscn" id="11_v3hdo"]
-[ext_resource type="PackedScene" uid="uid://dya4uwn8d2iq6" path="res://road_demos/demo_resources/decorations/edge_barrier.tscn" id="17_7n47g"]
+[ext_resource type="PackedScene" uid="uid://dya4uwn8d2iq6" path="res://assets_excluded_from_export/road_demos/demo_resources/decorations/edge_barrier.tscn" id="17_7n47g"]
 [ext_resource type="PackedScene" uid="uid://dmglq5wa4siq7" path="res://addons/road-generator/custom_containers/splitter_1x1.tscn" id="17_hlnm3"]
 [ext_resource type="PackedScene" uid="uid://dfb13xval0xba" path="res://addons/road-generator/custom_containers/roundabout_1x1.tscn" id="18_qa14c"]
 [ext_resource type="PackedScene" uid="uid://52xlweaf1pst" path="res://addons/road-generator/custom_containers/roundabout_2x2.tscn" id="19_i0f1k"]
@@ -43,9 +43,9 @@ glow_enabled = true
 [sub_resource type="Resource" id="Resource_ansse"]
 script = ExtResource("11_hm2jj")
 
-[sub_resource type="Curve3D" id="Curve3D_v3hdo"]
+[sub_resource type="Curve3D" id="Curve3D_ytvsq"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 16.0769, -6.2, 0, 0, 0, 0, -4.91692, -34.8453, 0, 24.4224, -5.62221, 0, 42.5478),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 16.076883, -6.2000012, 0, 0, 0, 0, -4.916916, -34.845337, 0, 24.422424, -5.622212, 0, 42.54782),
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
@@ -53,44 +53,44 @@ point_count = 2
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stsme"]
 albedo_color = Color(0.137725, 0.260995, 0.142001, 1)
 
-[sub_resource type="Curve3D" id="Curve3D_hlnm3"]
+[sub_resource type="Curve3D" id="Curve3D_6g8yh"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 15.8571, 10.2, 0, 0, 0, 0, -5.13669, -34.8453, 0, 24.4224, 10.7778, 0, 42.5478),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 15.857108, 10.200003, 0, 0, 0, 0, -5.1366944, -34.845337, 0, 24.422424, 10.777792, 0, 42.54782),
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
 
-[sub_resource type="Curve3D" id="Curve3D_qa14c"]
+[sub_resource type="Curve3D" id="Curve3D_sdusi"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 15.9938, 0, 0, 0, 0, 0, -5, -34.8453, 0, 24.4224, 0.577789, 0, 42.5478),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 15.993797, 0, 0, 0, 0, 0, -5.0000033, -34.845337, 0, 24.422424, 0.5777893, 0, 42.54782),
 "tilts": PackedFloat32Array(0, 0)
 }
 point_count = 2
 
-[sub_resource type="Curve3D" id="Curve3D_i0f1k"]
+[sub_resource type="Curve3D" id="Curve3D_rtyvi"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 4.12268e-06, 4.12268e-06, 34.5836, -8.2, 5.37634e-06, -9.77516e-07, 24.4836, -17.3803, 11.2304, 19.3418, -21.9194, 79.8571, -54.997, 12.1602, 56.0724),
-"tilts": PackedFloat32Array(6.97654e-07, -0.206548)
+"points": PackedVector3Array(0, 0, 0, 4.122685e-06, 4.122685e-06, 34.58359, -8.200005, 5.376339e-06, -9.775162e-07, 24.483639, -17.380318, 11.23042, 19.341797, -21.919413, 79.857056, -54.996956, 12.16022, 56.072395),
+"tilts": PackedFloat32Array(6.976544e-07, -0.20654753)
 }
 point_count = 2
 
-[sub_resource type="Curve3D" id="Curve3D_6uvfy"]
+[sub_resource type="Curve3D" id="Curve3D_kpjpt"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 4.78411e-06, 4.78411e-06, 40.132, 8.2, -5.37634e-06, 9.77516e-07, 35.916, -25.4959, 16.4743, 19.3418, -21.9194, 79.8571, -59.6819, 15.486, 71.4331),
-"tilts": PackedFloat32Array(6.97654e-07, -0.161082)
+"points": PackedVector3Array(0, 0, 0, 4.7841086e-06, 4.7841086e-06, 40.132015, 8.200005, -5.376339e-06, 9.775162e-07, 35.915993, -25.49586, 16.474337, 19.341797, -21.919413, 79.857056, -59.68191, 15.485957, 71.43308),
+"tilts": PackedFloat32Array(6.976544e-07, -0.16108242)
 }
 point_count = 2
 
-[sub_resource type="Curve3D" id="Curve3D_q5lxd"]
+[sub_resource type="Curve3D" id="Curve3D_deotb"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 4.4534e-06, 4.4534e-06, 37.3578, 0, 0, 0, 28.8056, -20.4484, 13.2129, 19.3418, -21.9194, 79.8571, -56.7681, 13.4175, 61.8795),
-"tilts": PackedFloat32Array(6.97654e-07, -0.170778)
+"points": PackedVector3Array(0, 0, 0, 4.4533967e-06, 4.4533967e-06, 37.357803, 0, 0, 0, 28.805626, -20.44839, 13.212876, 19.341797, -21.919413, 79.857056, -56.768097, 13.417511, 61.879486),
+"tilts": PackedFloat32Array(6.976544e-07, -0.17077774)
 }
 point_count = 2
 
-[node name="Node3D" type="Node3D"]
+[node name="Node3D" type="Node3D" unique_id=1966325516]
 
-[node name="UI" type="Control" parent="."]
+[node name="UI" type="Control" parent="." unique_id=418504075]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -103,7 +103,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_5ogp4")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI" unique_id=1799246374]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -111,33 +111,33 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="DemoUiCommon" parent="UI/VBoxContainer" instance=ExtResource("1_q0j0e")]
+[node name="DemoUiCommon" parent="UI/VBoxContainer" unique_id=1582397118 instance=ExtResource("1_q0j0e")]
 layout_mode = 2
 
-[node name="instructions" type="Label" parent="UI/VBoxContainer"]
+[node name="instructions" type="Label" parent="UI/VBoxContainer" unique_id=73933856]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "left/right arrow to move camera"
 horizontal_alignment = 1
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2095195150]
 environment = SubResource("Environment_37l7f")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2058748858]
 transform = Transform3D(-0.866024, -0.284613, 0.411094, 0, 0.822183, 0.569223, -0.500003, 0.49296, -0.71203, 0, 33.5348, 0)
 shadow_enabled = true
 
-[node name="Camera3D" type="Camera3D" parent="." node_paths=PackedStringArray("range_source")]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2045575416 node_paths=PackedStringArray("range_source")]
 transform = Transform3D(1, 0, 0, 0, 0.920791, 0.390056, 0, -0.390056, 0.920791, 0, 16.0268, 9.35501)
 current = true
 script = ExtResource("1_510rr")
 range_source = NodePath("../RoadManager")
 
-[node name="RoadManager" type="Node3D" parent="."]
+[node name="RoadManager" type="Node3D" parent="." unique_id=572454073]
 script = ExtResource("1_xlvno")
 
-[node name="LaneChange" type="Node3D" parent="RoadManager"]
+[node name="LaneChange" type="Node3D" parent="RoadManager" unique_id=2068081191]
 script = ExtResource("2_pgtsv")
 material_resource = ExtResource("6_x20i1")
 use_lowpoly_preview = true
@@ -148,14 +148,14 @@ edge_rp_target_dirs = Array[int]([-1, -1])
 edge_rp_locals = Array[NodePath]([NodePath("RP_001"), NodePath("RP_004")])
 edge_rp_local_dirs = Array[int]([0, 1])
 
-[node name="RP_001" type="Node3D" parent="RoadManager/LaneChange"]
+[node name="RP_001" type="Node3D" parent="RoadManager/LaneChange" unique_id=1920515927]
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
 lanes = Array[int]([2, 4, 4, 2])
 next_mag = 24.3841
 prior_pt_init = NodePath("../RP_002")
 
-[node name="RP_002" type="Node3D" parent="RoadManager/LaneChange"]
+[node name="RP_002" type="Node3D" parent="RoadManager/LaneChange" unique_id=874680299]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16.0454)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -165,7 +165,7 @@ next_mag = 24.3841
 prior_pt_init = NodePath("../RP_003")
 next_pt_init = NodePath("../RP_001")
 
-[node name="RP_003" type="Node3D" parent="RoadManager/LaneChange"]
+[node name="RP_003" type="Node3D" parent="RoadManager/LaneChange" unique_id=1812178988]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -49.0527)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 2, 2, 1])
@@ -175,7 +175,7 @@ next_mag = 7.25492
 prior_pt_init = NodePath("../RP_004")
 next_pt_init = NodePath("../RP_002")
 
-[node name="RP_004" type="Node3D" parent="RoadManager/LaneChange"]
+[node name="RP_004" type="Node3D" parent="RoadManager/LaneChange" unique_id=459735702]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0696602, 0.25, -64)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 2, 2, 1])
@@ -184,22 +184,22 @@ prior_mag = 16.0
 next_mag = 16.0
 next_pt_init = NodePath("../RP_003")
 
-[node name="RoadActor3" parent="RoadManager/LaneChange" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor3" parent="RoadManager/LaneChange" unique_id=1691589256 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.14783, 3.8147e-06, -3.66865)
 
-[node name="RoadActor4" parent="RoadManager/LaneChange" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor4" parent="RoadManager/LaneChange" unique_id=352844988 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2787, -5.72205e-06, -6.82003)
 
-[node name="RoadActor5" parent="RoadManager/LaneChange" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor5" parent="RoadManager/LaneChange" unique_id=1942932730 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.28377, -3.8147e-06, -57.7748)
 
-[node name="RoadActor6" parent="RoadManager/LaneChange" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor6" parent="RoadManager/LaneChange" unique_id=741372200 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.3651, -3.8147e-06, -56.673)
 
-[node name="RoadActor7" parent="RoadManager/LaneChange" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor7" parent="RoadManager/LaneChange" unique_id=1934564080 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.65714, -3.8147e-06, -59.9074)
 
-[node name="Collisions" type="Node3D" parent="RoadManager"]
+[node name="Collisions" type="Node3D" parent="RoadManager" unique_id=1139435893]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 0)
 script = ExtResource("2_pgtsv")
 material_resource = ExtResource("9_qe0if")
@@ -210,14 +210,14 @@ edge_rp_target_dirs = Array[int]([-1, -1])
 edge_rp_locals = Array[NodePath]([NodePath("RP_001"), NodePath("RP_003")])
 edge_rp_local_dirs = Array[int]([0, 1])
 
-[node name="RP_001" type="Node3D" parent="RoadManager/Collisions"]
+[node name="RP_001" type="Node3D" parent="RoadManager/Collisions" unique_id=1665963398]
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
 lanes = Array[int]([2, 4, 4, 2])
 next_mag = 16.0
 prior_pt_init = NodePath("../RP_002")
 
-[node name="RP_002" type="Node3D" parent="RoadManager/Collisions"]
+[node name="RP_002" type="Node3D" parent="RoadManager/Collisions" unique_id=1242560945]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -32)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -228,7 +228,7 @@ lane_width = 2.0
 prior_pt_init = NodePath("../RP_003")
 next_pt_init = NodePath("../RP_001")
 
-[node name="RP_003" type="Node3D" parent="RoadManager/Collisions"]
+[node name="RP_003" type="Node3D" parent="RoadManager/Collisions" unique_id=246190635]
 transform = Transform3D(0.999859, -0.000120945, 0.0167917, 0, 0.999974, 0.00720247, -0.0167921, -0.00720146, 0.999833, 0.529, 0.727, -64)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -237,17 +237,17 @@ prior_mag = 13.6952
 next_mag = 11.5609
 next_pt_init = NodePath("../RP_002")
 
-[node name="RigidBody3D" type="RigidBody3D" parent="RoadManager/Collisions"]
+[node name="RigidBody3D" type="RigidBody3D" parent="RoadManager/Collisions" unique_id=1841946166]
 transform = Transform3D(0.985076, -0.172118, 0, 0.163502, 0.935763, 0.312434, -0.0537757, -0.307772, 0.949939, 1.15038, 8.01015, -16.0742)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RoadManager/Collisions/RigidBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoadManager/Collisions/RigidBody3D" unique_id=1810117373]
 shape = SubResource("2")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RoadManager/Collisions/RigidBody3D"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RoadManager/Collisions/RigidBody3D" unique_id=103080214]
 transform = Transform3D(1, -1.30385e-08, -3.72529e-09, 5.58794e-09, 1, -2.98023e-08, -3.72529e-09, 0, 1, 0, 0, 0)
 mesh = SubResource("3")
 
-[node name="ClosedRing" type="Node3D" parent="RoadManager"]
+[node name="ClosedRing" type="Node3D" parent="RoadManager" unique_id=832824344]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, 0)
 script = ExtResource("2_pgtsv")
 material_resource = ExtResource("6_x20i1")
@@ -255,19 +255,19 @@ use_lowpoly_preview = true
 underside_thickness = 6.165
 generate_ai_lanes = true
 
-[node name="RoadActor" parent="RoadManager/ClosedRing" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor" parent="RoadManager/ClosedRing" unique_id=1660433533 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.5271, 0, -28.9627)
 
-[node name="RoadActor3" parent="RoadManager/ClosedRing" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor3" parent="RoadManager/ClosedRing" unique_id=441395127 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.71484, 0, -34.4372)
 
-[node name="RoadActor4" parent="RoadManager/ClosedRing" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor4" parent="RoadManager/ClosedRing" unique_id=1519794641 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.55606, 0, -91.6381)
 
-[node name="RoadActor2" parent="RoadManager/ClosedRing" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor2" parent="RoadManager/ClosedRing" unique_id=22251616 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.1021, 0, -30.1499)
 
-[node name="RP_002" type="Node3D" parent="RoadManager/ClosedRing"]
+[node name="RP_002" type="Node3D" parent="RoadManager/ClosedRing" unique_id=1444646852]
 transform = Transform3D(0.975149, 0, 0.221548, 0, 1, 0, -0.221549, 0, 0.975149, -62.089, 0, -34.1059)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -277,7 +277,7 @@ next_mag = 38.9552
 prior_pt_init = NodePath("../RP_003")
 next_pt_init = NodePath("../RP_005")
 
-[node name="RP_003" type="Node3D" parent="RoadManager/ClosedRing"]
+[node name="RP_003" type="Node3D" parent="RoadManager/ClosedRing" unique_id=934822621]
 transform = Transform3D(0.983571, -0.0879387, -0.157651, -7.45058e-09, 0.873322, -0.487143, 0.180519, 0.47914, 0.858974, -39.8721, 0, -73.4797)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -287,7 +287,7 @@ next_mag = 18.1644
 prior_pt_init = NodePath("../RP_004")
 next_pt_init = NodePath("../RP_002")
 
-[node name="RP_004" type="Node3D" parent="RoadManager/ClosedRing"]
+[node name="RP_004" type="Node3D" parent="RoadManager/ClosedRing" unique_id=1572864049]
 transform = Transform3D(-0.614285, 0, -0.789084, 0, 1, 0, 0.789084, 0, -0.614285, -2.3228, 0, -99.9699)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -297,7 +297,7 @@ next_mag = 16.0
 prior_pt_init = NodePath("../RP_005")
 next_pt_init = NodePath("../RP_003")
 
-[node name="RP_005" type="Node3D" parent="RoadManager/ClosedRing"]
+[node name="RP_005" type="Node3D" parent="RoadManager/ClosedRing" unique_id=2130805734]
 transform = Transform3D(-0.962175, 0, 0.272431, 0, 1, 0, -0.272432, 0, -0.962174, -2.03175, 1.52588e-05, -32.7668)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -307,7 +307,7 @@ next_mag = 16.0
 prior_pt_init = NodePath("../RP_002")
 next_pt_init = NodePath("../RP_004")
 
-[node name="Twist" type="Node3D" parent="RoadManager"]
+[node name="Twist" type="Node3D" parent="RoadManager" unique_id=496014276]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160, 0, 0)
 script = ExtResource("2_pgtsv")
 material_resource = ExtResource("6_x20i1")
@@ -320,15 +320,15 @@ edge_rp_target_dirs = Array[int]([-1, -1])
 edge_rp_locals = Array[NodePath]([NodePath("RP_001"), NodePath("RP_003")])
 edge_rp_local_dirs = Array[int]([0, 1])
 
-[node name="RoadActor" parent="RoadManager/Twist" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor" parent="RoadManager/Twist" unique_id=1926570277 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.73209, 0, -4.02292)
 target_speed = 20
 
-[node name="RoadActor2" parent="RoadManager/Twist" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor2" parent="RoadManager/Twist" unique_id=196251539 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.73209, -2.54588, -116.863)
 target_speed = 20
 
-[node name="RP_001" type="Node3D" parent="RoadManager/Twist"]
+[node name="RP_001" type="Node3D" parent="RoadManager/Twist" unique_id=356261447]
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
 lanes = Array[int]([2, 4, 4, 2])
@@ -336,7 +336,7 @@ next_mag = 29.0445
 gutter_profile = Vector2(2, 2)
 prior_pt_init = NodePath("../RP_002")
 
-[node name="RP_002" type="Node3D" parent="RoadManager/Twist"]
+[node name="RP_002" type="Node3D" parent="RoadManager/Twist" unique_id=814690026]
 transform = Transform3D(0.5, -0.866025, 0, 0.866025, 0.5, 0, 0, 0, 1, 0, 0, -50)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -347,7 +347,7 @@ gutter_profile = Vector2(2, 2)
 prior_pt_init = NodePath("../RP_003")
 next_pt_init = NodePath("../RP_001")
 
-[node name="RP_003" type="Node3D" parent="RoadManager/Twist"]
+[node name="RP_003" type="Node3D" parent="RoadManager/Twist" unique_id=574916598]
 transform = Transform3D(-0.5, -0.866024, 0, 0.866025, -0.5, 0, 0, 0, 1, 0, 0, -120)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -357,58 +357,58 @@ next_mag = 20.8337
 gutter_profile = Vector2(9.17, 7.735)
 next_pt_init = NodePath("../RP_002")
 
-[node name="PrefabIntersections" type="Node3D" parent="RoadManager"]
+[node name="PrefabIntersections" type="Node3D" parent="RoadManager" unique_id=91989258]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220, 0, 0)
 
-[node name="4way_1x1" parent="RoadManager/PrefabIntersections" instance=ExtResource("4_nf15d")]
+[node name="4way_1x1" parent="RoadManager/PrefabIntersections" unique_id=1760897514 instance=ExtResource("4_nf15d")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
 
-[node name="3way_1x1" parent="RoadManager/PrefabIntersections" instance=ExtResource("11_v3hdo")]
+[node name="3way_1x1" parent="RoadManager/PrefabIntersections" unique_id=1446464808 instance=ExtResource("11_v3hdo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -144.729)
 
-[node name="3way_2x2" parent="RoadManager/PrefabIntersections" instance=ExtResource("6_uc067")]
+[node name="3way_2x2" parent="RoadManager/PrefabIntersections" unique_id=1100766953 instance=ExtResource("6_uc067")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60)
 
-[node name="4way_2x2" parent="RoadManager/PrefabIntersections" instance=ExtResource("7_5xed5")]
+[node name="4way_2x2" parent="RoadManager/PrefabIntersections" unique_id=1132070078 instance=ExtResource("7_5xed5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
 
-[node name="highway_offramp" parent="RoadManager/PrefabIntersections" instance=ExtResource("8_qqxxi")]
+[node name="highway_offramp" parent="RoadManager/PrefabIntersections" unique_id=1090553436 instance=ExtResource("8_qqxxi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, -16)
 
-[node name="highway_onramp" parent="RoadManager/PrefabIntersections" instance=ExtResource("9_4m2vf")]
+[node name="highway_onramp" parent="RoadManager/PrefabIntersections" unique_id=585066330 instance=ExtResource("9_4m2vf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, -80)
 
-[node name="splitter_2x2" parent="RoadManager/PrefabIntersections" instance=ExtResource("10_rstb4")]
+[node name="splitter_2x2" parent="RoadManager/PrefabIntersections" unique_id=212118245 instance=ExtResource("10_rstb4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, -120)
 
-[node name="splitter_1x1" parent="RoadManager/PrefabIntersections" instance=ExtResource("17_hlnm3")]
+[node name="splitter_1x1" parent="RoadManager/PrefabIntersections" unique_id=1042986044 instance=ExtResource("17_hlnm3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, -163.983)
 
-[node name="roundabout_1x1" parent="RoadManager/PrefabIntersections" instance=ExtResource("18_qa14c")]
+[node name="roundabout_1x1" parent="RoadManager/PrefabIntersections" unique_id=1019854267 instance=ExtResource("18_qa14c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -197.178)
 
-[node name="roundabout_2x2" parent="RoadManager/PrefabIntersections" instance=ExtResource("19_i0f1k")]
+[node name="roundabout_2x2" parent="RoadManager/PrefabIntersections" unique_id=1814480269 instance=ExtResource("19_i0f1k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32, 0, -225.749)
 
-[node name="ConnectedPrefab" type="Node3D" parent="RoadManager"]
+[node name="ConnectedPrefab" type="Node3D" parent="RoadManager" unique_id=334043464]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 340, 0, 0)
 
-[node name="RoadActor5" parent="RoadManager/ConnectedPrefab" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor5" parent="RoadManager/ConnectedPrefab" unique_id=288316424 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.7574, 0, -42.1725)
 
-[node name="RoadActor9" parent="RoadManager/ConnectedPrefab" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor9" parent="RoadManager/ConnectedPrefab" unique_id=576939525 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.72, 0, -78.3461)
 
-[node name="RoadActor6" parent="RoadManager/ConnectedPrefab" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor6" parent="RoadManager/ConnectedPrefab" unique_id=46643049 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.7658, 0, -14.277)
 
-[node name="RoadActor7" parent="RoadManager/ConnectedPrefab" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor7" parent="RoadManager/ConnectedPrefab" unique_id=589246547 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -37.8097, -3.8147e-06, -17.1374)
 
-[node name="RoadActor8" parent="RoadManager/ConnectedPrefab" instance=ExtResource("4_5p3l5")]
+[node name="RoadActor8" parent="RoadManager/ConnectedPrefab" unique_id=69151397 instance=ExtResource("4_5p3l5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.24063, 0, -30.223)
 
-[node name="Dynamic" type="Node3D" parent="RoadManager/ConnectedPrefab"]
+[node name="Dynamic" type="Node3D" parent="RoadManager/ConnectedPrefab" unique_id=462735181]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -340, 0, 0)
 script = ExtResource("2_pgtsv")
 material_resource = ExtResource("6_x20i1")
@@ -420,7 +420,7 @@ edge_rp_target_dirs = Array[int]([0, 1, 0, 1, 0, 0])
 edge_rp_locals = Array[NodePath]([NodePath("RP_002"), NodePath("RP_006"), NodePath("RP_005"), NodePath("RP_003"), NodePath("RP_007"), NodePath("RP_008")])
 edge_rp_local_dirs = Array[int]([0, 0, 1, 1, 0, 1])
 
-[node name="RP_002" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic"]
+[node name="RP_002" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic" unique_id=1928705919]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 324, 0, -12)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -429,7 +429,7 @@ prior_mag = 13.0981
 next_mag = 8.0
 prior_pt_init = NodePath("../RP_003")
 
-[node name="RP_004" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic"]
+[node name="RP_004" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic" unique_id=1471474438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 382.911, 0.25, -29.2059)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -439,7 +439,7 @@ next_mag = 18.1707
 prior_pt_init = NodePath("../RP_005")
 next_pt_init = NodePath("../RP_006")
 
-[node name="RP_006" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic"]
+[node name="RP_006" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic" unique_id=525631308]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 356, 0, -12)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -448,7 +448,7 @@ prior_mag = 8.0
 next_mag = 8.0
 prior_pt_init = NodePath("../RP_004")
 
-[node name="RP_005" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic"]
+[node name="RP_005" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic" unique_id=164813799]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 362, 0, -50)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -457,7 +457,7 @@ prior_mag = 2.0
 next_mag = 12.2145
 next_pt_init = NodePath("../RP_004")
 
-[node name="RP_003" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic"]
+[node name="RP_003" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic" unique_id=794694695]
 transform = Transform3D(1, 0, -1.42109e-14, 0, 1, 0, 1.42109e-14, 0, 1, 302, 0, -34)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -466,7 +466,7 @@ prior_mag = 8.0
 next_mag = 12.5913
 next_pt_init = NodePath("../RP_002")
 
-[node name="RP_001" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic"]
+[node name="RP_001" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic" unique_id=418828658]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 317.534, 0, -98.4787)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -476,7 +476,7 @@ next_mag = 18.5394
 prior_pt_init = NodePath("../RP_008")
 next_pt_init = NodePath("../RP_007")
 
-[node name="RP_007" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic"]
+[node name="RP_007" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic" unique_id=2142051949]
 transform = Transform3D(1, 0, -1.42109e-14, 0, 1, 0, 1.42109e-14, 0, 1, 302, 0, -66)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -485,7 +485,7 @@ prior_mag = 8.0
 next_mag = 8.0
 prior_pt_init = NodePath("../RP_001")
 
-[node name="RP_008" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic"]
+[node name="RP_008" type="Node3D" parent="RoadManager/ConnectedPrefab/Dynamic" unique_id=105697351]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 340, 0, -72)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -494,25 +494,25 @@ prior_mag = 2.0
 next_mag = 18.0814
 next_pt_init = NodePath("../RP_001")
 
-[node name="3way_2x2" parent="RoadManager/ConnectedPrefab" instance=ExtResource("6_uc067")]
+[node name="3way_2x2" parent="RoadManager/ConnectedPrefab" unique_id=601082449 instance=ExtResource("6_uc067")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, -12)
 edge_containers = Array[NodePath]([NodePath("../Dynamic"), NodePath("../Dynamic"), NodePath("../roundabout_2x2")])
 edge_rp_targets = Array[NodePath]([NodePath("../Dynamic/RP_006"), NodePath("RP_002"), NodePath("RP_EXIT_B")])
 edge_rp_target_dirs = Array[int]([0, 0, 0])
 
-[node name="3way_2x3" parent="RoadManager/ConnectedPrefab" instance=ExtResource("6_uc067")]
+[node name="3way_2x3" parent="RoadManager/ConnectedPrefab" unique_id=1790803347 instance=ExtResource("6_uc067")]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -38, 0, -50)
 edge_containers = Array[NodePath]([NodePath("../Dynamic"), NodePath("../Dynamic"), NodePath("../roundabout_2x2")])
 edge_rp_targets = Array[NodePath]([NodePath("RP_003"), NodePath("RP_007"), NodePath("RP_EXIT_D")])
 edge_rp_target_dirs = Array[int]([1, 0, 0])
 
-[node name="roundabout_2x2" parent="RoadManager/ConnectedPrefab" instance=ExtResource("19_i0f1k")]
+[node name="roundabout_2x2" parent="RoadManager/ConnectedPrefab" unique_id=1413141898 instance=ExtResource("19_i0f1k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
 edge_containers = Array[NodePath]([NodePath("../Dynamic"), NodePath("../3way_2x2"), NodePath("../Dynamic"), NodePath("../3way_2x3")])
 edge_rp_targets = Array[NodePath]([NodePath("RP_008"), NodePath("RP_003"), NodePath("RP_005"), NodePath("RP_003")])
 edge_rp_target_dirs = Array[int]([1, 1, 1, 1])
 
-[node name="ProcIntersection" type="Node3D" parent="RoadManager"]
+[node name="ProcIntersection" type="Node3D" parent="RoadManager" unique_id=896089507]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 420, 0, 0)
 script = ExtResource("2_pgtsv")
 material_resource = ExtResource("6_x20i1")
@@ -523,14 +523,14 @@ edge_rp_target_dirs = Array[int]([-1, -1, -1, -1])
 edge_rp_locals = Array[NodePath]([NodePath("RP_001"), NodePath("RP_005"), NodePath("RP_006"), NodePath("RP_008")])
 edge_rp_local_dirs = Array[int]([0, 1, 0, 0])
 
-[node name="RP_001" type="Node3D" parent="RoadManager/ProcIntersection"]
+[node name="RP_001" type="Node3D" parent="RoadManager/ProcIntersection" unique_id=1542588829]
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
 lanes = Array[int]([2, 4, 4, 2])
 next_mag = 16.6264
 prior_pt_init = NodePath("../RP_002")
 
-[node name="RP_002" type="Node3D" parent="RoadManager/ProcIntersection"]
+[node name="RP_002" type="Node3D" parent="RoadManager/ProcIntersection" unique_id=724749740]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -33.25)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -540,7 +540,7 @@ next_mag = 16.6264
 prior_pt_init = NodePath("../Intersection")
 next_pt_init = NodePath("../RP_001")
 
-[node name="RP_004" type="Node3D" parent="RoadManager/ProcIntersection"]
+[node name="RP_004" type="Node3D" parent="RoadManager/ProcIntersection" unique_id=1703512823]
 transform = Transform3D(0.969633, -0.0122152, 0.24426, 0.0033023, 0.999315, 0.0368655, -0.244543, -0.0349393, 0.969009, -0.150787, -0.608811, -65.3768)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -550,7 +550,7 @@ next_mag = 24.8934
 prior_pt_init = NodePath("../RP_005")
 next_pt_init = NodePath("../Intersection")
 
-[node name="RP_005" type="Node3D" parent="RoadManager/ProcIntersection"]
+[node name="RP_005" type="Node3D" parent="RoadManager/ProcIntersection" unique_id=1420434020]
 transform = Transform3D(0.948324, 0, 0.317305, 0, 1, 0, -0.317305, 0, 0.948324, -8.7962, 7.62939e-06, -96.8342)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -559,7 +559,7 @@ prior_mag = 18.2511
 next_mag = 10.4113
 next_pt_init = NodePath("../RP_004")
 
-[node name="RP_006" type="Node3D" parent="RoadManager/ProcIntersection"]
+[node name="RP_006" type="Node3D" parent="RoadManager/ProcIntersection" unique_id=827055672]
 transform = Transform3D(-0.771586, 0, 0.636124, 0, 1, 0, -0.636124, 0, -0.771586, 44.4849, 0.25, -97.3149)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1])
@@ -567,7 +567,7 @@ lanes = Array[int]([2, 4, 5])
 next_mag = 16.0
 prior_pt_init = NodePath("../RP_007")
 
-[node name="RP_007" type="Node3D" parent="RoadManager/ProcIntersection"]
+[node name="RP_007" type="Node3D" parent="RoadManager/ProcIntersection" unique_id=1103400896]
 transform = Transform3D(-0.579887, -0.00792743, 0.814658, 0, 0.999953, 0.00973053, -0.814697, 0.00564261, -0.57986, 22.0515, 0.5, -58.234)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1])
@@ -577,13 +577,13 @@ next_mag = 16.0
 prior_pt_init = NodePath("../Intersection")
 next_pt_init = NodePath("../RP_006")
 
-[node name="Intersection" type="Node3D" parent="RoadManager/ProcIntersection" node_paths=PackedStringArray("edge_points")]
+[node name="Intersection" type="Node3D" parent="RoadManager/ProcIntersection" unique_id=129981183 node_paths=PackedStringArray("edge_points")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.24753, 0.487188, -46.8749)
 script = ExtResource("10_4oev0")
 settings = SubResource("Resource_ansse")
 edge_points = [NodePath("../RP_004"), NodePath("../RP_007"), NodePath("../RP_003"), NodePath("../RP_002")]
 
-[node name="RP_003" type="Node3D" parent="RoadManager/ProcIntersection"]
+[node name="RP_003" type="Node3D" parent="RoadManager/ProcIntersection" unique_id=1388200283]
 transform = Transform3D(0.71146, 0.0668347, 0.699542, 1.62236e-09, 0.995467, -0.0951076, -0.702727, 0.0676652, 0.708234, 21.9858, 0.375324, -41.8394)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 1])
@@ -592,7 +592,7 @@ next_mag = 16.6517
 prior_pt_init = NodePath("../Intersection")
 next_pt_init = NodePath("../RP_008")
 
-[node name="RP_008" type="Node3D" parent="RoadManager/ProcIntersection"]
+[node name="RP_008" type="Node3D" parent="RoadManager/ProcIntersection" unique_id=96088730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 0)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 1])
@@ -601,7 +601,7 @@ prior_mag = 16.6517
 next_mag = 16.6517
 prior_pt_init = NodePath("../RP_003")
 
-[node name="ProcIntersectionNotLevel" type="Node3D" parent="RoadManager"]
+[node name="ProcIntersectionNotLevel" type="Node3D" parent="RoadManager" unique_id=284738329]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 508.416, 0, 0)
 script = ExtResource("2_pgtsv")
 material_resource = ExtResource("6_x20i1")
@@ -612,14 +612,14 @@ edge_rp_target_dirs = Array[int]([-1, -1, -1, -1])
 edge_rp_locals = Array[NodePath]([NodePath("RP_001"), NodePath("RP_005"), NodePath("RP_006"), NodePath("RP_008")])
 edge_rp_local_dirs = Array[int]([0, 1, 0, 0])
 
-[node name="RP_001" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel"]
+[node name="RP_001" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel" unique_id=539426614]
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
 lanes = Array[int]([2, 4, 4, 2])
 next_mag = 16.6264
 prior_pt_init = NodePath("../RP_002")
 
-[node name="RP_002" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel"]
+[node name="RP_002" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel" unique_id=2134560549]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -33.25)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -629,7 +629,7 @@ next_mag = 16.6264
 prior_pt_init = NodePath("../Intersection")
 next_pt_init = NodePath("../RP_001")
 
-[node name="RP_004" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel"]
+[node name="RP_004" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel" unique_id=403257269]
 transform = Transform3D(0.969633, 0.116475, 0.215048, 0.0033023, 0.872992, -0.487724, -0.244543, 0.473624, 0.846097, -0.150787, 8.68592, -65.3768)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -639,7 +639,7 @@ next_mag = 24.8934
 prior_pt_init = NodePath("../RP_005")
 next_pt_init = NodePath("../Intersection")
 
-[node name="RP_005" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel"]
+[node name="RP_005" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel" unique_id=1672035883]
 transform = Transform3D(0.948324, 0, 0.317305, 0, 1, 0, -0.317305, 0, 0.948324, -8.7962, 11.532, -96.8342)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1, 1])
@@ -648,7 +648,7 @@ prior_mag = 18.2511
 next_mag = 10.4113
 next_pt_init = NodePath("../RP_004")
 
-[node name="RP_006" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel"]
+[node name="RP_006" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel" unique_id=824586269]
 transform = Transform3D(-0.771586, 0, 0.636124, 0, 1, 0, -0.636124, 0, -0.771586, 44.4849, 0.25, -97.3149)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1])
@@ -656,7 +656,7 @@ lanes = Array[int]([2, 4, 5])
 next_mag = 16.0
 prior_pt_init = NodePath("../RP_007")
 
-[node name="RP_007" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel"]
+[node name="RP_007" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel" unique_id=969353882]
 transform = Transform3D(-0.506659, 0.282186, 0.814658, 0.498449, 0.866865, 0.00973053, -0.703453, 0.410996, -0.57986, 22.0515, 0.5, -58.234)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 2, 1])
@@ -666,13 +666,13 @@ next_mag = 16.0
 prior_pt_init = NodePath("../Intersection")
 next_pt_init = NodePath("../RP_006")
 
-[node name="Intersection" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel" node_paths=PackedStringArray("edge_points")]
+[node name="Intersection" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel" unique_id=707229169 node_paths=PackedStringArray("edge_points")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.24753, 1.45163, -46.8749)
 script = ExtResource("10_4oev0")
 settings = SubResource("Resource_ansse")
 edge_points = [NodePath("../RP_004"), NodePath("../RP_007"), NodePath("../RP_003"), NodePath("../RP_002")]
 
-[node name="RP_003" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel"]
+[node name="RP_003" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel" unique_id=1427132470]
 transform = Transform3D(0.71146, 0.330544, 0.620134, 0, 0.882468, -0.470373, -0.702727, 0.334651, 0.62784, 21.9858, -6.20276, -41.8394)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 1])
@@ -681,7 +681,7 @@ next_mag = 16.6517
 prior_pt_init = NodePath("../Intersection")
 next_pt_init = NodePath("../RP_008")
 
-[node name="RP_008" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel"]
+[node name="RP_008" type="Node3D" parent="RoadManager/ProcIntersectionNotLevel" unique_id=1268201679]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 0)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 1])
@@ -690,7 +690,7 @@ prior_mag = 16.6517
 next_mag = 16.6517
 prior_pt_init = NodePath("../RP_003")
 
-[node name="DecorationsDemo" type="Node3D" parent="RoadManager"]
+[node name="DecorationsDemo" type="Node3D" parent="RoadManager" unique_id=1685674071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 600, 0, 0)
 script = ExtResource("2_pgtsv")
 material_resource = ExtResource("6_x20i1")
@@ -702,7 +702,7 @@ edge_rp_target_dirs = Array[int]([-1, -1])
 edge_rp_locals = Array[NodePath]([NodePath("RP_001"), NodePath("RP_003")])
 edge_rp_local_dirs = Array[int]([0, 1])
 
-[node name="RP_001" type="Node3D" parent="RoadManager/DecorationsDemo"]
+[node name="RP_001" type="Node3D" parent="RoadManager/DecorationsDemo" unique_id=110240712]
 transform = Transform3D(0.562774, 0, -0.826611, 0, 1, 0, 0.826611, 0, 0.562774, -21.4216, 0, -8.21647)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 1, 1])
@@ -712,7 +712,7 @@ gutter_profile = Vector2(0.2, 0)
 alignment = 1
 prior_pt_init = NodePath("../RP_002")
 
-[node name="RP_002" type="Node3D" parent="RoadManager/DecorationsDemo"]
+[node name="RP_002" type="Node3D" parent="RoadManager/DecorationsDemo" unique_id=1901170444]
 transform = Transform3D(0.562774, 0, -0.826611, 0, 1, 0, 0.826611, 0, 0.562774, 13.4237, 0, -32.6389)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 1, 1])
@@ -724,14 +724,13 @@ alignment = 1
 prior_pt_init = NodePath("../RP_003")
 next_pt_init = NodePath("../RP_001")
 
-[node name="edge_R" type="Path3D" parent="RoadManager/DecorationsDemo/RP_002"]
-curve = SubResource("Curve3D_v3hdo")
+[node name="edge_R" type="Path3D" parent="RoadManager/DecorationsDemo/RP_002" unique_id=607785933]
+curve = SubResource("Curve3D_ytvsq")
 metadata/_edit_lock_ = true
 
-[node name="barrier" parent="RoadManager/DecorationsDemo/RP_002/edge_R" instance=ExtResource("17_7n47g")]
-path_rotation_accurate = false
+[node name="barrier" parent="RoadManager/DecorationsDemo/RP_002/edge_R" unique_id=1749258260 instance=ExtResource("17_7n47g")]
 
-[node name="edge_grass_R" type="CSGPolygon3D" parent="RoadManager/DecorationsDemo/RP_002/edge_R"]
+[node name="edge_grass_R" type="CSGPolygon3D" parent="RoadManager/DecorationsDemo/RP_002/edge_R" unique_id=1988850947]
 transform = Transform3D(1, 2.98023e-08, 0, 2.98023e-08, 1, 0, 0, 0, 1, 0, 0, 0)
 polygon = PackedVector2Array(0, -0.2, 0, 0, 20, 0, 20, -0.2)
 mode = 2
@@ -747,14 +746,13 @@ path_u_distance = 1.0
 path_joined = false
 material = SubResource("StandardMaterial3D_stsme")
 
-[node name="edge_F" type="Path3D" parent="RoadManager/DecorationsDemo/RP_002"]
-curve = SubResource("Curve3D_hlnm3")
+[node name="edge_F" type="Path3D" parent="RoadManager/DecorationsDemo/RP_002" unique_id=1406209950]
+curve = SubResource("Curve3D_6g8yh")
 metadata/_edit_lock_ = true
 
-[node name="barrier" parent="RoadManager/DecorationsDemo/RP_002/edge_F" instance=ExtResource("17_7n47g")]
-path_rotation_accurate = false
+[node name="barrier" parent="RoadManager/DecorationsDemo/RP_002/edge_F" unique_id=2065489539 instance=ExtResource("17_7n47g")]
 
-[node name="edge_grass_F" type="CSGPolygon3D" parent="RoadManager/DecorationsDemo/RP_002/edge_F"]
+[node name="edge_grass_F" type="CSGPolygon3D" parent="RoadManager/DecorationsDemo/RP_002/edge_F" unique_id=1479191313]
 transform = Transform3D(1, 2.98023e-08, 0, 2.98023e-08, 1, 0, 0, 0, 1, 0, 0, 0)
 polygon = PackedVector2Array(0, -0.2, 0, 0, -20, 0, -20, -0.2)
 mode = 2
@@ -770,11 +768,11 @@ path_u_distance = 1.0
 path_joined = false
 material = SubResource("StandardMaterial3D_stsme")
 
-[node name="edge_C" type="Path3D" parent="RoadManager/DecorationsDemo/RP_002"]
-curve = SubResource("Curve3D_qa14c")
+[node name="edge_C" type="Path3D" parent="RoadManager/DecorationsDemo/RP_002" unique_id=1928144518]
+curve = SubResource("Curve3D_sdusi")
 metadata/_edit_lock_ = true
 
-[node name="RP_003" type="Node3D" parent="RoadManager/DecorationsDemo"]
+[node name="RP_003" type="Node3D" parent="RoadManager/DecorationsDemo" unique_id=2125161345]
 transform = Transform3D(0.470562, -0.33404, 0.816694, 0.578854, 0.815431, 0, -0.665958, 0.472747, 0.577071, -5.91803, 21.9194, -112.496)
 script = ExtResource("4_tgwwo")
 traffic_dir = Array[int]([2, 1, 1])
@@ -784,14 +782,13 @@ next_mag = 37.3578
 gutter_profile = Vector2(0.2, 0)
 next_pt_init = NodePath("../RP_002")
 
-[node name="edge_R" type="Path3D" parent="RoadManager/DecorationsDemo/RP_003"]
-curve = SubResource("Curve3D_i0f1k")
+[node name="edge_R" type="Path3D" parent="RoadManager/DecorationsDemo/RP_003" unique_id=977999432]
+curve = SubResource("Curve3D_rtyvi")
 metadata/_edit_lock_ = true
 
-[node name="barrier" parent="RoadManager/DecorationsDemo/RP_003/edge_R" instance=ExtResource("17_7n47g")]
-path_rotation_accurate = false
+[node name="barrier" parent="RoadManager/DecorationsDemo/RP_003/edge_R" unique_id=823197156 instance=ExtResource("17_7n47g")]
 
-[node name="edge_grass_R" type="CSGPolygon3D" parent="RoadManager/DecorationsDemo/RP_003/edge_R"]
+[node name="edge_grass_R" type="CSGPolygon3D" parent="RoadManager/DecorationsDemo/RP_003/edge_R" unique_id=1759266646]
 transform = Transform3D(1, 2.98023e-08, 0, 2.98023e-08, 1, 0, 0, 0, 1, 0, 0, 0)
 polygon = PackedVector2Array(0, -0.2, 0, 0, 20, 0, 20, -0.2)
 mode = 2
@@ -807,14 +804,13 @@ path_u_distance = 1.0
 path_joined = false
 material = SubResource("StandardMaterial3D_stsme")
 
-[node name="edge_F" type="Path3D" parent="RoadManager/DecorationsDemo/RP_003"]
-curve = SubResource("Curve3D_6uvfy")
+[node name="edge_F" type="Path3D" parent="RoadManager/DecorationsDemo/RP_003" unique_id=267938337]
+curve = SubResource("Curve3D_kpjpt")
 metadata/_edit_lock_ = true
 
-[node name="barrier" parent="RoadManager/DecorationsDemo/RP_003/edge_F" instance=ExtResource("17_7n47g")]
-path_rotation_accurate = false
+[node name="barrier" parent="RoadManager/DecorationsDemo/RP_003/edge_F" unique_id=1398523563 instance=ExtResource("17_7n47g")]
 
-[node name="edge_grass_F" type="CSGPolygon3D" parent="RoadManager/DecorationsDemo/RP_003/edge_F"]
+[node name="edge_grass_F" type="CSGPolygon3D" parent="RoadManager/DecorationsDemo/RP_003/edge_F" unique_id=1317820881]
 transform = Transform3D(1, 2.98023e-08, 0, 2.98023e-08, 1, 0, 0, 0, 1, 0, 0, 0)
 polygon = PackedVector2Array(0, -0.2, 0, 0, -20, 0, -20, -0.2)
 mode = 2
@@ -830,6 +826,6 @@ path_u_distance = 1.0
 path_joined = false
 material = SubResource("StandardMaterial3D_stsme")
 
-[node name="edge_C" type="Path3D" parent="RoadManager/DecorationsDemo/RP_003"]
-curve = SubResource("Curve3D_q5lxd")
+[node name="edge_C" type="Path3D" parent="RoadManager/DecorationsDemo/RP_003" unique_id=2030718131]
+curve = SubResource("Curve3D_deotb")
 metadata/_edit_lock_ = true

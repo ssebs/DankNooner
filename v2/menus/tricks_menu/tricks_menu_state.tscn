@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://det2e0yice867"]
 
 [ext_resource type="Script" uid="uid://bemkxmpmhjikk" path="res://menus/tricks_menu/tricks_menu_state.gd" id="1_tricks"]
-[ext_resource type="Theme" path="res://resources/themes/DankNoonerNeon.tres" id="2_theme"]
-[ext_resource type="Script" path="res://menus/prompt_tab_container.gd" id="3_ptabs"]
+[ext_resource type="Theme" uid="uid://duh1pqh4rllqu" path="res://resources/themes/DankNoonerNeon.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://cxhtww027qadi" path="res://menus/prompt_tab_container.gd" id="3_ptabs"]
 [ext_resource type="Material" path="res://resources/shaders/vignette.tres" id="4_vignette"]
 
 [node name="TricksMenuState" type="Node" unique_id=1846203517]
@@ -18,7 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_theme")
 
-[node name="Vignette" type="ColorRect" parent="UI"]
+[node name="Vignette" type="ColorRect" parent="UI" unique_id=1355114749]
 material = ExtResource("4_vignette")
 layout_mode = 1
 anchors_preset = 15
@@ -74,13 +74,15 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
-script = ExtResource("3_ptabs")
 theme = ExtResource("2_theme")
 current_tab = 0
-tab_0/title = "Wheelie"
-tab_1/title = "Ground"
-tab_2/title = "Air"
-tab_3/title = "TRICKS_HOWTO_TAB"
+tab_0/title = "TRICK_STATE_WHEELIE"
+tab_1/title = "TRICK_STATE_GROUND"
+tab_2/title = "TRICK_STATE_AIR"
+tab_3/title = "TRICK_STATE_GRIND"
+tab_4/title = "TRICKS_HOWTO_TAB"
+tab_5/title = "TRICKS_TIPS_TAB"
+script = ExtResource("3_ptabs")
 
 [node name="Footer" type="HBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout" unique_id=1846203544]
 layout_mode = 2
@@ -91,7 +93,7 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "BACK_LABEL"
 
-[node name="Spacer" type="Control" parent="UI/AspectRatioContainer/MarginContainer/Layout/Footer"]
+[node name="Spacer" type="Control" parent="UI/AspectRatioContainer/MarginContainer/Layout/Footer" unique_id=984751378]
 layout_mode = 2
 size_flags_horizontal = 3
 

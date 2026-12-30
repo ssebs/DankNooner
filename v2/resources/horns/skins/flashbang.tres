@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1_horn")
 skin_name = "flashbang"
-demo_locked = true
 sfx = 37
 price = 2000
+demo_locked = true

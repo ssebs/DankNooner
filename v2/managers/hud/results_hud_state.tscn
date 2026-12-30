@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c1rey02kvrh1h"]
 
 [ext_resource type="Script" uid="uid://duo3u7f7gl4vb" path="res://managers/hud/results_hud_state.gd" id="1_script"]
-[ext_resource type="Theme" path="res://resources/themes/DankNoonerNeon.tres" id="2_theme"]
+[ext_resource type="Theme" uid="uid://duh1pqh4rllqu" path="res://resources/themes/DankNoonerNeon.tres" id="2_theme"]
 [ext_resource type="Script" uid="uid://bbuk3w2ml0an0" path="res://player/hud_elements/race_leaderboard.gd" id="3_board"]
 
 [node name="ResultsHUDState" type="Node" unique_id=852348249]
@@ -75,21 +75,21 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "RESULTS_RESTART_LABEL"
 
-[node name="RetryBtn" type="Button" parent="UI/AspectContainer/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="RetryBtn" type="Button" parent="UI/AspectContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=967144594]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 text = "TIME_ATTACK_RETRY_LABEL"
 
-[node name="WaitBtn" type="Button" parent="UI/AspectContainer/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="WaitBtn" type="Button" parent="UI/AspectContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=1998329321]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 text = "TIME_ATTACK_WAIT_LABEL"
 
-[node name="EndEventBtn" type="Button" parent="UI/AspectContainer/CenterContainer/PanelContainer/VBoxContainer"]
+[node name="EndEventBtn" type="Button" parent="UI/AspectContainer/CenterContainer/PanelContainer/VBoxContainer" unique_id=310853384]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2

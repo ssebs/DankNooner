@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://flbu45qqxqla"]
 
 [ext_resource type="Script" uid="uid://bdb83jm5t82md" path="res://levels/components/traffic/traffic_intersection.gd" id="1_script"]
 
-[node name="TrafficIntersection" type="Marker3D"]
+[node name="TrafficIntersection" type="Marker3D" unique_id=1782478263]
 script = ExtResource("1_script")

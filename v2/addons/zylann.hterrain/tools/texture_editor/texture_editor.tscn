@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cu4atrrme3hm8"]
 
-[ext_resource type="Script" uid="uid://dj5f0eu3ffx84" path="res://addons/zylann.hterrain/tools/texture_editor/texture_editor.gd" id="1"]
+[ext_resource type="Script" uid="uid://bnvscscjj742e" path="res://addons/zylann.hterrain/tools/texture_editor/texture_editor.gd" id="1"]
 [ext_resource type="PackedScene" path="res://addons/zylann.hterrain/tools/texture_editor/texture_list.tscn" id="2"]
 
 [node name="TextureEditor" type="VBoxContainer" unique_id=1087399411]

@@ -9,19 +9,19 @@ script = ExtResource("1_pmxdy")
 no_player_spawn_needed = true
 metadata/_custom_type_script = "uid://dv0brm8irhlth"
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=459274136]
 environment = ExtResource("2_env")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1830921798]
 transform = Transform3D(0.19617997, -0.94997144, -0.24303903, 0.92850906, 0.100282654, 0.3575113, -0.31525278, -0.29580045, 0.90173054, 0, 0, 0)
 light_color = Color(0.6, 0.65, 1, 1)
 light_energy = 0.5
 
-[node name="SkyCamera" type="Camera3D" parent="."]
+[node name="SkyCamera" type="Camera3D" parent="." unique_id=1453006729]
 transform = Transform3D(-0.9851093, -0.07266038, -0.1558207, 0, 0.9063078, -0.4226183, 0.1719291, -0.4163252, -0.8928123, 0, 0, 0)
 current = true
 
-[node name="Vignette" type="ColorRect" parent="."]
+[node name="Vignette" type="ColorRect" parent="." unique_id=614087476]
 material = ExtResource("3_vignette")
 anchors_preset = 15
 anchor_right = 1.0

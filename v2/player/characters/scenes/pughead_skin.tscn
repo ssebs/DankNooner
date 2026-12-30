@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://ckvjnwpemxjla"]
 
 [ext_resource type="PackedScene" uid="uid://cihfpay8feotf" path="res://player/characters/assets/pughead/PugHead.glb" id="1_glb"]
 [ext_resource type="Script" uid="uid://c3lu6b0rly65d" path="res://utils/components/skin_color.gd" id="2_color"]
@@ -31,7 +31,33 @@ surface_index = 7
 standard_material = ExtResource("8_brown")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
-[node name="PugHead" node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mm545"]
+resource_name = "Shirt"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.80665684, 0.80665684, 0.80665684, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qa4fj"]
+resource_name = "Beige"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9058824, 0.8000001, 0.6156863, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b1i30"]
+resource_name = "Brown"
+cull_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.21999343, 0.1216164, 0.093336016, 1)
+roughness = 0.5
+
+[node name="PugHead" unique_id=1837436389 node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
 script = ExtResource("2_color")
 slots = Array[ExtResource("3_slot")]([SubResource("Resource_slot0"), SubResource("Resource_slot1"), SubResource("Resource_slot2")])
 meshes = [NodePath("Armature/Skeleton/Body"), NodePath("Armature/Skeleton/Body"), NodePath("Armature/Skeleton/Body")]
+
+[node name="Body" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1409245244) index="0" unique_id=422572747]
+surface_material_override/3 = SubResource("StandardMaterial3D_mm545")
+surface_material_override/6 = SubResource("StandardMaterial3D_qa4fj")
+surface_material_override/7 = SubResource("StandardMaterial3D_b1i30")

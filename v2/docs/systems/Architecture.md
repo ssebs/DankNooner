@@ -728,7 +728,7 @@ See the [Gamemode Manager](#gamemode-manager) section for the sender guards, the
 
 ### Deployment / builds
 
-- Godot 4.7 is required (see `config/features` in `project.godot`)
+- Godot 4.8 is required (see `config/features` in `project.godot`)
 - Audio uses a custom Godot middleware — no FMOD dependency (see [AudioMiddleware.md](./AudioMiddleware.md))
 - Deploying new version
   - Run `./deploy-version.sh` (any OS) to create a new version tag & push to github to run CI

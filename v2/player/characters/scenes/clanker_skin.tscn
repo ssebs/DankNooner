@@ -6,7 +6,7 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ia0ko"]
 
-[sub_resource type="Resource" id="Resource_hlq6h"]
+[sub_resource type="Resource" id="Resource_m7n8p"]
 resource_local_to_scene = true
 script = ExtResource("3_1dusr")
 color = Color(0.86454535, 0.5190187, 0.7078191, 1)
@@ -16,7 +16,7 @@ metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_upsxi"]
 
-[sub_resource type="Resource" id="Resource_1dusr"]
+[sub_resource type="Resource" id="Resource_vgigk"]
 resource_local_to_scene = true
 script = ExtResource("3_1dusr")
 color = Color(0.31, 0.186, 0.25419995, 1)
@@ -24,19 +24,86 @@ use_standard_material = true
 standard_material = SubResource("StandardMaterial3D_upsxi")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xwt0o"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xv00x"]
 albedo_color = Color(0.31, 0.186, 0.25419995, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u2me7"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gq13a"]
 albedo_color = Color(0.86454535, 0.5190187, 0.7078191, 1)
 
 [node name="Clanker" unique_id=981962744 node_paths=PackedStringArray("meshes") instance=ExtResource("1_hlq6h")]
 script = ExtResource("2_1dusr")
-slots = Array[ExtResource("3_1dusr")]([SubResource("Resource_hlq6h"), SubResource("Resource_1dusr")])
+slots = Array[ExtResource("3_1dusr")]([SubResource("Resource_m7n8p"), SubResource("Resource_vgigk")])
 meshes = [NodePath("Armature/Skeleton/Beta_Surface"), NodePath("Armature/Skeleton/Beta_Joints")]
 
-[node name="Beta_Joints" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(65324414) index="0" unique_id=1357334723]
-surface_material_override/0 = SubResource("StandardMaterial3D_xwt0o")
+[node name="Skeleton" parent="Armature" parent_id_path=PackedInt32Array(606704589) index="0" unique_id=1345541813]
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/skin_scale = Vector3(1, 1, 1)
+bones/12/skin_scale = Vector3(1, 1, 1)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/skin_scale = Vector3(1, 1, 1)
+bones/15/skin_scale = Vector3(1, 1, 1)
+bones/16/skin_scale = Vector3(1, 1, 1)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/skin_scale = Vector3(1, 1, 1)
+bones/19/skin_scale = Vector3(1, 1, 1)
+bones/20/skin_scale = Vector3(1, 1, 1)
+bones/21/skin_scale = Vector3(1, 1, 1)
+bones/22/skin_scale = Vector3(1, 1, 1)
+bones/23/skin_scale = Vector3(1, 1, 1)
+bones/24/skin_scale = Vector3(1, 1, 1)
+bones/25/skin_scale = Vector3(1, 1, 1)
+bones/26/skin_scale = Vector3(1, 1, 1)
+bones/27/skin_scale = Vector3(1, 1, 1)
+bones/28/skin_scale = Vector3(1, 1, 1)
+bones/29/skin_scale = Vector3(1, 1, 1)
+bones/30/skin_scale = Vector3(1, 1, 1)
+bones/31/skin_scale = Vector3(1, 1, 1)
+bones/32/skin_scale = Vector3(1, 1, 1)
+bones/33/skin_scale = Vector3(1, 1, 1)
+bones/34/skin_scale = Vector3(1, 1, 1)
+bones/35/skin_scale = Vector3(1, 1, 1)
+bones/36/skin_scale = Vector3(1, 1, 1)
+bones/37/skin_scale = Vector3(1, 1, 1)
+bones/38/skin_scale = Vector3(1, 1, 1)
+bones/39/skin_scale = Vector3(1, 1, 1)
+bones/40/skin_scale = Vector3(1, 1, 1)
+bones/41/skin_scale = Vector3(1, 1, 1)
+bones/42/skin_scale = Vector3(1, 1, 1)
+bones/43/skin_scale = Vector3(1, 1, 1)
+bones/44/skin_scale = Vector3(1, 1, 1)
+bones/45/skin_scale = Vector3(1, 1, 1)
+bones/46/skin_scale = Vector3(1, 1, 1)
+bones/47/skin_scale = Vector3(1, 1, 1)
+bones/48/skin_scale = Vector3(1, 1, 1)
+bones/49/skin_scale = Vector3(1, 1, 1)
+bones/50/skin_scale = Vector3(1, 1, 1)
+bones/51/skin_scale = Vector3(1, 1, 1)
+bones/52/skin_scale = Vector3(1, 1, 1)
+bones/53/skin_scale = Vector3(1, 1, 1)
+bones/54/skin_scale = Vector3(1, 1, 1)
+bones/55/skin_scale = Vector3(1, 1, 1)
+bones/56/skin_scale = Vector3(1, 1, 1)
+bones/57/skin_scale = Vector3(1, 1, 1)
+bones/58/skin_scale = Vector3(1, 1, 1)
+bones/59/skin_scale = Vector3(1, 1, 1)
+bones/60/skin_scale = Vector3(1, 1, 1)
+bones/61/skin_scale = Vector3(1, 1, 1)
+bones/62/skin_scale = Vector3(1, 1, 1)
+bones/63/skin_scale = Vector3(1, 1, 1)
+bones/64/skin_scale = Vector3(1, 1, 1)
 
-[node name="Beta_Surface" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(65324414) index="1" unique_id=313283510]
-surface_material_override/0 = SubResource("StandardMaterial3D_u2me7")
+[node name="Beta_Joints" parent="Armature/Skeleton" index="0" unique_id=329276744]
+surface_material_override/0 = SubResource("StandardMaterial3D_xv00x")
+
+[node name="Beta_Surface" parent="Armature/Skeleton" index="1" unique_id=488985849]
+surface_material_override/0 = SubResource("StandardMaterial3D_gq13a")

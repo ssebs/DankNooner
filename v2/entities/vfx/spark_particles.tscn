@@ -15,9 +15,6 @@ emission_enabled = true
 emission = Color(0.8901961, 0.68753064, 0.14901963, 1)
 emission_energy_multiplier = 2.55
 billboard_mode = 3
-particles_anim_h_frames = 1
-particles_anim_v_frames = 1
-particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_youu3"]
 material = SubResource("StandardMaterial3D_leyt3")

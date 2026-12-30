@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://4x06v11v4n7a" path="res://resources/bikes/mods/attachment_mod.gd" id="1_mod"]
 [ext_resource type="PackedScene" uid="uid://d7i68mj4h74y" path="res://player/bikes/assets/Mods/Wings_Left.glb" id="2_scene"]
+[ext_resource type="Script" uid="uid://dviinp4otorqm" path="res://resources/bikes/mods/bike_mod.gd" id="3_a6sns"]
 
 [resource]
 script = ExtResource("1_mod")

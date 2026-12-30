@@ -1,32 +1,20 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dtro2oypayiow"]
 
-[ext_resource type="Sky" path="res://levels/assets/skybox_neon.tres" id="1_ipvni"]
-[ext_resource type="PackedScene" path="res://levels/assets/map_terrain_mine/StuntCity.glb" id="2_o56ta"]
-[ext_resource type="PackedScene" path="res://levels/components/props/house_1.tscn" id="3_08n63"]
-[ext_resource type="PackedScene" path="res://levels/assets/graybox/graybox_staticbody.tscn" id="4_1gr43"]
-[ext_resource type="PackedScene" path="res://levels/assets/props/tree_bundle.tscn" id="5_av0np"]
-[ext_resource type="PackedScene" path="res://levels/components/props/gas_station.tscn" id="6_r2kn5"]
-[ext_resource type="PackedScene" path="res://levels/assets/props/lightpost.tscn" id="7_bwxl2"]
-[ext_resource type="PackedScene" path="res://levels/components/props/business_1.tscn" id="8_8pf2p"]
-[ext_resource type="Script" path="res://addons/road-generator/nodes/road_manager.gd" id="9_pi64t"]
-[ext_resource type="Material" path="res://levels/assets/graybox/road_material.tres" id="10_yvk42"]
-[ext_resource type="Script" path="res://addons/road-generator/nodes/road_container.gd" id="11_ck12d"]
-[ext_resource type="Script" path="res://addons/road-generator/nodes/road_point.gd" id="12_6roqu"]
-[ext_resource type="PackedScene" path="res://levels/components/props/corkscrew.tscn" id="13_hiqdj"]
-[ext_resource type="PackedScene" path="res://levels/assets/props/arrow_wall.tscn" id="14_a2byq"]
-[ext_resource type="Texture2D" path="res://resources/img/arrow_texture_mine/ArrowTexClear.png" id="15_arrowtex"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_arrows"]
-transparency = 1
-albedo_texture = ExtResource("15_arrowtex")
-emission_enabled = true
-emission = Color(0, 1, 0.015686274, 1)
-emission_energy_multiplier = 0.7
-emission_operator = 1
-emission_texture = ExtResource("15_arrowtex")
-uv1_scale = Vector3(0.2, 0.2, 0.2)
-uv1_offset = Vector3(0, 0.46, 0)
-uv1_triplanar = true
+[ext_resource type="Sky" uid="uid://dfgbuerpq3y8" path="res://levels/assets/skybox_neon.tres" id="1_ipvni"]
+[ext_resource type="PackedScene" uid="uid://ddiynv4dy4x5n" path="res://levels/assets/map_terrain_mine/StuntCity.glb" id="2_o56ta"]
+[ext_resource type="PackedScene" uid="uid://cil6ntcnlqt5e" path="res://levels/components/props/house_1.tscn" id="3_08n63"]
+[ext_resource type="PackedScene" uid="uid://brxybm0yftn41" path="res://levels/assets/graybox/graybox_staticbody.tscn" id="4_1gr43"]
+[ext_resource type="PackedScene" uid="uid://ylnfkd3cjyjp" path="res://levels/assets/props/tree_bundle.tscn" id="5_av0np"]
+[ext_resource type="PackedScene" uid="uid://i5gn7vx2atly" path="res://levels/components/props/gas_station.tscn" id="6_r2kn5"]
+[ext_resource type="PackedScene" uid="uid://dkk3ym43xrngn" path="res://levels/assets/props/lightpost.tscn" id="7_bwxl2"]
+[ext_resource type="PackedScene" uid="uid://bgnt3a0pepkxx" path="res://levels/components/props/business_1.tscn" id="8_8pf2p"]
+[ext_resource type="Script" uid="uid://bxp3i4cnonh8y" path="res://addons/road-generator/nodes/road_manager.gd" id="9_pi64t"]
+[ext_resource type="Material" uid="uid://by6pl8bkpmycq" path="res://levels/assets/graybox/road_material.tres" id="10_yvk42"]
+[ext_resource type="Script" uid="uid://cph7euje06kel" path="res://addons/road-generator/nodes/road_container.gd" id="11_ck12d"]
+[ext_resource type="Script" uid="uid://difs1qg4mpcpw" path="res://addons/road-generator/nodes/road_point.gd" id="12_6roqu"]
+[ext_resource type="PackedScene" uid="uid://p7r6xx2hxd7u" path="res://levels/components/props/corkscrew.tscn" id="13_hiqdj"]
+[ext_resource type="PackedScene" uid="uid://pimxd647gw4v" path="res://levels/assets/props/arrow_wall.tscn" id="14_a2byq"]
+[ext_resource type="Texture2D" uid="uid://fvef6ow02s34" path="res://resources/img/arrow_texture_mine/ArrowTexClear.png" id="15_arrowtex"]
 
 [sub_resource type="Environment" id="Environment_gvu3f"]
 background_mode = 2
@@ -45,6 +33,18 @@ adjustment_brightness = 1.14
 adjustment_contrast = 1.15
 adjustment_saturation = 1.1
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_arrows"]
+transparency = 1
+albedo_texture = ExtResource("15_arrowtex")
+emission_enabled = true
+emission = Color(0, 1, 0.015686274, 1)
+emission_energy_multiplier = 0.7
+emission_operator = 1
+emission_texture = ExtResource("15_arrowtex")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_offset = Vector3(0, 0.46, 0)
+uv1_triplanar = true
+
 [node name="KeyArtBackdrop" type="Node3D" unique_id=497611854]
 metadata/_custom_type_script = "uid://dv0brm8irhlth"
 
@@ -61,28 +61,28 @@ environment = SubResource("Environment_gvu3f")
 [node name="StuntCity_REMEMBER_TO_REPLACE_ME" parent="." unique_id=1750931100 groups=["navigation_mesh_source_group"] instance=ExtResource("2_o56ta")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12, 0)
 
-[node name="grass" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="0" unique_id=1744687010]
+[node name="grass" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="0" unique_id=1548235972]
 layers = 3
 
-[node name="StaticBody3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/grass" index="0" unique_id=1815728221]
+[node name="StaticBody3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/grass" index="0" unique_id=170771422]
 collision_layer = 17
 
-[node name="CollisionShape3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/grass/StaticBody3D" index="0" unique_id=1055287678]
+[node name="CollisionShape3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/grass/StaticBody3D" index="0" unique_id=1434898341]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0034866333, 0.008457184, -0.009155273)
 
-[node name="ground" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="1" unique_id=1526127125]
+[node name="ground" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="1" unique_id=1983134841]
 layers = 3
 
-[node name="StaticBody3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/ground" index="0" unique_id=1169599101]
+[node name="StaticBody3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/ground" index="0" unique_id=795755715]
 collision_layer = 17
 
-[node name="road" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="2" unique_id=58878963]
+[node name="road" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="2" unique_id=1362339285]
 layers = 3
 
-[node name="water" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="3" unique_id=314810811]
+[node name="water" parent="StuntCity_REMEMBER_TO_REPLACE_ME" index="3" unique_id=2030272285]
 layers = 3
 
-[node name="StaticBody3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/water" index="0" unique_id=870779503]
+[node name="StaticBody3D" parent="StuntCity_REMEMBER_TO_REPLACE_ME/water" index="0" unique_id=1172665332]
 collision_layer = 0
 collision_mask = 0
 
@@ -283,9 +283,9 @@ use_lowpoly_preview = true
 render_layers = 3
 generate_ai_lanes = true
 ai_lane_group = "road_lanes"
-edge_containers = Array[NodePath]([NodePath(""), NodePath("../3way_2x3"), NodePath("../3way_2x4"), NodePath("../3way_2x4")])
-edge_rp_targets = Array[NodePath]([NodePath(""), NodePath("RP_003"), NodePath("RP_003"), NodePath("RP_001")])
-edge_rp_target_dirs = Array[int]([-1, 1, 1, 1])
+edge_containers = Array[NodePath]([NodePath(""), NodePath(""), NodePath(""), NodePath("")])
+edge_rp_targets = Array[NodePath]([NodePath(""), NodePath(""), NodePath(""), NodePath("")])
+edge_rp_target_dirs = Array[int]([-1, -1, -1, -1])
 edge_rp_locals = Array[NodePath]([NodePath("RP_005"), NodePath("RP_016"), NodePath("RP_018"), NodePath("RP_014")])
 edge_rp_local_dirs = Array[int]([1, 0, 0, 0])
 

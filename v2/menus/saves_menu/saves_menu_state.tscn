@@ -1,14 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cwm8dxwmbh5sl"]
 
-[ext_resource type="Script" path="res://menus/saves_menu/saves_menu_state.gd" id="1_saves"]
-[ext_resource type="Theme" path="res://resources/themes/DankNoonerNeon.tres" id="2_theme"]
-[ext_resource type="PackedScene" path="res://menus/main_menu/components/profile_card.tscn" id="3_card"]
-[ext_resource type="Script" path="res://menus/prompt_tab_container.gd" id="4_ptabs"]
+[ext_resource type="Script" uid="uid://dbexmqqt6s2xh" path="res://menus/saves_menu/saves_menu_state.gd" id="1_saves"]
+[ext_resource type="Theme" uid="uid://duh1pqh4rllqu" path="res://resources/themes/DankNoonerNeon.tres" id="2_theme"]
+[ext_resource type="PackedScene" uid="uid://mjl0svvm0s2" path="res://menus/main_menu/components/profile_card.tscn" id="3_card"]
+[ext_resource type="Script" uid="uid://cxhtww027qadi" path="res://menus/prompt_tab_container.gd" id="4_ptabs"]
 
-[node name="SavesMenuState" type="Node"]
+[node name="SavesMenuState" type="Node" unique_id=1201731364]
 script = ExtResource("1_saves")
 
-[node name="UI" type="Control" parent="."]
+[node name="UI" type="Control" parent="." unique_id=1236322917]
 unique_name_in_owner = true
 layout_mode = 3
 anchors_preset = 15
@@ -18,7 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_theme")
 
-[node name="BGTint" type="ColorRect" parent="UI"]
+[node name="BGTint" type="ColorRect" parent="UI" unique_id=1322352726]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -29,7 +29,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.78431374)
 
-[node name="AspectRatioContainer" type="AspectRatioContainer" parent="UI"]
+[node name="AspectRatioContainer" type="AspectRatioContainer" parent="UI" unique_id=169553098]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -38,53 +38,53 @@ grow_horizontal = 2
 grow_vertical = 2
 ratio = 1.778
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/AspectRatioContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="UI/AspectRatioContainer" unique_id=728421023]
 layout_mode = 2
 
-[node name="Layout" type="VBoxContainer" parent="UI/AspectRatioContainer/MarginContainer"]
+[node name="Layout" type="VBoxContainer" parent="UI/AspectRatioContainer/MarginContainer" unique_id=1298491736]
 layout_mode = 2
 
-[node name="TitleLabel" type="Label" parent="UI/AspectRatioContainer/MarginContainer/Layout"]
+[node name="TitleLabel" type="Label" parent="UI/AspectRatioContainer/MarginContainer/Layout" unique_id=900594547]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_type_variation = &"TitleLabel"
 text = "PROFILE_LABEL"
 
-[node name="Body" type="HBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout"]
+[node name="Body" type="HBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout" unique_id=97948006]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 16
 
-[node name="TabPanel" type="PanelContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body"]
+[node name="TabPanel" type="PanelContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body" unique_id=1777457299]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_stretch_ratio = 3.0
 theme_type_variation = &"MenuBackdropPanel"
 
-[node name="Tabs" type="TabContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel"]
+[node name="Tabs" type="TabContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel" unique_id=546653429]
 unique_name_in_owner = true
 layout_mode = 2
-script = ExtResource("4_ptabs")
 current_tab = 0
 tab_0/title = "CAREER_LABEL"
 tab_1/title = "BIKE_CHALLENGES_LABEL"
 tab_2/title = "SAVE_SLOTS_LABEL"
+script = ExtResource("4_ptabs")
 
-[node name="Career" type="ScrollContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs"]
-visible = false
+[node name="Career" type="ScrollContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs" unique_id=1436774693]
 layout_mode = 2
 theme_type_variation = &"InsetScroll"
 horizontal_scroll_mode = 0
 metadata/_tab_index = 0
+metadata/_tab_name = "CAREER_LABEL"
 
-[node name="CareerList" type="VBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs/Career"]
+[node name="CareerList" type="VBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs/Career" unique_id=791127371]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="BikeChallenges" type="ScrollContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs"]
+[node name="BikeChallenges" type="ScrollContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs" unique_id=1441606710]
 visible = false
 layout_mode = 2
 theme_type_variation = &"InsetScroll"
@@ -92,90 +92,93 @@ theme_override_constants/scrollbar_h_separation = 12
 follow_focus = true
 horizontal_scroll_mode = 0
 metadata/_tab_index = 1
+metadata/_tab_name = "BIKE_CHALLENGES_LABEL"
 
-[node name="BikeList" type="VBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs/BikeChallenges"]
+[node name="BikeList" type="VBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs/BikeChallenges" unique_id=1100615737]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="SaveSlots" type="VBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs"]
+[node name="SaveSlots" type="VBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs" unique_id=110679518]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 metadata/_tab_index = 2
+metadata/_tab_name = "SAVE_SLOTS_LABEL"
 
-[node name="UsernameRow" type="HBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs/SaveSlots"]
+[node name="UsernameRow" type="HBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs/SaveSlots" unique_id=777116762]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="UsernameLabel" type="Label" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs/SaveSlots/UsernameRow"]
+[node name="UsernameLabel" type="Label" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs/SaveSlots/UsernameRow" unique_id=1698586507]
 layout_mode = 2
 text = "USERNAME_LABEL"
 
-[node name="UsernameEdit" type="LineEdit" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs/SaveSlots/UsernameRow"]
+[node name="UsernameEdit" type="LineEdit" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs/SaveSlots/UsernameRow" unique_id=1466440710]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 max_length = 32
 
-[node name="Scroll" type="ScrollContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs/SaveSlots"]
+[node name="Scroll" type="ScrollContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs/SaveSlots" unique_id=1291809636]
 layout_mode = 2
 size_flags_vertical = 3
 follow_focus = true
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 0
 
-[node name="Cards" type="HBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs/SaveSlots/Scroll"]
+[node name="Cards" type="HBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/TabPanel/Tabs/SaveSlots/Scroll" unique_id=1815590337]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
 theme_override_constants/separation = 64
 
-[node name="Side" type="VBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body"]
+[node name="Side" type="VBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body" unique_id=910944881]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 16
 
-[node name="ProfileCard" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/Side" instance=ExtResource("3_card")]
+[node name="ProfileCard" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/Side" unique_id=712141416 instance=ExtResource("3_card")]
 unique_name_in_owner = true
 layout_mode = 2
 clickable = false
 expandable = false
 show_drop = false
 
-[node name="ChallengesPanel" type="PanelContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/Side"]
+[node name="ChallengesPanel" type="PanelContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/Side" unique_id=1857959049]
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"MenuBackdropPanel"
 
-[node name="Scroll" type="ScrollContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/Side/ChallengesPanel"]
+[node name="Scroll" type="ScrollContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/Side/ChallengesPanel" unique_id=584012794]
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="Content" type="VBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/Side/ChallengesPanel/Scroll"]
+[node name="Content" type="VBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/Side/ChallengesPanel/Scroll" unique_id=1230233936]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 12
 
-[node name="ChallengesLabel" type="Label" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/Side/ChallengesPanel/Scroll/Content"]
+[node name="ChallengesLabel" type="Label" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/Side/ChallengesPanel/Scroll/Content" unique_id=1979243823]
 layout_mode = 2
 theme_type_variation = &"Heading2Label"
 text = "CHALLENGES_LABEL"
 
-[node name="ChallengeList" type="VBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/Side/ChallengesPanel/Scroll/Content"]
+[node name="ChallengeList" type="VBoxContainer" parent="UI/AspectRatioContainer/MarginContainer/Layout/Body/Side/ChallengesPanel/Scroll/Content" unique_id=359459358]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="CloseBtn" type="Button" parent="UI/AspectRatioContainer/MarginContainer/Layout"]
+[node name="CloseBtn" type="Button" parent="UI/AspectRatioContainer/MarginContainer/Layout" unique_id=1926302312]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_default_cursor_shape = 2
 text = "BACK_LABEL"
 
-[node name="ConfirmBox" type="PanelContainer" parent="UI"]
+[node name="ConfirmBox" type="PanelContainer" parent="UI" unique_id=83525541]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(480, 0)
@@ -189,43 +192,43 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"MenuPanel"
 
-[node name="Inset" type="PanelContainer" parent="UI/ConfirmBox"]
+[node name="Inset" type="PanelContainer" parent="UI/ConfirmBox" unique_id=1617074450]
 layout_mode = 2
 theme_type_variation = &"InsetPanel"
 
-[node name="VBox" type="VBoxContainer" parent="UI/ConfirmBox/Inset"]
+[node name="VBox" type="VBoxContainer" parent="UI/ConfirmBox/Inset" unique_id=1262692501]
 layout_mode = 2
 
-[node name="ConfirmLabel" type="Label" parent="UI/ConfirmBox/Inset/VBox"]
+[node name="ConfirmLabel" type="Label" parent="UI/ConfirmBox/Inset/VBox" unique_id=2030501218]
 unique_name_in_owner = true
 layout_mode = 2
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Buttons" type="HBoxContainer" parent="UI/ConfirmBox/Inset/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="UI/ConfirmBox/Inset/VBox" unique_id=1250302551]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="ConfirmNoBtn" type="Button" parent="UI/ConfirmBox/Inset/VBox/Buttons"]
+[node name="ConfirmNoBtn" type="Button" parent="UI/ConfirmBox/Inset/VBox/Buttons" unique_id=1325120066]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../ConfirmYesBtn")
 focus_neighbor_bottom = NodePath(".")
 focus_next = NodePath("../ConfirmYesBtn")
 focus_previous = NodePath("../ConfirmYesBtn")
-size_flags_horizontal = 3
 text = "CANCEL_LABEL"
 
-[node name="ConfirmYesBtn" type="Button" parent="UI/ConfirmBox/Inset/VBox/Buttons"]
+[node name="ConfirmYesBtn" type="Button" parent="UI/ConfirmBox/Inset/VBox/Buttons" unique_id=1828161689]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 focus_neighbor_left = NodePath("../ConfirmNoBtn")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
 focus_next = NodePath("../ConfirmNoBtn")
 focus_previous = NodePath("../ConfirmNoBtn")
-size_flags_horizontal = 3
 text = "DELETE_LABEL"

@@ -1,16 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bjh5epltb3rsw"]
 
-[ext_resource type="Script" path="res://player/hud_elements/input_prompt.gd" id="1_inpmt"]
-[ext_resource type="Shader" path="res://resources/shaders/icon_outline.gdshader" id="2_outln"]
+[ext_resource type="Script" uid="uid://btjgtugkadyx4" path="res://player/hud_elements/input_prompt.gd" id="1_inpmt"]
+[ext_resource type="Shader" uid="uid://c5ao8svtrclmc" path="res://resources/shaders/icon_outline.gdshader" id="2_outln"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
 shader = ExtResource("2_outln")
+shader_parameter/outline_color = Color(0.255, 0.686, 1, 0.75)
+shader_parameter/width = 0.08
 
-[node name="InputPrompt" type="HBoxContainer"]
+[node name="InputPrompt" type="HBoxContainer" unique_id=1241665172]
 mouse_filter = 2
 script = ExtResource("1_inpmt")
 
-[node name="Icon" type="TextureRect" parent="."]
+[node name="Icon" type="TextureRect" parent="." unique_id=990783419]
 unique_name_in_owner = true
 material = SubResource("ShaderMaterial_outline")
 custom_minimum_size = Vector2(40, 40)
@@ -19,11 +21,10 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Key" type="Label" parent="."]
+[node name="Key" type="Label" parent="." unique_id=1633646449]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(32, 0)
 layout_mode = 2
-size_flags_vertical = 4
 theme_type_variation = &"GestureChipLabel"
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1

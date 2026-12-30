@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://s734rs12mxmo"]
 
 [ext_resource type="Shader" uid="uid://6etvnw08civj" path="res://resources/shaders/vignette.gdshader" id="1_vignette"]
 

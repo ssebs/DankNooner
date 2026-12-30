@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="AttachmentMod" format=3]
+[gd_resource type="Resource" script_class="AttachmentMod" format=3 uid="uid://g35hp8r5eokp"]
 
-[ext_resource type="Script" path="res://resources/bikes/mods/attachment_mod.gd" id="1_mod"]
-[ext_resource type="PackedScene" path="res://player/bikes/assets/Mods/WheelieBar_Left.glb" id="2_scene"]
+[ext_resource type="Script" uid="uid://4x06v11v4n7a" path="res://resources/bikes/mods/attachment_mod.gd" id="1_mod"]
+[ext_resource type="PackedScene" uid="uid://cjia55mto3gy1" path="res://player/bikes/assets/Mods/WheelieBar_Left.glb" id="2_scene"]
+[ext_resource type="Script" uid="uid://dviinp4otorqm" path="res://resources/bikes/mods/bike_mod.gd" id="3_44pql"]
 
 [resource]
 script = ExtResource("1_mod")

@@ -1,18 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://co0drlj18pa3e"]
 
-[ext_resource type="PackedScene" path="res://entities/npc/rider_visual.tscn" id="1_rider"]
-[ext_resource type="Script" path="res://levels/components/garage/garage_set.gd" id="3_set"]
+[ext_resource type="PackedScene" uid="uid://urgegfiupj86" path="res://entities/npc/rider_visual.tscn" id="1_rider"]
+[ext_resource type="Script" uid="uid://df2u2coy5a7xd" path="res://levels/components/garage/garage_set.gd" id="3_set"]
 
-[node name="GarageSet" type="Node3D"]
+[node name="GarageSet" type="Node3D" unique_id=195592543]
 script = ExtResource("3_set")
 
-[node name="PreviewSpot" type="Marker3D" parent="."]
+[node name="PreviewSpot" type="Marker3D" parent="." unique_id=2051332349]
 unique_name_in_owner = true
 
-[node name="RiderVisual" parent="PreviewSpot" instance=ExtResource("1_rider")]
+[node name="RiderVisual" parent="PreviewSpot" unique_id=1457163577 instance=ExtResource("1_rider")]
 unique_name_in_owner = true
 
-[node name="KeyLight" type="SpotLight3D" parent="."]
+[node name="KeyLight" type="SpotLight3D" parent="." unique_id=387514708]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3.5, 0)
 light_energy = 3.0
 spot_range = 6.0

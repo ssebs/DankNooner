@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://d1c0ri04xqycc"]
 
 [ext_resource type="Material" uid="uid://k0dialwj5i42" path="res://levels/assets/props/neon_blue.tres" id="1_neon"]
 
@@ -48,12 +48,12 @@ _data = {
 &"loop": SubResource("Animation_edjov")
 }
 
-[node name="StartRing" type="Node3D"]
+[node name="StartRing" type="Node3D" unique_id=104617232]
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2061247742]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
 mesh = SubResource("TorusMesh_7jvdf")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1822138606]
 libraries/ = SubResource("AnimationLibrary_r3lln")
 autoplay = &"loop"

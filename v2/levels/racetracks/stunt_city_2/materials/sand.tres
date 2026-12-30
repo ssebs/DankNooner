@@ -1,4 +1,4 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bplxx4ksvjol7"]
 
 [ext_resource type="Texture2D" uid="uid://cb07pkn0834he" path="res://levels/assets/graybox/tan.png" id="1_tex"]
 

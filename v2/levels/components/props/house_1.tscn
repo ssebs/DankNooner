@@ -35,61 +35,61 @@ size = Vector3(0.2, 0.2, 4)
 [node name="House_1" parent="." unique_id=62583360 instance=ExtResource("1_3mdmw")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="BackFence" parent="House_1" index="0" unique_id=341596757]
+[node name="BackFence" parent="House_1" index="0" unique_id=2093730590]
 material_overlay = SubResource("ShaderMaterial_yxl4f")
 
-[node name="StaticBody3D" parent="House_1/BackFence" index="0" unique_id=2045302443]
+[node name="StaticBody3D" parent="House_1/BackFence" index="0" unique_id=653141788]
 collision_layer = 3
 
-[node name="chimney" parent="House_1" index="1" unique_id=679985927]
+[node name="chimney" parent="House_1" index="1" unique_id=99793947]
 layers = 3
 material_overlay = SubResource("ShaderMaterial_yxl4f")
 
-[node name="StaticBody3D" parent="House_1/chimney" index="0" unique_id=632499343]
+[node name="StaticBody3D" parent="House_1/chimney" index="0" unique_id=254937994]
 collision_layer = 3
 
-[node name="door" parent="House_1" index="2" unique_id=977943409]
+[node name="door" parent="House_1" index="2" unique_id=2128804868]
 material_overlay = SubResource("ShaderMaterial_yxl4f")
 
-[node name="FrontFence1" parent="House_1" index="3" unique_id=2086048616]
+[node name="FrontFence1" parent="House_1" index="3" unique_id=1171339967]
 material_overlay = SubResource("ShaderMaterial_yxl4f")
 
-[node name="StaticBody3D" parent="House_1/FrontFence1" index="0" unique_id=737461098]
+[node name="StaticBody3D" parent="House_1/FrontFence1" index="0" unique_id=2055116946]
 collision_layer = 3
 
-[node name="FrontFence2" parent="House_1" index="4" unique_id=383859777]
+[node name="FrontFence2" parent="House_1" index="4" unique_id=1157098376]
 material_overlay = SubResource("ShaderMaterial_yxl4f")
 
-[node name="StaticBody3D" parent="House_1/FrontFence2" index="0" unique_id=1336209853]
+[node name="StaticBody3D" parent="House_1/FrontFence2" index="0" unique_id=1485327409]
 collision_layer = 3
 
-[node name="garagedoor" parent="House_1" index="5" unique_id=589785898]
+[node name="garagedoor" parent="House_1" index="5" unique_id=1882062467]
 material_overlay = SubResource("ShaderMaterial_yxl4f")
 
-[node name="StaticBody3D" parent="House_1/Grass" parent_id_path=PackedInt32Array(62583360, 1214194997) index="0" unique_id=19494715]
+[node name="StaticBody3D" parent="House_1/Grass" parent_id_path=PackedInt32Array(62583360, 1734283129) index="0" unique_id=1873365547]
 collision_layer = 3
 
-[node name="ground" parent="House_1" index="7" unique_id=1883086462]
+[node name="ground" parent="House_1" index="7" unique_id=1450748564]
 layers = 3
 material_override = SubResource("StandardMaterial3D_7kpfu")
 
-[node name="StaticBody3D" parent="House_1/ground" index="0" unique_id=763614088]
+[node name="StaticBody3D" parent="House_1/ground" index="0" unique_id=1972470496]
 collision_layer = 3
 
-[node name="House" parent="House_1" index="8" unique_id=797538227]
+[node name="House" parent="House_1" index="8" unique_id=1304382791]
 layers = 3
 material_overlay = SubResource("ShaderMaterial_yxl4f")
 
-[node name="StaticBody3D" parent="House_1/House" index="0" unique_id=491579398]
+[node name="StaticBody3D" parent="House_1/House" index="0" unique_id=1398487413]
 collision_layer = 3
 
-[node name="SideFences" parent="House_1" index="9" unique_id=818960978]
+[node name="SideFences" parent="House_1" index="9" unique_id=673862975]
 material_overlay = SubResource("ShaderMaterial_yxl4f")
 
-[node name="StaticBody3D" parent="House_1/SideFences" index="0" unique_id=634575602]
+[node name="StaticBody3D" parent="House_1/SideFences" index="0" unique_id=95581732]
 collision_layer = 3
 
-[node name="Sidewalk" parent="House_1" index="10" unique_id=860925618]
+[node name="Sidewalk" parent="House_1" index="10" unique_id=548732793]
 surface_material_override/0 = SubResource("StandardMaterial3D_lqlj0")
 
 [node name="GrindRails" type="StaticBody3D" parent="." unique_id=575280884]

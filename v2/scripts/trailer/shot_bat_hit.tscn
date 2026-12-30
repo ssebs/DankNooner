@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://rg8iof77bi3s"]
 
 [ext_resource type="PackedScene" uid="uid://c8qlsdtal72mr" path="res://levels/racetracks/stunt_city/stunt_city.tscn" id="1_level"]
-[ext_resource type="PackedScene" path="res://scripts/trailer/bat_hit.tscn" id="2_stunt"]
+[ext_resource type="PackedScene" uid="uid://bjf78nyv6kke5" path="res://scripts/trailer/bat_hit.tscn" id="2_stunt"]
 [ext_resource type="Script" uid="uid://jvn55m6tm7y7" path="res://scripts/trailer/trailer_shot.gd" id="3_shot"]
 
 [node name="ShotBatHit" type="Node3D" unique_id=748860673]
@@ -12,10 +12,7 @@ script = ExtResource("3_shot")
 [node name="Stunt" parent="." unique_id=1618295840 instance=ExtResource("2_stunt")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -177, 0.25, 38)
 
-[node name="AnimationPlayer" parent="Stunt" index="0"]
-autoplay = &"shot"
-
-[node name="ShotCamera" parent="Stunt" index="4"]
+[node name="ShotCamera" parent="Stunt" index="4" unique_id=809143003]
 transform = Transform3D(-0.70710677, 0.0696595, -0.7036672, 0, 0.9951357, 0.09851342, 0.70710677, 0.0696595, -0.7036672, -0.3999939, 1.5, -5)
 
 [editable path="Stunt"]

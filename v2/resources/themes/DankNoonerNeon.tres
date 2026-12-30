@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://duh1pqh4rllqu"]
 
-[ext_resource type="FontVariation" path="res://resources/fonts/museo_moderno_emoji.tres" id="1_kytw6"]
+[ext_resource type="FontVariation" uid="uid://b20n6fas0xc28" path="res://resources/fonts/museo_moderno_emoji.tres" id="1_kytw6"]
 [ext_resource type="Texture2D" uid="uid://drilpv5hu6f3o" path="res://resources/icons/checkbox-checked.svg" id="2_hydtf"]
 [ext_resource type="Texture2D" uid="uid://bpsmj74n6f4lq" path="res://resources/icons/checkbox-unchecked.svg" id="3_7depn"]
 [ext_resource type="Texture2D" uid="uid://vvvtkn4b0s0q" path="res://resources/img/Icons/circleIcon.png" id="4_7depn"]

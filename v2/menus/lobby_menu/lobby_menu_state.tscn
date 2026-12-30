@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d3f7uthyd114r" path="res://menus/lobby_menu/lobby_menu_state.gd" id="1_1jh13"]
 [ext_resource type="Theme" uid="uid://duh1pqh4rllqu" path="res://resources/themes/DankNoonerNeon.tres" id="2_lphm8"]
-[ext_resource type="PackedScene" path="res://menus/lobby_menu/level_select_panel.tscn" id="3_lspanel"]
+[ext_resource type="PackedScene" uid="uid://dxd0rbfmhk6tp" path="res://menus/lobby_menu/level_select_panel.tscn" id="3_lspanel"]
 [ext_resource type="Script" uid="uid://muodw5580tnr" path="res://addons/tattomoosa.spinner/spinner.gd" id="4_wpkl5"]
 [ext_resource type="PackedScene" path="res://menus/lobby_menu/lobby_panel.tscn" id="6_lpanel"]
 [ext_resource type="PackedScene" path="res://menus/main_menu/components/profile_card.tscn" id="7_card"]
@@ -215,11 +215,7 @@ layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
 
-[node name="TimeoutTimer" type="Timer" parent="." unique_id=2081652172]
-unique_name_in_owner = true
-wait_time = 10.0
-
-[node name="ConfirmBox" type="PanelContainer" parent="UI"]
+[node name="ConfirmBox" type="PanelContainer" parent="UI" unique_id=1529807381]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(480, 0)
@@ -233,44 +229,48 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_type_variation = &"MenuPanel"
 
-[node name="Inset" type="PanelContainer" parent="UI/ConfirmBox"]
+[node name="Inset" type="PanelContainer" parent="UI/ConfirmBox" unique_id=9994875]
 layout_mode = 2
 theme_type_variation = &"InsetPanel"
 
-[node name="VBox" type="VBoxContainer" parent="UI/ConfirmBox/Inset"]
+[node name="VBox" type="VBoxContainer" parent="UI/ConfirmBox/Inset" unique_id=976001715]
 layout_mode = 2
 
-[node name="ConfirmLabel" type="Label" parent="UI/ConfirmBox/Inset/VBox"]
+[node name="ConfirmLabel" type="Label" parent="UI/ConfirmBox/Inset/VBox" unique_id=758678933]
 unique_name_in_owner = true
 layout_mode = 2
 text = "INVITE_LEAVE_CONFIRM"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Buttons" type="HBoxContainer" parent="UI/ConfirmBox/Inset/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="UI/ConfirmBox/Inset/VBox" unique_id=401787906]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="ConfirmNoBtn" type="Button" parent="UI/ConfirmBox/Inset/VBox/Buttons"]
+[node name="ConfirmNoBtn" type="Button" parent="UI/ConfirmBox/Inset/VBox/Buttons" unique_id=353569896]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 focus_neighbor_left = NodePath(".")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../ConfirmYesBtn")
 focus_neighbor_bottom = NodePath(".")
 focus_next = NodePath("../ConfirmYesBtn")
 focus_previous = NodePath("../ConfirmYesBtn")
-size_flags_horizontal = 3
 text = "CANCEL_LABEL"
 
-[node name="ConfirmYesBtn" type="Button" parent="UI/ConfirmBox/Inset/VBox/Buttons"]
+[node name="ConfirmYesBtn" type="Button" parent="UI/ConfirmBox/Inset/VBox/Buttons" unique_id=19275834]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
 focus_neighbor_left = NodePath("../ConfirmNoBtn")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
 focus_neighbor_bottom = NodePath(".")
 focus_next = NodePath("../ConfirmNoBtn")
 focus_previous = NodePath("../ConfirmNoBtn")
-size_flags_horizontal = 3
 text = "JOIN_LABEL"
+
+[node name="TimeoutTimer" type="Timer" parent="." unique_id=2081652172]
+unique_name_in_owner = true
+wait_time = 10.0

@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="CharacterSkinDefinition" format=3 uid="uid://di5fipc8vrdk7"]
 
-[ext_resource type="PackedScene" path="res://player/characters/scenes/zombie_skin.tscn" id="1_scene"]
+[ext_resource type="PackedScene" uid="uid://dryexye8wfbc6" path="res://player/characters/scenes/zombie_skin.tscn" id="1_scene"]
 [ext_resource type="Script" uid="uid://bh7rf77tqy8xb" path="res://resources/player/character_skin_definition.gd" id="2_def"]
 
 [resource]
 script = ExtResource("2_def")
 skin_name = "zombie_default"
-demo_locked = true
-price = 2500
 mesh_res = ExtResource("1_scene")
+price = 2500
+demo_locked = true
 height = 1.5
 metadata/_custom_type_script = "uid://bh7rf77tqy8xb"

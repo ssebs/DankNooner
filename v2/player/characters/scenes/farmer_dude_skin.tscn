@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://pfdwvey2t0ej"]
 
 [ext_resource type="PackedScene" uid="uid://1inn8wwkbfxp" path="res://player/characters/assets/farmer_dude/FarmerDude.glb" id="1_glb"]
 [ext_resource type="Script" uid="uid://c3lu6b0rly65d" path="res://utils/components/skin_color.gd" id="2_color"]
@@ -29,7 +29,34 @@ surface_index = 3
 standard_material = ExtResource("6_red")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
-[node name="FarmerDude" node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1xrom"]
+resource_name = "LightBlue"
+albedo_color = Color(0.17735985, 0.22024053, 0.2488277, 1)
+metallic = 0.4
+roughness = 0.4150871
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aiq1j"]
+resource_name = "Red"
+albedo_color = Color(0.43856606, 0.049712274, 0.10635548, 1)
+metallic = 0.4
+roughness = 0.4150871
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ko1lb"]
+resource_name = "LightBlue"
+albedo_color = Color(0.17735985, 0.22024053, 0.2488277, 1)
+metallic = 0.4
+roughness = 0.4150871
+
+[node name="FarmerDude" unique_id=1679107554 node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
 script = ExtResource("2_color")
 slots = Array[ExtResource("3_slot")]([SubResource("Resource_slot0"), SubResource("Resource_slot1"), SubResource("Resource_slot2")])
 meshes = [NodePath("Armature/Skeleton/Farmer_Body"), NodePath("Armature/Skeleton/Farmer_Pants"), NodePath("Armature/Skeleton/Farmer_Head")]
+
+[node name="Farmer_Body" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(544745281) index="0" unique_id=111884752]
+surface_material_override/1 = SubResource("StandardMaterial3D_1xrom")
+
+[node name="Farmer_Head" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(544745281) index="2" unique_id=2138847041]
+surface_material_override/3 = SubResource("StandardMaterial3D_aiq1j")
+
+[node name="Farmer_Pants" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(544745281) index="3" unique_id=1744652051]
+surface_material_override/0 = SubResource("StandardMaterial3D_ko1lb")

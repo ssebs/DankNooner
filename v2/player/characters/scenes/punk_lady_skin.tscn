@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://iygyf4ft4e04"]
 
 [ext_resource type="PackedScene" uid="uid://bkvs7amcniiwn" path="res://player/characters/assets/punk_lady/PunkLady.glb" id="1_glb"]
 [ext_resource type="Script" uid="uid://c3lu6b0rly65d" path="res://utils/components/skin_color.gd" id="2_color"]
@@ -22,7 +22,32 @@ surface_index = 3
 standard_material = ExtResource("6_hair_brown")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
-[node name="PunkLady" node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ckorp"]
+resource_name = "Pink"
+albedo_color = Color(0.40665463, 0.11181209, 0.39570233, 1)
+metallic = 0.4
+roughness = 0.27216554
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k2e2r"]
+resource_name = "Pink"
+albedo_color = Color(0.40665463, 0.11181209, 0.39570233, 1)
+metallic = 0.4
+roughness = 0.27216554
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8uojn"]
+resource_name = "Hair_Brown"
+albedo_color = Color(0.2431373, 0.2039216, 0.16078432, 1)
+metallic = 0.4
+roughness = 0.27216554
+
+[node name="PunkLady" unique_id=423636863 node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
 script = ExtResource("2_color")
 slots = Array[ExtResource("3_slot")]([SubResource("Resource_slot0"), SubResource("Resource_slot1"), SubResource("Resource_slot0")])
 meshes = [NodePath("Armature/Skeleton/Punk_Body"), NodePath("Armature/Skeleton/Punk_Head"), NodePath("Armature/Skeleton/Punk_Head")]
+
+[node name="Punk_Body" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1080808528) index="0" unique_id=165006160]
+surface_material_override/1 = SubResource("StandardMaterial3D_ckorp")
+
+[node name="Punk_Head" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1080808528) index="2" unique_id=2083224938]
+surface_material_override/1 = SubResource("StandardMaterial3D_k2e2r")
+surface_material_override/3 = SubResource("StandardMaterial3D_8uojn")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://l1jc4wphn5vt"]
 
 [ext_resource type="Script" uid="uid://dscubnqixeg5d" path="res://menus/splash_menu/splash_menu_state.gd" id="1_4ta0w"]
-[ext_resource type="Theme" path="res://resources/themes/DankNoonerNeon.tres" id="2_id3t2"]
+[ext_resource type="Theme" uid="uid://duh1pqh4rllqu" path="res://resources/themes/DankNoonerNeon.tres" id="2_id3t2"]
 [ext_resource type="Texture2D" uid="uid://okv4gyjr6oc5" path="res://resources/img/SplashScreen/splash_screens_0002_GodotLogo.png" id="3_3y01v"]
 [ext_resource type="Texture2D" uid="uid://ck46xjl5r18id" path="res://resources/img/SplashScreen/splash_screens_0001_RocketOnly.png" id="4_u1b71"]
 

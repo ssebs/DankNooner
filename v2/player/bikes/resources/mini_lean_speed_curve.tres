@@ -1,4 +1,4 @@
-[gd_resource type="Curve" format=3]
+[gd_resource type="Curve" format=3 uid="uid://ombiojfawwvm"]
 
 [resource]
 _data = [Vector2(0, 0.9922986), 0.0, -0.1180665, 0, 0, Vector2(0.99701494, 0.8), 0.0, 0.0, 0, 0]

@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://brxybm0yftn41" path="res://levels/assets/graybox/graybox_staticbody.tscn" id="2_gb"]
 [ext_resource type="PackedScene" uid="uid://rervqxotioc4" path="res://levels/components/props/ramp.tscn" id="3_ramp"]
 [ext_resource type="Script" uid="uid://b7e2uq4m1cexm" path="res://levels/menu_levels/trick_demo/trick_demo.gd" id="4_demo"]
-[ext_resource type="PackedScene" path="res://entities/npc/rider_visual.tscn" id="5_rider"]
+[ext_resource type="PackedScene" uid="uid://urgegfiupj86" path="res://entities/npc/rider_visual.tscn" id="5_rider"]
 [ext_resource type="AnimationLibrary" uid="uid://dux0ki7gl63i2" path="res://levels/menu_levels/trick_demo/trick_demo_anims.tres" id="6_anims"]
 [ext_resource type="Sky" uid="uid://dfgbuerpq3y8" path="res://levels/assets/skybox_neon.tres" id="7_cg5um"]
 [ext_resource type="PackedScene" uid="uid://dtckadkd3wndc" path="res://levels/assets/props/grind_rail.tscn" id="8_rail"]

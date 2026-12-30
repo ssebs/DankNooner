@@ -1,4 +1,4 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dryexye8wfbc6"]
 
 [ext_resource type="PackedScene" uid="uid://bdg5dbavquwm" path="res://player/characters/assets/zombie/Zombie.glb" id="1_glb"]
 [ext_resource type="Script" uid="uid://c3lu6b0rly65d" path="res://utils/components/skin_color.gd" id="2_color"]
@@ -31,7 +31,30 @@ surface_index = 4
 standard_material = ExtResource("8_darkclothes")
 metadata/_custom_type_script = "uid://sl8xxfrqs5w1"
 
-[node name="Zombie" node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cbpmi"]
+resource_name = "Clothes"
+cull_mode = 2
+albedo_color = Color(0.3254902, 0.26666668, 0.48627457, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4jabr"]
+resource_name = "Pants"
+cull_mode = 2
+albedo_color = Color(0.6133231, 0.57689834, 0.44553193, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sco5r"]
+resource_name = "DarkClothes"
+cull_mode = 2
+albedo_color = Color(0.22757271, 0.18644382, 0.33998933, 1)
+roughness = 0.5
+
+[node name="Zombie" unique_id=1638790336 node_paths=PackedStringArray("meshes") instance=ExtResource("1_glb")]
 script = ExtResource("2_color")
 slots = Array[ExtResource("3_slot")]([SubResource("Resource_slot0"), SubResource("Resource_slot1"), SubResource("Resource_slot2")])
 meshes = [NodePath("Armature/Skeleton/Body"), NodePath("Armature/Skeleton/Body"), NodePath("Armature/Skeleton/Body")]
+
+[node name="Body" parent="Armature/Skeleton" parent_id_path=PackedInt32Array(1951795545) index="0" unique_id=554854174]
+surface_material_override/1 = SubResource("StandardMaterial3D_cbpmi")
+surface_material_override/3 = SubResource("StandardMaterial3D_4jabr")
+surface_material_override/4 = SubResource("StandardMaterial3D_sco5r")

@@ -1,64 +1,62 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bd87t5v3cegdd"]
 
-[ext_resource type="PackedScene" path="res://scripts/trailer/staged_rider.tscn" id="rider"]
-[ext_resource type="Script" path="res://scripts/trailer/shot_camera.gd" id="camera"]
-[ext_resource type="PackedScene" path="res://levels/components/pickups/deployable_ramp.tscn" id="ramp"]
-[ext_resource type="PackedScene" path="res://levels/assets/props/grind_rail.tscn" id="rail"]
-[ext_resource type="Resource" path="res://resources/bikes/skins/naked_default_skin_definition.tres" id="bike_naked_default"]
-[ext_resource type="Resource" path="res://resources/bikes/mods/color_mods/black_red_color.tres" id="color_black_red"]
-[ext_resource type="Resource" path="res://resources/player/skins/biker_default_skin_definition.tres" id="char_biker_default"]
-[ext_resource type="Resource" path="res://resources/bikes/skins/sport_default_skin_definition.tres" id="bike_sport_default"]
-[ext_resource type="Resource" path="res://resources/bikes/mods/color_mods/teal_color.tres" id="color_teal"]
+[ext_resource type="AnimationLibrary" uid="uid://h0a28jwbxu2i" path="res://scripts/trailer/backflip_to_smith_anims.tres" id="anims"]
+[ext_resource type="Resource" uid="uid://bpqsi4bki6m64" path="res://resources/bikes/skins/cruiser_skin_definition.tres" id="bike_cruiser"]
+[ext_resource type="Resource" uid="uid://dlrtemwuyd7jy" path="res://resources/bikes/skins/naked_default_skin_definition.tres" id="bike_naked_default"]
+[ext_resource type="Script" uid="uid://cqn2lphcua726" path="res://scripts/trailer/shot_camera.gd" id="camera"]
+[ext_resource type="Resource" uid="uid://dugcuccseinkn" path="res://resources/player/skins/biker_default_skin_definition.tres" id="char_biker_default"]
 [ext_resource type="Resource" path="res://resources/player/skins/punk_lady_default_skin_definition.tres" id="char_punk_lady_default"]
-[ext_resource type="Resource" path="res://resources/bikes/skins/cruiser_skin_definition.tres" id="bike_cruiser"]
-[ext_resource type="Resource" path="res://resources/bikes/mods/color_mods/purple_color.tres" id="color_purple"]
-[ext_resource type="Resource" path="res://resources/player/skins/trash_panda_default_skin_definition.tres" id="char_trash_panda_default"]
-[ext_resource type="Resource" path="res://resources/bikes/mods/color_mods/white_pink_color.tres" id="color_white_pink"]
 [ext_resource type="Resource" path="res://resources/player/skins/swat_default_skin_definition.tres" id="char_swat_default"]
-[ext_resource type="AnimationLibrary" path="res://scripts/trailer/backflip_to_smith_anims.tres" id="anims"]
+[ext_resource type="Resource" uid="uid://tvmsjcs7u3sp" path="res://resources/player/skins/trash_panda_default_skin_definition.tres" id="char_trash_panda_default"]
+[ext_resource type="Resource" uid="uid://btk5mbwlx1gxw" path="res://resources/bikes/mods/color_mods/black_red_color.tres" id="color_black_red"]
+[ext_resource type="Resource" uid="uid://kkayasm0pv2h" path="res://resources/bikes/mods/color_mods/purple_color.tres" id="color_purple"]
+[ext_resource type="Resource" uid="uid://fxmg7fyrhfsl" path="res://resources/bikes/mods/color_mods/teal_color.tres" id="color_teal"]
+[ext_resource type="Resource" uid="uid://75kcjqij37i7" path="res://resources/bikes/mods/color_mods/white_pink_color.tres" id="color_white_pink"]
+[ext_resource type="PackedScene" uid="uid://dtckadkd3wndc" path="res://levels/assets/props/grind_rail.tscn" id="rail"]
+[ext_resource type="PackedScene" uid="uid://lrddpwsrpo3w" path="res://levels/components/pickups/deployable_ramp.tscn" id="ramp"]
+[ext_resource type="PackedScene" path="res://scripts/trailer/staged_rider.tscn" id="rider"]
 
-[node name="BackflipToSmith" type="Node3D"]
+[node name="BackflipToSmith" type="Node3D" unique_id=1442556696]
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1287355405]
 libraries/ = ExtResource("anims")
-autoplay = "shot"
+autoplay = &"shot"
 movie_quit_on_finish = true
 
-[node name="Ramp" parent="." instance=ExtResource("ramp")]
+[node name="Ramp" parent="." unique_id=1077134492 instance=ExtResource("ramp")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, 38.58)
 
-[node name="GrindRail" parent="." instance=ExtResource("rail")]
+[node name="GrindRail" parent="." unique_id=1721405540 instance=ExtResource("rail")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, 86)
 length = 28.0
 
-[node name="Hero" parent="." instance=ExtResource("rider")]
+[node name="Hero" parent="." unique_id=1619319736 instance=ExtResource("rider")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
 
-[node name="Pack1" parent="." instance=ExtResource("rider")]
+[node name="Pack1" parent="." unique_id=790524347 instance=ExtResource("rider")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, -15)
 bike_definition = ExtResource("bike_naked_default")
 bike_colors = ExtResource("color_black_red")
 character_definition = ExtResource("char_biker_default")
 
-[node name="Pack2" parent="." instance=ExtResource("rider")]
+[node name="Pack2" parent="." unique_id=1015820876 instance=ExtResource("rider")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, -3)
-bike_definition = ExtResource("bike_sport_default")
 bike_colors = ExtResource("color_teal")
 character_definition = ExtResource("char_punk_lady_default")
 
-[node name="Pack3" parent="." instance=ExtResource("rider")]
+[node name="Pack3" parent="." unique_id=1185742993 instance=ExtResource("rider")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 6)
 bike_definition = ExtResource("bike_cruiser")
 bike_colors = ExtResource("color_purple")
 character_definition = ExtResource("char_trash_panda_default")
 
-[node name="Pack4" parent="." instance=ExtResource("rider")]
+[node name="Pack4" parent="." unique_id=14157584 instance=ExtResource("rider")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 9)
 bike_definition = ExtResource("bike_naked_default")
 bike_colors = ExtResource("color_white_pink")
 character_definition = ExtResource("char_swat_default")
 
-[node name="ShotCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+[node name="ShotCamera" type="Camera3D" parent="." unique_id=206269182 node_paths=PackedStringArray("target")]
 current = true
 fov = 60.0
 script = ExtResource("camera")

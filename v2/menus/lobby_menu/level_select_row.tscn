@@ -1,37 +1,37 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b8qm6uh33qhbn"]
 
-[ext_resource type="Script" path="res://menus/lobby_menu/level_select_panel.gd" id="1_panel"]
-[ext_resource type="Script" path="res://menus/lobby_menu/level_select_ui.gd" id="2_lsui"]
+[ext_resource type="Script" uid="uid://cwf7bcc6vc2x8" path="res://menus/lobby_menu/level_select_panel.gd" id="1_panel"]
+[ext_resource type="Script" uid="uid://brx40gas5ijp5" path="res://menus/lobby_menu/level_select_ui.gd" id="2_lsui"]
 [ext_resource type="Texture2D" uid="uid://b4v2pgrppd0tq" path="res://resources/img/test_level_select_img.png" id="3_img"]
 [ext_resource type="StyleBox" path="res://resources/themes/DankNooner/object.tres" id="4_object"]
 
-[node name="LevelSelectPanel" type="VBoxContainer"]
+[node name="LevelSelectPanel" type="VBoxContainer" unique_id=1191208868]
 alignment = 1
 script = ExtResource("1_panel")
 
-[node name="Row" type="HBoxContainer" parent="."]
+[node name="Row" type="HBoxContainer" parent="." unique_id=777357690]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="PanelContainer" type="PanelContainer" parent="Row"]
+[node name="PanelContainer" type="PanelContainer" parent="Row" unique_id=1270840295]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 theme_override_styles/panel = ExtResource("4_object")
 
-[node name="LevelPreview" type="TextureRect" parent="Row/PanelContainer"]
+[node name="LevelPreview" type="TextureRect" parent="Row/PanelContainer" unique_id=527928474]
 unique_name_in_owner = true
 layout_mode = 2
 texture = ExtResource("3_img")
 expand_mode = 5
 stretch_mode = 6
 
-[node name="Controls" type="VBoxContainer" parent="Row"]
+[node name="Controls" type="VBoxContainer" parent="Row" unique_id=408944515]
 custom_minimum_size = Vector2(240, 0)
 layout_mode = 2
 size_flags_vertical = 4
 
-[node name="LevelSelectBtn" type="OptionButton" parent="Row/Controls"]
+[node name="LevelSelectBtn" type="OptionButton" parent="Row/Controls" unique_id=1359834006]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -44,7 +44,7 @@ popup/item_1/text = "LEVEL_TEST_1_LABEL"
 popup/item_1/id = 1
 script = ExtResource("2_lsui")
 
-[node name="StartBtn" type="Button" parent="Row/Controls"]
+[node name="StartBtn" type="Button" parent="Row/Controls" unique_id=1334889517]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2

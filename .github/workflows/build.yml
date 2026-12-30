@@ -4,7 +4,7 @@ on:
       - "v*"
 
 env:
-  GODOTSTEAM_TEMPLATES_URL: https://github.com/GodotSteam/GodotSteam/releases/download/v4.23/godotsteam-g472-s165-gs423-templates.tar.xz
+  GODOTSTEAM_TEMPLATES_URL: https://github.com/GodotSteam/GodotSteam/releases/download/v4.24/godotsteam-g48-s165-gs424-templates.tar.xz
 
 permissions:
   contents: write
@@ -23,14 +23,14 @@ jobs:
           - preset: DankNoonerLinux
             preset_index: 0
             needs_wine: false
-            steam_template_debug: linux64/godotsteam.472.debug.template.x86_64
-            steam_template_release: linux64/godotsteam.472.template.x86_64
+            steam_template_debug: linux64/godotsteam.48.debug.template.x86_64
+            steam_template_release: linux64/godotsteam.48.template.x86_64
             steam_lib: linux64/libsteam_api.so
           - preset: DankNoonerWindows
             preset_index: 1
             needs_wine: true
-            steam_template_debug: win64/godotsteam.472.debug.template.win64.exe
-            steam_template_release: win64/godotsteam.472.template.win64.exe
+            steam_template_debug: win64/godotsteam.48.debug.template.win64.exe
+            steam_template_release: win64/godotsteam.48.template.win64.exe
             steam_lib: win64/steam_api64.dll
           - preset: DankNoonerWeb
             preset_index: 2
@@ -81,9 +81,9 @@ jobs:
         id: export
         uses: firebelley/godot-export@v7.0.0
         with:
-          # Godot 4.7.2 stable Linux headless (matches GodotSteam g472 templates)
-          godot_executable_download_url: https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
-          godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_export_templates.tpz
+          # Godot 4.8 stable Linux headless (matches GodotSteam g48 templates)
+          godot_executable_download_url: https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          godot_export_templates_download_url: https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz
           # Project is in v2 subdirectory
           relative_project_path: ./v2
           archive_output: true

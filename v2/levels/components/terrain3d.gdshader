@@ -34,9 +34,9 @@ render_mode blend_mix,depth_draw_opaque,cull_back,diffuse_burley,specular_schlic
 #define DECODE_HOLE(control) bool(control >>2u & 0x1u)
 
 #if CURRENT_RENDERER == RENDERER_COMPATIBILITY
-    #define fma(a, b, c) ((a) * (b) + (c))
-    #define dFdxCoarse(a) dFdx(a)
-    #define dFdyCoarse(a) dFdy(a)
+	#define fma(a, b, c) ((a) * (b) + (c))
+	#define dFdxCoarse(a) dFdx(a)
+	#define dFdyCoarse(a) dFdy(a)
 #endif
 
 // Private uniforms

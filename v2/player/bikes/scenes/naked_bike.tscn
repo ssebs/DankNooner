@@ -27,5 +27,5 @@ steering_rotation_node = NodePath("Handlebars")
 front_wheel_node = NodePath("Handlebars/FontWheel")
 rear_wheel_node = NodePath("RearWheel")
 
-[node name="Body" parent="." index="0" unique_id=1399488673]
+[node name="Body" parent="." index="0" unique_id=1840101247]
 surface_material_override/1 = SubResource("StandardMaterial3D_1yn2c")

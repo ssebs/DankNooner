@@ -1,25 +1,25 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://da106gome38jy"]
 
-[ext_resource type="Script" path="res://menus/saves_menu/components/save_card.gd" id="1_card"]
+[ext_resource type="Script" uid="uid://bras3n5f5gv5u" path="res://menus/saves_menu/components/save_card.gd" id="1_card"]
 [ext_resource type="PackedScene" path="res://menus/saves_menu/components/save_preview.tscn" id="2_preview"]
 [ext_resource type="Texture2D" uid="uid://dombbuh0a3fxn" path="res://resources/img/Icons/flair_disabled_cross.svg" id="3_close"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x"]
 
-[node name="SaveCard" type="PanelContainer"]
+[node name="SaveCard" type="PanelContainer" unique_id=164823556]
 custom_minimum_size = Vector2(300, 440)
 focus_neighbor_top = NodePath("Margin/Filled/TopRow/DeleteSlot/DeleteBtn")
 focus_neighbor_bottom = NodePath("Margin/Filled/NameEdit")
 script = ExtResource("1_card")
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=1297569868]
 layout_mode = 2
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="NewBtn" type="Button" parent="Margin"]
+[node name="NewBtn" type="Button" parent="Margin" unique_id=1661569852]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -27,35 +27,35 @@ theme_override_font_sizes/font_size = 128
 text = "+"
 flat = true
 
-[node name="Filled" type="VBoxContainer" parent="Margin"]
+[node name="Filled" type="VBoxContainer" parent="Margin" unique_id=862224182]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="TopRow" type="HBoxContainer" parent="Margin/Filled"]
+[node name="TopRow" type="HBoxContainer" parent="Margin/Filled" unique_id=1074024566]
 layout_mode = 2
 
-[node name="VersionLabel" type="Label" parent="Margin/Filled/TopRow"]
+[node name="VersionLabel" type="Label" parent="Margin/Filled/TopRow" unique_id=1989237952]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
 theme_override_font_sizes/font_size = 18
-auto_translate_mode = 2
 
-[node name="ActiveLabel" type="Label" parent="Margin/Filled/TopRow"]
+[node name="ActiveLabel" type="Label" parent="Margin/Filled/TopRow" unique_id=1785092133]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"OwnLabel"
 text = "ACTIVE_LABEL"
 
-[node name="DeleteSlot" type="Control" parent="Margin/Filled/TopRow"]
+[node name="DeleteSlot" type="Control" parent="Margin/Filled/TopRow" unique_id=366388194]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="DeleteBtn" type="Button" parent="Margin/Filled/TopRow/DeleteSlot"]
+[node name="DeleteBtn" type="Button" parent="Margin/Filled/TopRow/DeleteSlot" unique_id=1385199548]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 1
@@ -68,40 +68,40 @@ offset_bottom = 34.0
 grow_horizontal = 0
 tooltip_text = "DELETE_LABEL"
 mouse_default_cursor_shape = 2
-theme_override_colors/icon_hover_color = Color(1.4, 1.4, 1.4, 1)
 theme_override_colors/icon_focus_color = Color(1.4, 1.4, 1.4, 1)
+theme_override_colors/icon_hover_color = Color(1.4, 1.4, 1.4, 1)
 theme_override_styles/normal = SubResource("StyleBoxEmpty_x")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_x")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_x")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_x")
 theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_x")
 icon = ExtResource("3_close")
 flat = true
 icon_alignment = 1
 expand_icon = true
 
-[node name="Preview" parent="Margin/Filled" instance=ExtResource("2_preview")]
+[node name="Preview" parent="Margin/Filled" unique_id=1699387131 instance=ExtResource("2_preview")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="NameEdit" type="LineEdit" parent="Margin/Filled"]
+[node name="NameEdit" type="LineEdit" parent="Margin/Filled" unique_id=824701656]
 unique_name_in_owner = true
 layout_mode = 2
 max_length = 24
 
-[node name="Stats" type="HBoxContainer" parent="Margin/Filled"]
+[node name="Stats" type="HBoxContainer" parent="Margin/Filled" unique_id=698018492]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="LevelLabel" type="Label" parent="Margin/Filled/Stats"]
+[node name="LevelLabel" type="Label" parent="Margin/Filled/Stats" unique_id=1711540663]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
-auto_translate_mode = 2
 
-[node name="MoneyLabel" type="Label" parent="Margin/Filled/Stats"]
+[node name="MoneyLabel" type="Label" parent="Margin/Filled/Stats" unique_id=1974071672]
 unique_name_in_owner = true
+auto_translate_mode = 2
 layout_mode = 2
 theme_type_variation = &"MoneyLabel"
-auto_translate_mode = 2

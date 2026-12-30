@@ -81,7 +81,6 @@ theme_override_font_sizes/normal_font_size = 18
 bbcode_enabled = true
 text = "TRICK_HOWTO_DRIFT"
 fit_content = true
-autowrap_mode = 3
 
 [node name="ScoreLabel" type="Label" parent="Columns" unique_id=1846203541]
 unique_name_in_owner = true

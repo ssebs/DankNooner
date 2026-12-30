@@ -16,11 +16,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="GarageUI" parent="UI" instance=ExtResource("2_garage")]
+[node name="GarageUI" parent="UI" unique_id=392412194 instance=ExtResource("2_garage")]
 unique_name_in_owner = true
 layout_mode = 1
 
-[node name="SaveCard" parent="UI/GarageUI"]
+[node name="SaveCard" parent="UI/GarageUI" index="1"]
 clickable = true
 
 [editable path="UI/GarageUI"]

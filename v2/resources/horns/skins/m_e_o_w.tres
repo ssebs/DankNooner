@@ -1,9 +1,9 @@
-[gd_resource type="Resource" script_class="HornDefinition" format=3]
+[gd_resource type="Resource" script_class="HornDefinition" format=3 uid="uid://bg7d453at3tpj"]
 
-[ext_resource type="Script" path="res://resources/horns/horn_definition.gd" id="1_horn"]
+[ext_resource type="Script" uid="uid://bcqu031qb4spn" path="res://resources/horns/horn_definition.gd" id="1_horn"]
 
 [resource]
 script = ExtResource("1_horn")
 skin_name = "m_e_o_w"
-demo_locked = true
 sfx = 46
+demo_locked = true
